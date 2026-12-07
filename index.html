@@ -32,7 +32,7 @@ html[data-theme="dark"] {
   --accent-soft: rgba(185, 168, 240, .16);
 }
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+.wrap { max-width: 1024px; margin: 0 auto; padding: 0 16px 48px; }
 a { color: var(--accent); text-decoration: none; }
 .concept { padding: 8px 14px; background: var(--muted-bg); color: var(--muted); font-size: 11px; letter-spacing: .04em; text-align: center; border-bottom: 1px solid var(--border); }
 nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-wrap: wrap; }
@@ -49,7 +49,7 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .hero-band { border-radius: 20px; padding: 0 0 22px; margin-top: 14px; background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; position: relative; overflow: hidden; }
 .hero-band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 12% 30%, #ffd166 60%, transparent 61%), radial-gradient(1.6px 1.6px at 32% 70%, #fff 60%, transparent 61%), radial-gradient(2px 2px at 55% 20%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 71% 62%, #ffd166 60%, transparent 61%), radial-gradient(1.8px 1.8px at 86% 28%, #fff 60%, transparent 61%), radial-gradient(1.4px 1.4px at 93% 74%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 43% 88%, #ffd166 60%, transparent 61%), radial-gradient(1.3px 1.3px at 5% 82%, #fff 60%, transparent 61%); opacity: .8; }
 .hero-band nav, .hero-band .hero { position: relative; }
-.hero-band nav { padding: 16px 18px 0; }
+.hero-band nav { padding: 16px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .hero-band .nav-links { color: #e9e4ff; }
 .hero-band .logo-name { color: #fff; }
 .hero-band .logo { background: transparent; border-radius: 50%; width: auto; height: auto; }
@@ -98,16 +98,9 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <p class="rot-line"><span id="swap" class="swap">What do you want to talk about?</span></p>
 <p class="sub">A free AI companion for Discord who actually remembers you. Chat in any of 19 languages, search the live web together, play games, make art and sounds, hear her voice, and give her jobs.</p>
 <div class="cta-row">
-<span class="btn btn-primary">Add Nara to your server</span>
-<span class="btn btn-ghost-light">Visit Nara's Nest</span>
+<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a>
+<a class="btn btn-ghost-light" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a>
 </div>
-<div class="stats">
-<span class="stat"><b id="st-servers">0</b> servers</span>
-<span class="stat"><b id="st-members">0</b> members</span>
-<span class="stat"><b id="st-lang">0</b> languages</span>
-<span class="stat"><b id="st-cmds">0</b> commands</span>
-</div>
-<div class="updated"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
 </div>
 </div>
 
@@ -184,6 +177,8 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </div>
 </div>
 </section>
+
+<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 
 <section>
 <h2 id="features">What Nara can do.</h2>
@@ -417,10 +412,18 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </div>
 </section>
 
+<div class="stats">
+<span class="stat"><b id="st-servers">0</b> servers</span>
+<span class="stat"><b id="st-members">0</b> members</span>
+<span class="stat"><b id="st-lang">0</b> languages</span>
+<span class="stat"><b id="st-cmds">0</b> commands</span>
+</div>
+<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
+
 <div class="final">
 <h2>Meet her first.</h2>
 <p class="sub">Not sure yet? Nara lives in her own support server, Nara's Nest. Drop in, say hi in #nara-chat, and try everything before inviting her anywhere. The Nest is open around the clock, and Nara is home. Come say hi.</p>
-<div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
+<div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 </div>
 
 <footer>
