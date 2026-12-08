@@ -114,6 +114,9 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .cta-final .steps-label { color: #cfc8f2; }
 .cta-final .cta-final-note { text-align: center; color: #cfc8f2; font-size: 13px; margin-top: 12px; }
 .cta-final .cta-final-note a { color: var(--gold); }
+.cta-checks { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin: 16px auto 0; padding: 0; max-width: 680px; }
+.cta-checks li { list-style: none; font-size: 13px; color: #f5f2ff; display: flex; align-items: center; gap: 6px; }
+.cta-checks li::before { content: "\2713"; color: var(--gold); font-weight: 700; }
 .stats { display: flex; gap: 8px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
 .stat { border: 1px solid var(--border); border-radius: 999px; padding: 7px 15px; font-size: 14px; background: var(--surface); }
 .stat b { font-size: 18px; }
@@ -525,8 +528,9 @@ footer strong { color: #fff; }
 <p class="sub">Free forever, no setup, no credit card, remove anytime. She works in servers, DMs, and group DMs.</p>
 <p class="steps-label">What happens after you add her:</p>
 <ol class="steps"><li><b>1</b>Add her to your server.</li><li><b>2</b>Say hi in any channel.</li><li><b>3</b>Come back tomorrow, she remembers you.</li></ol>
+<ul class="cta-checks"><li>Verified Discord app</li><li>No admin powers</li><li>DM memory stays in DMs</li><li>Delete memory anytime</li></ul>
 <div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-final-note">No admin powers. She only reads the chats where you talk to her. <a href="privacy.html">See what she can access.</a></p>
+<p class="cta-final-note">She only reads the chats where you talk to her. <a href="privacy.html">See what she can access.</a></p>
 <p class="cta-final-note">No server of your own? Install her to your account from the <a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory</a>.</p>
 </section>
 
@@ -848,9 +852,14 @@ footer strong { color: #fff; }
       if (target) { target.open = true; }
     });
   }
+  var cmdSavedOpen = null;
   if (cmdSearch) {
     cmdSearch.addEventListener("input", function () {
       var q = cmdSearch.value.trim().toLowerCase();
+      if (q && cmdSavedOpen === null) {
+        cmdSavedOpen = [];
+        for (var s0 = 0; s0 < cmdGroups.length; s0++) { cmdSavedOpen.push(cmdGroups[s0].open); }
+      }
       var shown = 0;
       for (var d = 0; d < cmdGroups.length; d++) {
         var g = cmdGroups[d];
@@ -864,9 +873,14 @@ footer strong { color: #fff; }
           if (match) { any = true; shown++; }
         }
         g.classList.toggle("hidden", !any);
-        g.open = q ? any : (d === 0);
+        g.open = q ? any : (cmdSavedOpen ? cmdSavedOpen[d] : (d === 0));
       }
-      if (cmdExpand && !q) { cmdExpand.textContent = "Expand all groups"; }
+      if (!q) { cmdSavedOpen = null; }
+      if (cmdExpand && !q) {
+        var allOpenNow = true;
+        for (var e3 = 0; e3 < cmdGroups.length; e3++) { if (!cmdGroups[e3].open) { allOpenNow = false; } }
+        cmdExpand.textContent = allOpenNow ? "Collapse all groups" : "Expand all groups";
+      }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
         : "Showing " + shown + " of 55 commands.";
