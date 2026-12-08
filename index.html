@@ -114,6 +114,9 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .cta-final .steps-label { color: #cfc8f2; }
 .cta-final .cta-final-note { text-align: center; color: #cfc8f2; font-size: 13px; margin-top: 12px; }
 .cta-final .cta-final-note a { color: var(--gold); }
+.cta-final .proof-strip { color: #cfc8f2; margin-top: 10px; }
+.cta-final .proof-strip a { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); color: #f5f2ff; }
+.cta-final .proof-strip a small { color: #cfc8f2; }
 .cta-checks { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin: 16px auto 0; padding: 0; max-width: 680px; }
 .cta-checks li { list-style: none; font-size: 13px; color: #f5f2ff; display: flex; align-items: center; gap: 6px; }
 .cta-checks li::before { content: "\2713"; color: var(--gold); font-weight: 700; }
@@ -165,7 +168,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </div>
 
 <div class="stats">
-<span class="stat"><b id="st-members">10,119</b> members</span>
+<span class="stat"><b id="st-members">10,218</b> members</span>
 <span class="stat"><b id="st-servers">59</b> servers</span>
 <span class="stat"><b id="st-lang">19</b> languages</span>
 <span class="stat"><b id="st-cmds">55</b> commands</span>
@@ -182,16 +185,16 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div class="mem-card"><div class="tag2" style="color:var(--c-memory)">LEARNED IN SERVERS</div><h3>Public memory</h3><p>Things learned in servers and public chats. These notes follow you across servers and DMs, so she recognizes you wherever you meet.</p></div>
 <div class="mem-card"><div class="tag2" style="color:var(--c-image)">LEARNED IN DMS</div><h3>Private memory</h3><p>Things learned in your DMs. These never leave your DM: they are never shown or used in any server or group chat. Ever.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">You stay in charge: /memory shows your notes, /fix edits one, /forget deletes one, and /reset erases everything. The full details live in the <a href="privacy.html">Privacy Policy</a>.</p>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">You stay in charge: <a href="#grp-chat">/memory</a> shows your notes, <a href="#grp-chat">/fix</a> edits one, <a href="#grp-chat">/forget</a> deletes one, and <a href="#grp-chat">/reset</a> erases everything. Each one is listed with its full description in the <a href="#grp-chat">Chat &amp; memory commands</a> below. The full details live in the <a href="privacy.html">Privacy Policy</a>.</p>
 </section>
 
 <section>
-<h2>Real exchanges, straight from a DM.</h2>
+<h2 id="exchanges">Real exchanges, straight from a DM.</h2>
 <p class="lede">Five real screenshots from a 1:1 DM with Nara, Dec 7, 2026. Cropped tight to each exchange. Three show at once on a wide screen, scroll for the other two.</p>
 <div class="feed">
 <div class="feed-head"><span class="hash">#</span> Direct message <span style="color:var(--muted);font-weight:600">&middot; Nara</span><span class="ex">DEC 7, 2026</span></div>
 <div class="feed-body">
-<figure class="shot"><img src="feed-mines.jpg" width="540" height="625" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara Mines game cashed out, 7 gems found, 3.87x multiplier"><figcaption>She ran a Mines game, found 7 gems, and cashed out 143 coins. 1:50 PM</figcaption></figure>
+<figure class="shot"><img src="feed-mines.jpg" width="540" height="625" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara Mines game cashed out, 7 gems found, 3.87x multiplier"><figcaption>She ran a Mines game, found 7 gems, and cashed out 143 coins. Play money only, nothing real is wagered. 1:50 PM</figcaption></figure>
 <figure class="shot"><img src="feed-image.jpg" width="540" height="715" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara generates a cute cat astronaut image"><figcaption>She drew this cat astronaut with /image, right in a DM. 3:07 PM</figcaption></figure>
 <figure class="shot"><img src="feed-miami.jpg" width="540" height="339" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara answers the weather in Miami, Florida"><figcaption>She checked the weather in Miami, Florida, live. 3:42 PM</figcaption></figure>
 <figure class="shot"><img src="feed-3dmodel.jpg" width="1133" height="1248" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara assembles a cute low-poly owl with big eyes"><figcaption>She built this low-poly owl with /3dmodel. 5:40 PM</figcaption></figure>
@@ -318,7 +321,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </div>
 </section>
 <section>
-<h2>She speaks 19 languages.</h2>
+<h2 id="languages">She speaks 19 languages.</h2>
 <p class="lede">She follows yours automatically: write to her in Spanish and she answers in Spanish. Tap a language to see her say hello. Example greetings.</p>
 <div class="lang-chips" id="lang-chips">
 <button type="button" data-lang="en" class="active">English</button>
@@ -372,10 +375,11 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 
 <section>
 <h2 id="commands">All 55 commands.</h2>
-<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it, the first one starts open. Underlined commands have a live reply, tap one to see it right here. Every command below carries a one-line note. Type /help inside Discord for the guided tour.</p>
+<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it, the first one starts open. A link straight to a group opens that group on arrival. Underlined commands have a live reply, tap one to see it right here. Every command below carries a one-line note. Type /help inside Discord for the guided tour.</p>
 <div class="cmd-search-wrap"><span class="cmd-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg></span><input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands"><kbd class="cmd-key" title="Press / to search">/</kbd><button type="button" class="cmd-clear" id="cmd-clear" aria-label="Clear search" hidden>&times;</button></div>
 <div class="cmd-suggest" id="cmd-suggest" hidden><span>Try:</span><button type="button" data-q="image">image</button><button type="button" data-q="voice">voice</button><button type="button" data-q="games">games</button><button type="button" data-q="remind">remind</button><button type="button" data-q="remember">remember</button></div>
-<p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
+<p class="cmd-count" id="cmd-count" role="status" aria-live="polite">Showing all 55 commands.</p>
+<div class="cmd-noresult" id="cmd-noresult" hidden><span>No command matches that word. Check the spelling, or try a shorter word.</span><button type="button" class="cmd-showall" id="cmd-showall">Show all commands</button></div>
 <button type="button" class="cmd-expand" id="cmd-expand">Expand all groups</button>
 <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 
@@ -434,6 +438,10 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-clear:hover { border-color: var(--accent); color: var(--accent); }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.cmd-noresult { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.cmd-noresult[hidden] { display: none; }
+.cmd-showall { border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.cmd-showall:hover, .cmd-showall:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
 .cmd-suggest { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
 .cmd-suggest[hidden] { display: none; }
 .cmd-suggest button { border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -506,10 +514,10 @@ footer strong { color: #fff; }
 </section>
 
 <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-proof">Already in <b id="st-servers-cta">59</b> servers with <b id="st-members-cta">10,119</b> members. Free forever, no setup, remove anytime.</p>
+<p class="cta-proof">Already in <b id="st-servers-cta">59</b> servers with <b id="st-members-cta">10,218</b> members. Free forever, no setup, remove anytime.</p>
 
 <section>
-<h2>What just shipped.</h2>
+<h2 id="changelog">What just shipped.</h2>
 <details class="ship-list"><summary><span class="ship-t">See the latest changes</span><span class="ship-n">3</span><span class="chev">+</span><span class="ship-d">The newest changes, in plain English. No internal notes, no one else's words.</span></summary>
 <div class="ship"><div class="date">Dec 7, 2026</div><b>Watches stop the moment you press Stop</b><p>Even mid-round, the watch stays stopped.</p></div>
 <div class="ship"><div class="date">Dec 6, 2026</div><b>Short, lively replies by default</b><p>Nara answers to the point first, then offers detail.</p></div>
@@ -531,27 +539,28 @@ footer strong { color: #fff; }
 
 
 <div class="final">
-<h2>Meet her first.</h2>
+<h2 id="meet">Meet her first.</h2>
 <p class="sub">Not sure yet? Nara lives in her own support server, Nara's Nest. Drop in, say hi in #nara-chat, and try everything before inviting her anywhere.</p>
 <p class="nest-live" id="nest-live"><span class="dot"></span><span id="nest-live-text">The Nest is open around the clock, and Nara is home. Come say hi.</span></p>
 <div class="cta-row"><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Try her first, then add her</a><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a></div>
 </div>
 
 <section class="cta-final">
-<h2>Add Nara to your server.</h2>
+<h2 id="get-started">Add Nara to your server.</h2>
 <p class="sub">Free forever, no setup, no credit card, remove anytime. She works in servers, DMs, and group DMs.</p>
 <p class="steps-label">What happens after you add her:</p>
 <ol class="steps"><li><b>1</b>Add her to your server.</li><li><b>2</b>Say hi in any channel.</li><li><b>3</b>Come back tomorrow, she remembers you.</li></ol>
 <ul class="cta-checks"><li>Verified Discord app</li><li>No admin powers</li><li>DM memory stays in DMs</li><li>Delete memory anytime</li></ul>
-<p class="cta-proof" style="color:#cfc8f2">Join <b id="st-members-final">10,119</b> members in <b id="st-servers-final">59</b> servers already talking to her.</p>
+<p class="cta-proof" style="color:#cfc8f2">Nara is already in <b id="st-servers-final">59</b> servers, with <b id="st-members-final">10,218</b> members in total.</p>
+<div class="proof-strip"><span>Check her before you add her:</span><a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg <small>votes and reviews</small></a><a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener">bots.gg <small>independent listing</small></a><a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener">Discord Bot List <small>independent listing</small></a><a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory <small>official profile</small></a></div>
 <div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 <p class="cta-final-note">She only reads the chats where you talk to her. <a href="privacy.html">See what she can access.</a></p>
 <p class="cta-final-note">No server of your own? Install her to your account from the <a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory</a>.</p>
 </section>
 
 <section>
-<h2>Play Mines, right here.</h2>
-<p class="lede">The real game, not a picture of it. Twenty-five tiles, three mines. Find all twenty-two gems without hitting a mine. Tap a tile to play.</p>
+<h2 id="play-mines">Play Mines, right here.</h2>
+<p class="lede">The real game, not a picture of it. Twenty-five tiles, three mines. Find all twenty-two gems without hitting a mine. Tap a tile to play. The coins are play money only, nothing real is wagered.</p>
 <div class="mines-play">
 <div class="mines-head"><b>Mines</b><span class="score" id="mines-score">Gems found: 0 / 22</span><button class="btn btn-ghost btn-sm" id="mines-reset" type="button">New game</button></div>
 <div class="mines-grid" id="mines-grid"></div>
@@ -562,8 +571,8 @@ footer strong { color: #fff; }
 </section>
 
 <section>
-<h2>What members ask Nara to make.</h2>
-<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. The first tile shows a real result from Dec 7, 2026; the rest are prompts to try. Tap a tile to copy its prompt, then paste it in Discord and try it yourself. Filter by what she made.</p>
+<h2 id="gallery-showcase">What members ask Nara to make.</h2>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. One tile is a real result from Dec 7, 2026; the other seven are prompts to try. Tap a tile to copy its prompt, then paste it in Discord and try it yourself. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All <span class="cnt">8</span></button>
 <button type="button" data-filter="image">Images <span class="cnt">4</span></button>
@@ -606,7 +615,7 @@ footer strong { color: #fff; }
     }
     requestAnimationFrame(step);
   }
-  var FALLBACK = { servers: 59, members: 10119, languages: 19, commands: 55 };
+  var FALLBACK = { servers: 59, members: 10218, languages: 19, commands: 55 };
   function showStats(s) {
     countUp(document.getElementById("st-servers"), s.servers, 900);
     countUp(document.getElementById("st-members"), s.members, 1100);
@@ -838,6 +847,13 @@ footer strong { color: #fff; }
       cmdExpand.textContent = allOpen ? "Expand all groups" : "Collapse all groups";
     });
   }
+  function openGroupFromHash() {
+    if (!window.location.hash) { return; }
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (target && target.classList && target.classList.contains("cmd-group")) { target.open = true; }
+  }
+  openGroupFromHash();
+  window.addEventListener("hashchange", openGroupFromHash);
   var cmdJump = document.querySelectorAll(".cmd-jump a");
   var jumpCurrent = null;
   function setJumpActive(id) {
@@ -874,6 +890,14 @@ footer strong { color: #fff; }
   var cmdKey = document.querySelector(".cmd-key");
   if (cmdClear && cmdSearch) {
     cmdClear.addEventListener("click", function () {
+      cmdSearch.value = "";
+      cmdSearch.dispatchEvent(new Event("input"));
+      cmdSearch.focus();
+    });
+  }
+  var cmdShowAll = document.getElementById("cmd-showall");
+  if (cmdShowAll && cmdSearch) {
+    cmdShowAll.addEventListener("click", function () {
       cmdSearch.value = "";
       cmdSearch.dispatchEvent(new Event("input"));
       cmdSearch.focus();
@@ -933,6 +957,12 @@ footer strong { color: #fff; }
         for (var e3 = 0; e3 < cmdGroups.length; e3++) { if (!cmdGroups[e3].open) { allOpenNow = false; } }
         cmdExpand.textContent = allOpenNow ? "Collapse all groups" : "Expand all groups";
       }
+      var cmdNoResult = document.getElementById("cmd-noresult");
+      var cmdNoMatch = !!(q && shown === 0);
+      if (cmdNoResult) { cmdNoResult.hidden = !cmdNoMatch; }
+      if (cmdExpand) { cmdExpand.hidden = cmdNoMatch; }
+      var cmdJumpNav = document.querySelector(".cmd-jump");
+      if (cmdJumpNav) { cmdJumpNav.hidden = cmdNoMatch; }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
         : (q ? "Results for \"" + cmdSearch.value.trim() + "\": " + shown + " of 55 commands." : "Showing all 55 commands.");
