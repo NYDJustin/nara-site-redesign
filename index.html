@@ -46,10 +46,10 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; }
 .btn-ghost-light { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; font-weight: 600; }
 .btn-sm { padding: 7px 14px; font-size: 13px; }
-.hero-band { border-radius: 20px; padding: 0 0 22px; margin-top: 14px; background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; position: relative; overflow: hidden; }
+.hero-band { border-radius: 20px; padding: 0 0 16px; margin-top: 14px; background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; position: relative; overflow: hidden; }
 .hero-band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 12% 30%, #ffd166 60%, transparent 61%), radial-gradient(1.6px 1.6px at 32% 70%, #fff 60%, transparent 61%), radial-gradient(2px 2px at 55% 20%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 71% 62%, #ffd166 60%, transparent 61%), radial-gradient(1.8px 1.8px at 86% 28%, #fff 60%, transparent 61%), radial-gradient(1.4px 1.4px at 93% 74%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 43% 88%, #ffd166 60%, transparent 61%), radial-gradient(1.3px 1.3px at 5% 82%, #fff 60%, transparent 61%); opacity: .8; }
 .hero-band nav, .hero-band .hero { position: relative; }
-.hero-band nav { padding: 16px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.hero-band nav { padding: 12px 18px 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .hero-band .nav-links { color: #e9e4ff; }
 .hero-band .logo-name { color: #fff; }
 .hero-band .logo { background: transparent; border-radius: 50%; width: auto; height: auto; }
@@ -57,12 +57,12 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .hero { text-align: center; padding: 8px 18px 0; }
 .hero-band .badge { display: inline-block; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #e9e4ff; }
 .badge .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
-.hero-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); margin-top: 18px; }
-.hero h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin: 14px auto 0; max-width: 560px; color: #fff; }
+.hero-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); margin-top: 14px; }
+.hero h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin: 10px auto 0; max-width: 560px; color: #fff; }
 .hero h1 .gold { color: var(--gold); }
-.hero-band .nest-link { margin: 12px auto 0; font-size: 13px; }
-.hero-band .nest-link a { color: #cfc8f2; text-decoration: underline; text-underline-offset: 3px; }
-.hero-band .sub { color: #cfc8f2; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
+.hero-band .vfy { color: var(--gold); font-size: 13px; font-weight: 700; margin: 10px auto 0; }
+.hero .cta-row { margin-top: 14px; }
+.hero-band .sub { color: #cfc8f2; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 8px auto 0; }
 .hero-band .stat { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #f5f2ff; }
 .hero-band .updated { color: #b9b0e0; }
 .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
@@ -96,11 +96,11 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <img class="hero-avatar" src="https://nara.is-a.dev/nara-avatar.gif" alt="Nara, a purple owl" onerror="this.onerror=null;this.src='https://nara.is-a.dev/nara-mark.png'">
 <span class="badge"><span class="dot"></span>Free forever &middot; No setup, just say hi</span>
 <h1>Nara is the Discord companion who <span class="gold">remembers you.</span></h1>
-<p class="sub">She chats in 19 languages, searches the live web, plays games, makes art and sounds, and never forgets what matters to you.</p>
+<p class="sub">She chats in 19 languages, searches the live web, plays games, makes art and voice notes, and keeps your reminders, watches, and tasks.</p>
 <div class="cta-row">
-<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a>
+<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost-light" href="https://discord.gg/zAnc7FJmxW">Visit Nara's Nest</a>
 </div>
-<p class="nest-link"><a href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></p>
+<p class="vfy">&#10003; A verified Discord app</p>
 </div>
 </div>
 
@@ -175,7 +175,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <h2>Real exchanges, straight from a DM.</h2>
 <p class="lede">Five real screenshots from a 1:1 DM with Nara, Dec 7, 2026. Cropped tight to each exchange, nothing re-typed, nothing staged.</p>
 <div class="feed">
-<div class="feed-head"><span class="hash">#</span> Direct message <span style="color:var(--muted);font-weight:600">&middot; Nara</span><span class="ex">REAL &middot; DEC 7, 2026</span></div>
+<div class="feed-head"><span class="hash">#</span> Direct message <span style="color:var(--muted);font-weight:600">&middot; Nara</span><span class="ex">DEC 7, 2026</span></div>
 <div class="feed-body">
 <figure class="shot"><img src="feed-image.jpg" alt="Real Discord DM screenshot: Nara generates a cute cat astronaut image"><figcaption>/image &middot; 3:07 PM &middot; image generated</figcaption></figure>
 <figure class="shot"><img src="feed-miami.jpg" alt="Real Discord DM screenshot: Nara answers the weather in Miami, Florida"><figcaption>Weather in Miami &middot; 3:42 PM &middot; Miami, Florida, United States</figcaption></figure>
@@ -186,7 +186,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </div>
 </section>
 
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
+<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 
 <section>
 <h2 id="features">What Nara can do.</h2>
@@ -253,7 +253,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div class="module">
 <span class="icon" style="background:var(--c-voice)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
 <div><h3>Take her anywhere.</h3>
-<p>Install Nara to your Discord account and she works in your DMs and in any server you visit, no invite needed. Server admins can also add her the classic way, with the button above.</p>
+<p>Install Nara to your Discord account and she works in your DMs and in any server you visit, no invite needed. Server admins can also add her the classic way, with the Add Nara to your server button at the top of this page.</p>
 </div>
 </div>
 </section>
@@ -321,10 +321,13 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <style>
 .nara-msg { display: flex; gap: 10px; align-items: flex-start; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.g-tile { border-radius: 12px; height: 150px; position: relative; overflow: hidden; }
+.g-tile { border-radius: 12px; height: 150px; position: relative; overflow: hidden; cursor: pointer; }
 .g-tile .cap { position: absolute; left: 10px; bottom: 8px; right: 10px; color: #fff; font-size: 12px; line-height: 1.4; }
 .g-tile .cmd { display: block; font-size: 11px; opacity: .85; margin-top: 2px; }
 .g-tile.hidden { display: none; }
+.g-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.g-tile::after { content: "Copy"; position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 999px; }
+.g-tile.copied::after { content: "Copied!"; background: var(--gold); color: #221d3a; }
 .wave-w { display: flex; gap: 2px; align-items: center; height: 22px; margin-bottom: 6px; }
 .wave-w i { width: 3px; background: #fff; border-radius: 2px; display: block; opacity: .85; }
 .g-tile .cap-top { position: absolute; left: 10px; top: 10px; right: 10px; }
@@ -333,7 +336,13 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; margin: 4px 0 6px; }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
-.cmd-group h3 { margin: 0; font-size: 14px; }
+.cmd-group summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; flex-wrap: wrap; }
+.cmd-group summary::-webkit-details-marker { display: none; }
+.cmd-group .cmd-t { margin-right: auto; }
+.cmd-group .cmd-n { font-size: 12px; font-weight: 400; color: var(--muted); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; }
+.cmd-group .cmd-d { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--muted); }
+.cmd-group .chev { color: var(--muted); font-weight: 400; transition: transform .15s ease; }
+.cmd-group[open ] .chev { transform: rotate(45deg); }
 .cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
 .cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -359,7 +368,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 
 <section>
 <h2>What members ask Nara to make.</h2>
-<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Try one yourself with /imagine, /3dmodel, or /sfx. Filter by what she made.</p>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Tap a tile to copy its prompt, then paste it in Discord and try it yourself. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All</button>
 <button type="button" data-filter="image">Images</button>
@@ -367,29 +376,29 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <button type="button" data-filter="sound">Sound</button>
 </div>
 <div class="gallery" id="gallery" style="margin-top:12px">
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="3d" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="3d" style="background:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><div class="cap">a dragon made of stained glass<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="sound" style="background:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx &middot; 0:24</span></div></div>
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><div class="cap">a floating market at dawn<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="sound" style="background:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx &middot; 0:31</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="background:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><div class="cap">a dragon made of stained glass<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="background:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><div class="cap">a floating market at dawn<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="background:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
 </div>
 <p class="note">The gallery updates as members create.</p>
 </section>
 
 <section>
 <h2 id="commands">All 55 commands.</h2>
-<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Type /help inside Discord for the guided tour.</p>
+<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it. Type /help inside Discord for the guided tour.</p>
 <input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands">
 <p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
-<div class="cmd-group"><h3>Chat &amp; memory</h3><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></div>
-<div class="cmd-group"><h3>Create</h3><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></div>
-<div class="cmd-group"><h3>Search &amp; tasks</h3><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></div>
-<div class="cmd-group"><h3>Games</h3><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></div>
-<div class="cmd-group"><h3>Casino &amp; rewards</h3><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></div>
-<div class="cmd-group"><h3>Talk &amp; decide</h3><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></div>
+<details class="cmd-group"><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Talk &amp; decide</span><span class="cmd-n">4</span><span class="chev">+</span><span class="cmd-d">Debates, polls, and feedback.</span></summary><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></details>
 </section>
 
 <section>
@@ -401,10 +410,10 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <div class="price premium"><div class="p-name">Premium</div><div class="p-big">$4.99 / month</div>
 <p>200 images, 100 voice, 50 3D a day.<br>12 hand sessions a day.<br>Your caps, everywhere you go.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations.</p>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations. A hand session is Nara driving a web page for you, step by step.</p>
 </section>
 
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
+<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 <p class="cta-proof">Already in <b id="st-servers-cta">59</b> servers with <b id="st-members-cta">10,096</b> members. Free forever, no setup, remove anytime.</p>
 
 <section>
@@ -418,12 +427,12 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <section>
 <h2 id="faq">Questions, answered.</h2>
 <div style="margin-top:14px">
-<div class="faq-item"><button class="faq-q" type="button">Is Nara free?<span class="chev">+</span></button><div class="faq-a">Yes. Chatting, memory, search, games, and a daily creation allowance are free forever. Optional Premium ($4.99/mo) raises the image, audio, 3D, and hand-session limits for heavy creators, and Moonstone packs top up extra creations.</div></div>
-<div class="faq-item"><button class="faq-q" type="button">Which AI does she use?<span class="chev">+</span></button><div class="faq-a">Not one fixed model. Nara runs a pool of leading AI models that race on every reply, so answers stay fast and strong, with a second-opinion panel for questions that deserve extra care.</div></div>
-<div class="faq-item"><button class="faq-q" type="button">How do I set her up?<span class="chev">+</span></button><div class="faq-a">There is no setup. Add her to a server, or install her to your own account, then just talk to her in plain chat. /tour gives you the two-minute tour, and /help the full map.</div></div>
-<div class="faq-item"><button class="faq-q" type="button">Which languages does she speak?<span class="chev">+</span></button><div class="faq-a">19 languages, and she follows yours automatically: write to her in Spanish and she answers in Spanish. You can also lock one language anytime with /language.</div></div>
-<div class="faq-item"><button class="faq-q" type="button">What is Moon Casino?<span class="chev">+</span></button><div class="faq-a">Her virtual-coin casino: slots, blackjack, bluff, and mines, plus a dice arena inside her Activity. Coins are play money, earned from a daily claim and from playing, never bought with real money.</div></div>
-<div class="faq-item"><button class="faq-q" type="button">What does she remember about me?<span class="chev">+</span></button><div class="faq-a">Short notes, split into public and private. The full picture lives in <a href="#memory">Her memory, your rules</a>.</div></div>
+<div class="faq-item open"><button class="faq-q" type="button">Is Nara free?<span class="chev">−</span></button><div class="faq-a">Yes. Chatting, memory, search, games, and a daily creation allowance are free forever. Optional Premium ($4.99/mo) raises the image, audio, 3D, and hand-session limits for heavy creators, and Moonstone packs top up extra creations.</div></div>
+<div class="faq-item open"><button class="faq-q" type="button">Which AI does she use?<span class="chev">−</span></button><div class="faq-a">Not one fixed model. Nara runs a pool of leading AI models that race on every reply, so answers stay fast and strong, with a second-opinion panel for questions that deserve extra care.</div></div>
+<div class="faq-item open"><button class="faq-q" type="button">How do I set her up?<span class="chev">−</span></button><div class="faq-a">There is no setup. Add her to a server, or install her to your own account, then just talk to her in plain chat. /tour gives you the two-minute tour, and /help the full map.</div></div>
+<div class="faq-item open"><button class="faq-q" type="button">Which languages does she speak?<span class="chev">−</span></button><div class="faq-a">19 languages, and she follows yours automatically: write to her in Spanish and she answers in Spanish. You can also lock one language anytime with /language.</div></div>
+<div class="faq-item open"><button class="faq-q" type="button">What is Moon Casino?<span class="chev">−</span></button><div class="faq-a">Her virtual-coin casino: slots, blackjack, bluff, and mines, plus a dice arena inside her Activity. Coins are play money, earned from a daily claim and from playing, never bought with real money.</div></div>
+<div class="faq-item open"><button class="faq-q" type="button">What does she remember about me?<span class="chev">−</span></button><div class="faq-a">Short notes, split into public and private. The full picture lives in <a href="#memory">Her memory, your rules</a>.</div></div>
 </div>
 </section>
 
@@ -431,7 +440,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <div class="final">
 <h2>Meet her first.</h2>
 <p class="sub">Not sure yet? Nara lives in her own support server, Nara's Nest. Drop in, say hi in #nara-chat, and try everything before inviting her anywhere. The Nest is open around the clock, and Nara is home. Come say hi.</p>
-<div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
+<div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 </div>
 
 <footer>
@@ -501,7 +510,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
 
   var replies = {
     chat: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Short first, detail when you ask. I answer to the point, in your language, and I remember what you told me.</div></div></div>',
-    image: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here it is.</div><div class="img-tile"><div class="cap">a cat astronaut floating above a neon city &middot; /imagine &middot; 1 of 30 free today</div></div></div></div>',
+    image: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here it is.</div><div class="img-tile"><div class="cap">a cat astronaut floating above a neon city &middot; /image &middot; 1 of 30 free today</div></div></div></div>',
     "3dmodel": '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Your model is ready. Turn it around, zoom in, and keep it in your library.</div><div class="img-tile" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse &middot; /3dmodel &middot; 1 of 15 free today</div></div></div></div>',
     sfx: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here is your sound, 0:24 of rain on a tin roof.</div><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div></div>',
     voice: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Voice note, 0:14. I answered in voice too, and left the text below so you can read it later.</div><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div></div>',
@@ -598,6 +607,40 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     });
   }
 
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyTile(tile) {
+    var cap = tile.querySelector(".cap");
+    var cmdEl = tile.querySelector(".cmd");
+    if (!cap || !cmdEl || tile.classList.contains("copied")) { return; }
+    var cmd = cmdEl.textContent.split("\u00b7")[0].trim();
+    var prompt = "";
+    for (var n = 0; n < cap.childNodes.length; n++) {
+      if (cap.childNodes[n].nodeType === 3) { prompt += cap.childNodes[n].textContent; }
+    }
+    var text = cmd + " " + prompt.trim();
+    var old = cmdEl.textContent;
+    function done() {
+      tile.classList.add("copied");
+      cmdEl.textContent = "Copied! Paste it in Discord.";
+      setTimeout(function () { tile.classList.remove("copied"); cmdEl.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  for (var k = 0; k < tiles.length; k++) {
+    tiles[k].addEventListener("click", function () { copyTile(this); });
+    tiles[k].addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); copyTile(this); }
+    });
+  }
+
   var cmdSearch = document.getElementById("cmd-search");
   var cmdCount = document.getElementById("cmd-count");
   var cmdGroups = document.querySelectorAll(".cmd-group");
@@ -614,6 +657,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
       for (var d = 0; d < cmdGroups.length; d++) {
         var any = cmdGroups[d].querySelectorAll("code:not([style*='none'])").length > 0;
         cmdGroups[d].classList.toggle("hidden", !any);
+        cmdGroups[d].open = q ? any : false;
       }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
