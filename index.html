@@ -109,7 +109,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <span class="stat"><b id="st-lang">19</b> languages</span>
 <span class="stat"><b id="st-cmds">55</b> commands</span>
 </div>
-<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
+<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago.</span></div>
 <div class="proof-strip"><span>Listed on independent bot directories:</span><a href="https://top.gg/bot/1561503616794099822">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822">bots.gg</a></div>
 
 
@@ -400,7 +400,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <div class="price premium"><div class="p-name">Premium</div><div class="p-big">$4.99 / month</div>
 <p>200 images, 100 voice, 50 3D a day.<br>12 hand sessions a day.<br>Your caps, everywhere you go.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations. <a href="#">See pricing &rsaquo;</a></p>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations.</p>
 </section>
 
 <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
@@ -408,10 +408,9 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <section>
 <h2>What just shipped.</h2>
 <p class="lede">The newest changes, in plain English. No internal notes, no one else's words.</p>
-<div class="ship"><div class="date">Dec 7, 2026</div><b>Watch notifications respect Stop right away</b><p>Press stop and the watch stops, even mid-round.</p></div>
+<div class="ship"><div class="date">Dec 7, 2026</div><b>Watches stop the moment you press Stop</b><p>Press stop and the watch stops, even mid-round.</p></div>
 <div class="ship"><div class="date">Dec 6, 2026</div><b>Short, lively replies by default</b><p>Nara answers to the point first, then offers detail.</p></div>
-<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands go direct-first</b><p>Hands open the web directly first, and only fall back to the proxy when needed.</p></div>
-<div class="more" style="color:var(--accent)">See every announcement &rsaquo;</div>
+<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands start faster now</b><p>Pages open directly, so Hands get going without waiting.</p></div>
 </section>
 
 <section>
@@ -462,7 +461,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     var upd = document.getElementById("st-updated");
     if (upd && s.updated) {
       var mins = Math.max(0, Math.round((Date.now() - new Date(s.updated).getTime()) / 60000));
-      upd.textContent = "Live, updated " + mins + " min ago from a small hourly file. If the file is late, the last numbers stay.";
+      upd.textContent = "Live, updated " + mins + " min ago.";
     }
   }
   fetch("stats.json", { cache: "no-store" })
