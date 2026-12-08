@@ -39,17 +39,17 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .logo { width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; }
 .logo-name { font-weight: 800; font-size: 18px; }
 .nav-links { margin-left: auto; display: flex; gap: 14px; font-size: 13px; color: var(--muted); align-items: center; flex-wrap: wrap; }
-.btn { display: inline-block; text-decoration: none;
+.btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 700; border: 1px solid transparent; cursor: pointer; }
 .nav-links a { color: inherit; text-decoration: none; }
-.nav-links a:hover { color: var(--gold); } border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 700; border: 1px solid transparent; cursor: pointer; }
+.nav-links a:hover { color: var(--gold); }
 .btn-primary { background: var(--gold); color: #221d3a; }
 .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; }
 .btn-ghost-light { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; font-weight: 600; }
 .btn-sm { padding: 7px 14px; font-size: 13px; }
-.hero-band { border-radius: 20px; padding: 0 0 22px; margin-top: 14px; background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; position: relative; overflow: hidden; }
+.hero-band { border-radius: 20px; padding: 0 0 16px; margin-top: 14px; background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; position: relative; overflow: hidden; }
 .hero-band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 12% 30%, #ffd166 60%, transparent 61%), radial-gradient(1.6px 1.6px at 32% 70%, #fff 60%, transparent 61%), radial-gradient(2px 2px at 55% 20%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 71% 62%, #ffd166 60%, transparent 61%), radial-gradient(1.8px 1.8px at 86% 28%, #fff 60%, transparent 61%), radial-gradient(1.4px 1.4px at 93% 74%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 43% 88%, #ffd166 60%, transparent 61%), radial-gradient(1.3px 1.3px at 5% 82%, #fff 60%, transparent 61%); opacity: .8; }
 .hero-band nav, .hero-band .hero { position: relative; }
-.hero-band nav { padding: 16px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.hero-band nav { padding: 12px 18px 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .hero-band .nav-links { color: #e9e4ff; }
 .hero-band .logo-name { color: #fff; }
 .hero-band .logo { background: transparent; border-radius: 50%; width: auto; height: auto; }
@@ -57,12 +57,12 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .hero { text-align: center; padding: 8px 18px 0; }
 .hero-band .badge { display: inline-block; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #e9e4ff; }
 .badge .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
-.hero-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); margin-top: 18px; }
-.hero h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin: 14px auto 0; max-width: 560px; color: #fff; }
+.hero-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); margin-top: 14px; }
+.hero h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin: 10px auto 0; max-width: 560px; color: #fff; }
 .hero h1 .gold { color: var(--gold); }
-.hero-band .nest-link { margin: 12px auto 0; font-size: 13px; }
-.hero-band .nest-link a { color: #cfc8f2; text-decoration: underline; text-underline-offset: 3px; }
-.hero-band .sub { color: #cfc8f2; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
+.hero-band .vfy { color: var(--gold); font-size: 13px; font-weight: 700; margin: 10px auto 0; }
+.hero .cta-row { margin-top: 14px; }
+.hero-band .sub { color: #cfc8f2; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 8px auto 0; }
 .hero-band .stat { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #f5f2ff; }
 .hero-band .updated { color: #b9b0e0; }
 .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
@@ -72,6 +72,8 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .stat b { font-size: 13px; }
 .updated { font-size: 11px; color: var(--muted); margin-top: 8px; }
 .updated .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 5px; }
+.proof-strip { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.proof-strip a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 700; }
 section { padding: 30px 0 6px; }
 h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .lede { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
@@ -93,14 +95,22 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <img class="hero-avatar" src="https://nara.is-a.dev/nara-avatar.gif" alt="Nara, a purple owl" onerror="this.onerror=null;this.src='https://nara.is-a.dev/nara-mark.png'">
 <span class="badge"><span class="dot"></span>Free forever &middot; No setup, just say hi</span>
 <h1>Nara is the Discord companion who <span class="gold">remembers you.</span></h1>
-<p class="sub">She chats in 19 languages, searches the live web, plays games, makes art and sounds, and never forgets what matters to you.</p>
+<p class="sub">She chats in 19 languages, searches the live web, plays games, makes art and voice notes, and keeps your reminders, watches, and tasks.</p>
 <div class="cta-row">
-<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a>
+<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a><a class="btn btn-ghost-light" href="https://discord.gg/zAnc7FJmxW">Visit Nara's Nest</a>
 </div>
-<p class="nest-link"><a href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></p>
+<p class="vfy">&#10003; A verified Discord app</p>
 </div>
 </div>
 
+<div class="stats">
+<span class="stat"><b id="st-servers">59</b> servers</span>
+<span class="stat"><b id="st-members">10,096</b> members</span>
+<span class="stat"><b id="st-lang">19</b> languages</span>
+<span class="stat"><b id="st-cmds">55</b> commands</span>
+</div>
+<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago.</span></div>
+<div class="proof-strip"><span>Listed on independent bot directories:</span><a href="https://top.gg/bot/1561503616794099822">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822">bots.gg</a></div>
 
 
 <style>
@@ -184,23 +194,22 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div class="module">
 <span class="icon" style="background:var(--c-memory)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
 <div><h3>She remembers you.</h3>
-<p>Long-term memory is Nara's heart: she keeps short notes about your name, interests, and plans, kept in two strictly separated segments, public and private, and recalls what matters when it matters.</p>
-<ul><li>Public memory follows you across servers and DMs, so she recognizes you wherever you meet.</li><li>Private memory never leaves your DM, and is never shown or used in any server or group chat. Ever.</li><li>/memory shows your notes, /fix edits one, /forget deletes one, and /reset erases everything.</li></ul>
-<div class="more" style="color:var(--c-memory)">How memory works &rsaquo;</div></div>
+<p>Long-term memory is Nara's heart: she keeps short notes about your name, interests, and plans, and recalls what matters when it matters.</p>
+<div class="more" style="color:var(--c-memory)"><a href="#memory" style="color:inherit">How memory works &rsaquo;</a></div></div>
 </div>
 
 <div class="module">
 <span class="icon" style="background:var(--c-search)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
 <div><h3>Live web search.</h3>
 <p>Ask about today's news, prices, or scores. She searches the web across several providers and answers with sources, instead of guessing from stale training data.</p>
-<div class="more" style="color:var(--c-search)">How search works &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
 <span class="icon" style="background:var(--c-hands)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
 <div><h3>Hands, when words are not enough.</h3>
 <p>Share a web page or a web game and ask her to try it: she opens it in her own careful browser and you watch a live view update in place while she works. Give her step-by-step instructions and she follows them in order; steer her mid-task or stop her with a word. She never signs in, never pays, and stops at any login wall.</p>
-<div class="more" style="color:var(--c-hands)">How hands work &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
@@ -208,7 +217,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div><h3>Images and sound effects.</h3>
 <p>She draws pictures on request and generates sound effects (rain, thunder, a busy caf&eacute;), delivered straight into your chat.</p>
 <ul><li>30 images a day free, 200 with Premium.</li><li>Every image keeps its settings, so you can remake it.</li></ul>
-<div class="more" style="color:var(--c-image)">How images work &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
@@ -216,35 +225,35 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div><h3>Voice in, voice out.</h3>
 <p>Send her a voice note and she understands it; ask for a spoken reply and she talks back. Speech runs on a multi-provider cascade with a local fallback.</p>
 <ul><li>25 voice notes a day free, 100 with Premium.</li></ul>
-<div class="more" style="color:var(--c-voice)">How voice works &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
 <span class="icon" style="background:var(--c-remind)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
 <div><h3>Reminders, watches and tasks.</h3>
 <p>One-off reminders, recurring schedules, topic watches that DM you when something new appears, and background research tasks she completes while you do other things.</p>
-<div class="more" style="color:var(--c-remind)">How reminders work &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
 <span class="icon" style="background:var(--c-games)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
 <div><h3>Games, a casino and debates.</h3>
 <p>Hangman, trivia with modes, word-chain, emoji and picture guessing, twenty questions, truth or dare, interactive stories and polls with real buttons, plus a virtual-coin casino (slots, blackjack, bluff, mines) and debates with a live audience vote.</p>
-<div class="more" style="color:var(--c-games)">How games work &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
 <span class="icon" style="background:var(--c-opinion)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
 <div><h3>A second opinion, on demand.</h3>
 <p>Run a /search, then tap Ask: a two-brain panel drafts the answer, a second brain reviews it and writes the final version. A little slower, noticeably sharper, for questions that deserve it.</p>
-<div class="more" style="color:var(--c-opinion)">How second opinion works &rsaquo;</div></div>
+</div>
 </div>
 
 <div class="module">
 <span class="icon" style="background:var(--c-voice)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
 <div><h3>Take her anywhere.</h3>
 <p>Install Nara to your Discord account and she works in your DMs and in any server you visit, no invite needed. Server admins can also add her the classic way, with the button above.</p>
-<div class="more" style="color:var(--c-voice)">How to add Nara &rsaquo;</div></div>
+</div>
 </div>
 </section>
 
@@ -271,14 +280,14 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 @media (max-width: 560px) { .mem-grid { grid-template-columns: 1fr; } }
 </style>
 
-<section>
+<section id="memory">
 <h2>Her memory, your rules.</h2>
 <p class="lede">Nara keeps two kinds of notes about you, and the wall between them is hard.</p>
 <div class="mem-grid">
 <div class="mem-card"><div class="tag2" style="color:var(--c-memory)">PUBLIC MEMORY</div><h3>Learned in servers</h3><p>Things learned in servers and public chats. These notes follow you across servers and DMs, so she recognizes you wherever you meet.</p></div>
 <div class="mem-card"><div class="tag2" style="color:var(--c-image)">PRIVATE MEMORY</div><h3>Learned in DMs</h3><p>Things learned in your DMs. These never leave your DM: they are never shown or used in any server or group chat. Ever.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">You stay in charge: /memory shows your notes, /fix edits one, /forget deletes one, and /reset erases everything. The full details live in the <a href="#">Privacy Policy</a>.</p>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">You stay in charge: /memory shows your notes, /fix edits one, /forget deletes one, and /reset erases everything. The full details live in the <a href="privacy.html">Privacy Policy</a>.</p>
 </section>
 
 <section>
@@ -348,8 +357,8 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </style>
 
 <section>
-<h2>Made by Nara, in real servers.</h2>
-<p class="lede">No stock art, no renders from a brochure. Members asked, Nara made it, and it stayed in the channel. Filter by what she made.</p>
+<h2>What members ask Nara to make.</h2>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Try one yourself with /imagine, /3dmodel, or /sfx. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All</button>
 <button type="button" data-filter="image">Images</button>
@@ -391,7 +400,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <div class="price premium"><div class="p-name">Premium</div><div class="p-big">$4.99 / month</div>
 <p>200 images, 100 voice, 50 3D a day.<br>12 hand sessions a day.<br>Your caps, everywhere you go.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations. <a href="#">See pricing &rsaquo;</a></p>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations.</p>
 </section>
 
 <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
@@ -399,10 +408,9 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <section>
 <h2>What just shipped.</h2>
 <p class="lede">The newest changes, in plain English. No internal notes, no one else's words.</p>
-<div class="ship"><div class="date">Dec 7, 2026</div><b>Watch notifications respect Stop right away</b><p>Press stop and the watch stops, even mid-round.</p></div>
+<div class="ship"><div class="date">Dec 7, 2026</div><b>Watches stop the moment you press Stop</b><p>Press stop and the watch stops, even mid-round.</p></div>
 <div class="ship"><div class="date">Dec 6, 2026</div><b>Short, lively replies by default</b><p>Nara answers to the point first, then offers detail.</p></div>
-<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands go direct-first</b><p>Hands open the web directly first, and only fall back to the proxy when needed.</p></div>
-<div class="more" style="color:var(--accent)">See every announcement &rsaquo;</div>
+<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands start faster now</b><p>Pages open directly, so Hands get going without waiting.</p></div>
 </section>
 
 <section>
@@ -413,18 +421,10 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <div class="faq-item"><button class="faq-q" type="button">How do I set her up?<span class="chev">+</span></button><div class="faq-a">There is no setup. Add her to a server, or install her to your own account, then just talk to her in plain chat. /tour gives you the two-minute tour, and /help the full map.</div></div>
 <div class="faq-item"><button class="faq-q" type="button">Which languages does she speak?<span class="chev">+</span></button><div class="faq-a">19 languages, and she follows yours automatically: write to her in Spanish and she answers in Spanish. You can also lock one language anytime with /language.</div></div>
 <div class="faq-item"><button class="faq-q" type="button">What is Moon Casino?<span class="chev">+</span></button><div class="faq-a">Her virtual-coin casino: slots, blackjack, bluff, and mines, plus a dice arena inside her Activity. Coins are play money, earned from a daily claim and from playing, never bought with real money.</div></div>
-<div class="faq-item"><button class="faq-q" type="button">What does she remember about me?<span class="chev">+</span></button><div class="faq-a">Short notes, split into public (learned in servers) and private (learned in DMs, and never shared outside them). You can see, edit, or erase them anytime with /memory, /fix, /forget, and /reset.</div></div>
+<div class="faq-item"><button class="faq-q" type="button">What does she remember about me?<span class="chev">+</span></button><div class="faq-a">Short notes, split into public and private. The full picture lives in <a href="#memory">Her memory, your rules</a>.</div></div>
 </div>
 </section>
 
-<div class="stats">
-<span class="stat"><b id="st-servers">59</b> servers</span>
-<span class="stat"><b id="st-members">10,092</b> members</span>
-<span class="stat"><b id="st-lang">19</b> languages</span>
-<span class="stat"><b id="st-cmds">55</b> commands</span>
-</div>
-<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
-<p style="text-align:center;margin:12px 0 0;font-size:13px"><a href="https://top.gg/bot/1561503616794099822">Listed on top.gg &rsaquo;</a></p>
 
 <div class="final">
 <h2>Meet her first.</h2>
@@ -452,7 +452,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     }
     requestAnimationFrame(step);
   }
-  var FALLBACK = { servers: 58, members: 9905, languages: 19, commands: 55 };
+  var FALLBACK = { servers: 59, members: 10096, languages: 19, commands: 55 };
   function showStats(s) {
     countUp(document.getElementById("st-servers"), s.servers, 900);
     countUp(document.getElementById("st-members"), s.members, 1100);
@@ -461,7 +461,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     var upd = document.getElementById("st-updated");
     if (upd && s.updated) {
       var mins = Math.max(0, Math.round((Date.now() - new Date(s.updated).getTime()) / 60000));
-      upd.textContent = "Live, updated " + mins + " min ago from a small hourly file. If the file is late, the last numbers stay.";
+      upd.textContent = "Live, updated " + mins + " min ago.";
     }
   }
   fetch("stats.json", { cache: "no-store" })
