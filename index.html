@@ -368,7 +368,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <section>
 <h2 id="commands">All 55 commands.</h2>
 <p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it, the first one starts open. Underlined commands have a live reply, tap one to see it right here. Every command below carries a one-line note. Type /help inside Discord for the guided tour.</p>
-<input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands">
+<div class="cmd-search-wrap"><input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands"><kbd class="cmd-key" title="Press / to search">/</kbd></div>
 <p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
 <button type="button" class="cmd-expand" id="cmd-expand">Expand all groups</button>
 <div id="demo">
@@ -416,7 +416,9 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .g-tile .cap-top { position: static; margin-bottom: 8px; }
 .cmd-group { border-top: 1px solid var(--border); padding: 12px 0; }
 .cmd-group.hidden { display: none; }
-.cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; margin: 4px 0 6px; position: sticky; top: 8px; z-index: 5; }
+.cmd-search-wrap { position: sticky; top: 8px; z-index: 5; margin: 4px 0 6px; }
+.cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 36px 11px 14px; font-size: 14px; font-family: inherit; margin: 0; }
+.cmd-key { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--muted-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; pointer-events: none; }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
 .cmd-expand { background: none; border: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
@@ -434,10 +436,11 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-group .cmd-d { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--muted); }
 .cmd-group .chev { color: var(--muted); font-weight: 400; transition: transform .15s ease; }
 .cmd-group[open ] .chev { transform: rotate(45deg); }
-.cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
-.cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); }
+.cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 2px; }
+.cmd-group .cmd-item { display: contents; }
+.cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); justify-self: start; align-self: start; }
 .cmd-group code a.cmd-demo, .cmd-group code a.cmd-demo:visited { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.cmd-group .cmd-what { font-size: 12px; color: var(--muted); }
+.cmd-group .cmd-what { font-size: 12px; color: var(--muted); align-self: start; }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .price { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: var(--surface); }
 .price.premium { border: 2px solid var(--gold2); }
@@ -595,7 +598,8 @@ footer strong { color: #fff; }
     var upd = document.getElementById("st-updated");
     if (upd && s.updated) {
       var mins = Math.max(0, Math.round((Date.now() - new Date(s.updated).getTime()) / 60000));
-      upd.textContent = "Live, updated " + mins + " min ago from Discord.";
+      var clock = new Date(s.updated).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      upd.textContent = "Live, updated " + (mins < 1 ? "just now" : mins + " min ago") + " from Discord (" + clock + ").";
     }
   }
   fetch("stats.json", { cache: "no-store" })
@@ -866,6 +870,17 @@ footer strong { color: #fff; }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
         : "Showing " + shown + " of 55 commands.";
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        var t = ev.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) { return; }
+        ev.preventDefault();
+        cmdSearch.focus();
+      }
+    });
+    cmdSearch.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { cmdSearch.value = ""; cmdSearch.dispatchEvent(new Event("input")); cmdSearch.blur(); }
     });
   }
 
