@@ -338,10 +338,13 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <style>
 .nara-msg { display: flex; gap: 10px; align-items: flex-start; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.g-tile { border-radius: 12px; height: 150px; position: relative; overflow: hidden; }
+.g-tile { border-radius: 12px; height: 150px; position: relative; overflow: hidden; cursor: pointer; }
 .g-tile .cap { position: absolute; left: 10px; bottom: 8px; right: 10px; color: #fff; font-size: 12px; line-height: 1.4; }
 .g-tile .cmd { display: block; font-size: 11px; opacity: .85; margin-top: 2px; }
 .g-tile.hidden { display: none; }
+.g-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.g-tile::after { content: "Copy"; position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 999px; }
+.g-tile.copied::after { content: "Copied!"; background: var(--gold); color: #221d3a; }
 .wave-w { display: flex; gap: 2px; align-items: center; height: 22px; margin-bottom: 6px; }
 .wave-w i { width: 3px; background: #fff; border-radius: 2px; display: block; opacity: .85; }
 .g-tile .cap-top { position: absolute; left: 10px; top: 10px; right: 10px; }
@@ -382,7 +385,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 
 <section>
 <h2>What members ask Nara to make.</h2>
-<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Try one yourself with /imagine, /3dmodel, or /sfx. Filter by what she made.</p>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Tap a tile to copy its prompt, then paste it in Discord and try it yourself. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All</button>
 <button type="button" data-filter="image">Images</button>
@@ -390,14 +393,14 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <button type="button" data-filter="sound">Sound</button>
 </div>
 <div class="gallery" id="gallery" style="margin-top:12px">
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="3d" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="3d" style="background:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><div class="cap">a dragon made of stained glass<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="sound" style="background:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx &middot; 0:24</span></div></div>
-<div class="g-tile" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><div class="cap">a floating market at dawn<span class="cmd">/imagine</span></div></div>
-<div class="g-tile" data-cat="sound" style="background:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx &middot; 0:31</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="background:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><div class="cap">a dragon made of stained glass<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="background:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="background:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><div class="cap">a floating market at dawn<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="background:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
 </div>
 <p class="note">The gallery updates as members create.</p>
 </section>
@@ -521,7 +524,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
 
   var replies = {
     chat: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Short first, detail when you ask. I answer to the point, in your language, and I remember what you told me.</div></div></div>',
-    image: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here it is.</div><div class="img-tile"><div class="cap">a cat astronaut floating above a neon city &middot; /imagine &middot; 1 of 30 free today</div></div></div></div>',
+    image: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here it is.</div><div class="img-tile"><div class="cap">a cat astronaut floating above a neon city &middot; /image &middot; 1 of 30 free today</div></div></div></div>',
     "3dmodel": '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Your model is ready. Turn it around, zoom in, and keep it in your library.</div><div class="img-tile" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse &middot; /3dmodel &middot; 1 of 15 free today</div></div></div></div>',
     sfx: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here is your sound, 0:24 of rain on a tin roof.</div><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div></div>',
     voice: '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Voice note, 0:14. I answered in voice too, and left the text below so you can read it later.</div><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div></div>',
@@ -615,6 +618,40 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
         var cat = tiles[t].getAttribute("data-cat");
         tiles[t].classList.toggle("hidden", f !== "all" && cat !== f);
       }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyTile(tile) {
+    var cap = tile.querySelector(".cap");
+    var cmdEl = tile.querySelector(".cmd");
+    if (!cap || !cmdEl || tile.classList.contains("copied")) { return; }
+    var cmd = cmdEl.textContent.split("\u00b7")[0].trim();
+    var prompt = "";
+    for (var n = 0; n < cap.childNodes.length; n++) {
+      if (cap.childNodes[n].nodeType === 3) { prompt += cap.childNodes[n].textContent; }
+    }
+    var text = cmd + " " + prompt.trim();
+    var old = cmdEl.textContent;
+    function done() {
+      tile.classList.add("copied");
+      cmdEl.textContent = "Copied! Paste it in Discord.";
+      setTimeout(function () { tile.classList.remove("copied"); cmdEl.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  for (var k = 0; k < tiles.length; k++) {
+    tiles[k].addEventListener("click", function () { copyTile(this); });
+    tiles[k].addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); copyTile(this); }
     });
   }
 
