@@ -305,7 +305,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <p style="font-size:13px;color:var(--muted);margin-top:12px">You stay in charge: /memory shows your notes, /fix edits one, /forget deletes one, and /reset erases everything. The full details live in the <a href="privacy.html">Privacy Policy</a>.</p>
 </section>
 
-<section>
+<section id="demo">
 <h2>Pick a command, see the real reply.</h2>
 <p class="lede">These are the actual reply cards Nara sends, not screenshots. Tap one.</p>
 <div class="chips" id="cmd-chips">
@@ -320,18 +320,19 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <button type="button" data-cmd="language">/language</button>
 </div>
 <div class="reply-box" id="cmd-reply"></div>
+<p style="font-size:12px;margin-top:8px"><a href="#commands">Back to all 55 commands &darr;</a></p>
 </section>
 
 <section>
 <h2 id="commands">All 55 commands.</h2>
-<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it. Type /help inside Discord for the guided tour.</p>
+<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it. Underlined commands have a live reply, tap one to see it above. Type /help inside Discord for the guided tour.</p>
 <input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands">
 <p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
-<details class="cmd-group"><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></details>
-<details class="cmd-group"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></details>
-<details class="cmd-group"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></details>
-<details class="cmd-group"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></details>
-<details class="cmd-group"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></details>
+<details class="cmd-group" open><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code><a class="cmd-demo" href="#demo" data-demo="language">/language</a></code> <code>/translate</code> <code>/timezone</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><code><a class="cmd-demo" href="#demo" data-demo="image">/image</a></code> <code><a class="cmd-demo" href="#demo" data-demo="3dmodel">/3dmodel</a></code> <code><a class="cmd-demo" href="#demo" data-demo="sfx">/sfx</a></code> <code><a class="cmd-demo" href="#demo" data-demo="voice">/voice</a></code> <code>/codeart</code> <code>/library</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><code><a class="cmd-demo" href="#demo" data-demo="search">/search</a></code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code><a class="cmd-demo" href="#demo" data-demo="wordchain">/wordchain</a></code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code><a class="cmd-demo" href="#demo" data-demo="mines">/mines</a></code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></details>
 <details class="cmd-group"><summary><span class="cmd-t">Talk &amp; decide</span><span class="cmd-n">4</span><span class="chev">+</span><span class="cmd-d">Debates, polls, and feedback.</span></summary><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></details>
 </section>
 
@@ -362,6 +363,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-group[open ] .chev { transform: rotate(45deg); }
 .cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
 .cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); }
+.cmd-group code a.cmd-demo, .cmd-group code a.cmd-demo:visited { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .price { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: var(--surface); }
 .price.premium { border: 2px solid var(--gold2); }
@@ -550,6 +552,10 @@ The feed shows five real DM exchanges from Dec 7, 2026.
   for (var m = 0; m < chips.length; m++) {
     chips[m].addEventListener("click", function () { showCmd(this.getAttribute("data-cmd")); });
   }
+  var demoLinks = document.querySelectorAll(".cmd-demo");
+  for (var n = 0; n < demoLinks.length; n++) {
+    demoLinks[n].addEventListener("click", function () { showCmd(this.getAttribute("data-demo")); });
+  }
   showCmd("chat");
 
   var grid = document.getElementById("mines-grid");
@@ -664,20 +670,22 @@ The feed shows five real DM exchanges from Dec 7, 2026.
   var cmdSearch = document.getElementById("cmd-search");
   var cmdCount = document.getElementById("cmd-count");
   var cmdGroups = document.querySelectorAll(".cmd-group");
-  var cmdCodes = document.querySelectorAll(".cmd-group code");
   if (cmdSearch) {
     cmdSearch.addEventListener("input", function () {
       var q = cmdSearch.value.trim().toLowerCase();
       var shown = 0;
-      for (var c = 0; c < cmdCodes.length; c++) {
-        var match = !q || cmdCodes[c].textContent.toLowerCase().indexOf(q) !== -1;
-        cmdCodes[c].style.display = match ? "" : "none";
-        if (match) { shown++; }
-      }
       for (var d = 0; d < cmdGroups.length; d++) {
-        var any = cmdGroups[d].querySelectorAll("code:not([style*='none'])").length > 0;
-        cmdGroups[d].classList.toggle("hidden", !any);
-        cmdGroups[d].open = q ? any : false;
+        var g = cmdGroups[d];
+        var gMatch = q && g.querySelector("summary").textContent.toLowerCase().indexOf(q) !== -1;
+        var codes = g.querySelectorAll("code");
+        var any = false;
+        for (var c = 0; c < codes.length; c++) {
+          var match = !q || gMatch || codes[c].textContent.toLowerCase().indexOf(q) !== -1;
+          codes[c].style.display = match ? "" : "none";
+          if (match) { any = true; shown++; }
+        }
+        g.classList.toggle("hidden", !any);
+        g.open = q ? any : (d === 0);
       }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
