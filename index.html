@@ -137,8 +137,8 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .feed-head { padding: 12px 14px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 13px; }
 .feed-head .hash { color: var(--muted); font-weight: 600; }
 .feed-head .ex { float: right; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
-.feed-body { padding: 2px 14px 14px; }
-.shot { margin: 14px 0 0; }
+.feed-body { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 14px 14px; }
+.shot { flex: 0 0 78%; scroll-snap-align: start; margin: 14px 0 0; }
 .shot img { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
 .shot figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
@@ -187,7 +187,7 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 
 <section>
 <h2>Real exchanges, straight from a DM.</h2>
-<p class="lede">Five real screenshots from a 1:1 DM with Nara, Dec 7, 2026. Cropped tight to each exchange, nothing re-typed, nothing staged.</p>
+<p class="lede">Five real screenshots from a 1:1 DM with Nara, Dec 7, 2026. Cropped tight to each exchange, nothing re-typed, nothing staged. Scroll sideways to see all five.</p>
 <div class="feed">
 <div class="feed-head"><span class="hash">#</span> Direct message <span style="color:var(--muted);font-weight:600">&middot; Nara</span><span class="ex">DEC 7, 2026</span></div>
 <div class="feed-body">
@@ -381,6 +381,8 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .faq-item.open .faq-a { display: block; }
 .final { text-align: center; padding: 34px 0 10px; }
 .final h2 { font-size: 26px; }
+.nest-live { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.nest-live .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 5px; }
 footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16px; color: var(--muted); font-size: 11px; text-align: center; line-height: 1.6; }
 @media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; } }
 </style>
@@ -445,7 +447,8 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 
 <div class="final">
 <h2>Meet her first.</h2>
-<p class="sub">Not sure yet? Nara lives in her own support server, Nara's Nest. Drop in, say hi in #nara-chat, and try everything before inviting her anywhere. The Nest is open around the clock, and Nara is home. Come say hi.</p>
+<p class="sub">Not sure yet? Nara lives in her own support server, Nara's Nest. Drop in, say hi in #nara-chat, and try everything before inviting her anywhere.</p>
+<p class="nest-live" id="nest-live"><span class="dot"></span><span id="nest-live-text">The Nest is open around the clock, and Nara is home. Come say hi.</span></p>
 <div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 </div>
 <section>
@@ -503,6 +506,21 @@ The feed shows five real DM exchanges from Dec 7, 2026.
     .then(function (r) { if (!r.ok) { throw new Error("stats " + r.status); } return r.json(); })
     .then(showStats)
     .catch(function () { showStats(FALLBACK); });
+
+  var nestLive = document.getElementById("nest-live-text");
+  if (nestLive && window.fetch) {
+    var nestCtl = window.AbortController ? new AbortController() : null;
+    var nestTo = nestCtl ? setTimeout(function () { nestCtl.abort(); }, 5000) : null;
+    fetch("https://discord.com/api/guilds/806134080860717066/widget.json", nestCtl ? { signal: nestCtl.signal } : {})
+      .then(function (r) { if (!r.ok) { throw new Error("widget " + r.status); } return r.json(); })
+      .then(function (d) {
+        if (nestTo) { clearTimeout(nestTo); }
+        if (d && typeof d.presence_count === "number") {
+          nestLive.textContent = "Right now, " + d.presence_count + (d.presence_count === 1 ? " member is" : " members are") + " online in the Nest, and Nara is home. Come say hi.";
+        }
+      })
+      .catch(function () { if (nestTo) { clearTimeout(nestTo); } });
+  }
 
   var greetings = {
     en: ["English", "Hi! What should we do today?"],
