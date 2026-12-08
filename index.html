@@ -124,6 +124,7 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .updated .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 5px; }
 .proof-strip { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
 .proof-strip a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 700; }
+.proof-strip a small { font-weight: 400; color: var(--muted); font-size: 11px; }
 .proof-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
 section { padding: 30px 0 6px; }
 h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
@@ -170,8 +171,9 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <span class="stat"><b id="st-cmds">55</b> commands</span>
 </div>
 <div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated hourly from Discord.</span></div>
-<div class="proof-strip"><span>Listed on:</span><a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener">bots.gg</a><a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener">Discord Bot List</a><a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory</a></div>
-<p class="proof-note">Independent bot directories, plus Discord's own App Directory.</p>
+<p class="proof-note" style="margin-top:4px">Members is the total member count across every server Nara is in.</p>
+<div class="proof-strip"><span>Check her on:</span><a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg <small>votes and reviews</small></a><a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener">bots.gg <small>independent listing</small></a><a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener">Discord Bot List <small>independent listing</small></a><a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory <small>official profile</small></a></div>
+<p class="proof-note">Each link opens the listing itself, so you can check the votes, reviews, and official profile before you add her.</p>
 
 <section id="memory">
 <h2>Her memory, your rules.</h2>
@@ -189,11 +191,11 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div class="feed">
 <div class="feed-head"><span class="hash">#</span> Direct message <span style="color:var(--muted);font-weight:600">&middot; Nara</span><span class="ex">DEC 7, 2026</span></div>
 <div class="feed-body">
-<figure class="shot"><img src="feed-mines.jpg" width="540" height="625" alt="Real Discord DM screenshot: Nara Mines game cashed out, 7 gems found, 3.87x multiplier"><figcaption>She ran a Mines game, found 7 gems, and cashed out 143 coins. 1:50 PM</figcaption></figure>
-<figure class="shot"><img src="feed-image.jpg" width="540" height="715" alt="Real Discord DM screenshot: Nara generates a cute cat astronaut image"><figcaption>She drew this cat astronaut with /image, right in a DM. 3:07 PM</figcaption></figure>
-<figure class="shot"><img src="feed-miami.jpg" width="540" height="339" alt="Real Discord DM screenshot: Nara answers the weather in Miami, Florida"><figcaption>She checked the weather in Miami, Florida, live. 3:42 PM</figcaption></figure>
-<figure class="shot"><img src="feed-3dmodel.jpg" width="1133" height="1248" alt="Real Discord DM screenshot: Nara assembles a cute low-poly owl with big eyes"><figcaption>She built this low-poly owl with /3dmodel. 5:40 PM</figcaption></figure>
-<figure class="shot"><img src="feed-voice.jpg" width="1131" height="1256" alt="Real Discord DM screenshot: Nara replies with a voice note about the Moon drifting away"><figcaption>She answered with a voice note: the Moon drifts 3.8 cm a year. 6:09 PM</figcaption></figure>
+<figure class="shot"><img src="feed-mines.jpg" width="540" height="625" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara Mines game cashed out, 7 gems found, 3.87x multiplier"><figcaption>She ran a Mines game, found 7 gems, and cashed out 143 coins. 1:50 PM</figcaption></figure>
+<figure class="shot"><img src="feed-image.jpg" width="540" height="715" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara generates a cute cat astronaut image"><figcaption>She drew this cat astronaut with /image, right in a DM. 3:07 PM</figcaption></figure>
+<figure class="shot"><img src="feed-miami.jpg" width="540" height="339" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara answers the weather in Miami, Florida"><figcaption>She checked the weather in Miami, Florida, live. 3:42 PM</figcaption></figure>
+<figure class="shot"><img src="feed-3dmodel.jpg" width="1133" height="1248" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara assembles a cute low-poly owl with big eyes"><figcaption>She built this low-poly owl with /3dmodel. 5:40 PM</figcaption></figure>
+<figure class="shot"><img src="feed-voice.jpg" width="1131" height="1256" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara replies with a voice note about the Moon drifting away"><figcaption>She answered with a voice note: the Moon drifts 3.8 cm a year. 6:09 PM</figcaption></figure>
 </div>
 </div>
 </section>
@@ -371,9 +373,19 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <section>
 <h2 id="commands">All 55 commands.</h2>
 <p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it, the first one starts open. Underlined commands have a live reply, tap one to see it right here. Every command below carries a one-line note. Type /help inside Discord for the guided tour.</p>
-<div class="cmd-search-wrap"><input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands"><kbd class="cmd-key" title="Press / to search">/</kbd></div>
+<div class="cmd-search-wrap"><span class="cmd-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg></span><input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands"><kbd class="cmd-key" title="Press / to search">/</kbd><button type="button" class="cmd-clear" id="cmd-clear" aria-label="Clear search" hidden>&times;</button></div>
+<div class="cmd-suggest" id="cmd-suggest" hidden><span>Try:</span><button type="button" data-q="image">image</button><button type="button" data-q="voice">voice</button><button type="button" data-q="games">games</button><button type="button" data-q="remind">remind</button><button type="button" data-q="remember">remember</button></div>
 <p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
 <button type="button" class="cmd-expand" id="cmd-expand">Expand all groups</button>
+<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
+
+<nav class="cmd-jump" aria-label="Jump to a command group">Jump to: <a href="#grp-chat">Chat &amp; memory</a> · <a href="#grp-create">Create</a> · <a href="#grp-tasks">Search &amp; tasks</a> · <a href="#grp-games">Games</a> · <a href="#grp-casino">Casino &amp; rewards</a> · <a href="#grp-talk">Talk &amp; decide</a></nav>
+<details class="cmd-group" id="grp-chat" open><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><span class="cmd-item"><code>/help</code> <span class="cmd-what">See everything she can do.</span></span> <span class="cmd-item"><code>/tour</code> <span class="cmd-what">Take the quick intro tour and set your language.</span></span> <span class="cmd-item"><code>/introduce</code> <span class="cmd-what">Ask her to introduce herself to the server.</span></span> <span class="cmd-item"><code>/profile</code> <span class="cmd-what">See your profile card, level, streak, and badges.</span></span> <span class="cmd-item"><code>/memory</code> <span class="cmd-what">See the notes she keeps about you.</span></span> <span class="cmd-item"><code>/fix</code> <span class="cmd-what">Pick a note and edit it.</span></span> <span class="cmd-item"><code>/forget</code> <span class="cmd-what">Pick a note and delete it.</span></span> <span class="cmd-item"><code>/reset</code> <span class="cmd-what">Erase the notes she keeps about you.</span></span> <span class="cmd-item"><code>/setnotes</code> <span class="cmd-what">Replace all your notes in one go.</span></span> <span class="cmd-item"><code>/note</code> <span class="cmd-what">Add one note to what she remembers about you.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="language">/language</a></code> <span class="cmd-what">Switch the language she answers in.</span></span> <span class="cmd-item"><code>/translate</code> <span class="cmd-what">Translate text into any of her languages.</span></span> <span class="cmd-item"><code>/timezone</code> <span class="cmd-what">Set your timezone so her times match yours.</span></span></p></details>
+<details class="cmd-group" id="grp-create"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="image">/image</a></code> <span class="cmd-what">Make an image from a sentence.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="3dmodel">/3dmodel</a></code> <span class="cmd-what">Build a 3D model from a sentence.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="sfx">/sfx</a></code> <span class="cmd-what">Make a sound effect from a sentence.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="voice">/voice</a></code> <span class="cmd-what">Hear her answer in a voice note.</span></span> <span class="cmd-item"><code>/codeart</code> <span class="cmd-what">Ask her to draw by writing a tiny program.</span></span> <span class="cmd-item"><code>/library</code> <span class="cmd-what">Open your library of saved creations.</span></span></p></details>
+<details class="cmd-group" id="grp-tasks"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="search">/search</a></code> <span class="cmd-what">Search the live web, answered in short.</span></span> <span class="cmd-item"><code>/task</code> <span class="cmd-what">Give her a background research task.</span></span> <span class="cmd-item"><code>/watch</code> <span class="cmd-what">Watch a topic, she DMs you when news appears.</span></span> <span class="cmd-item"><code>/remind</code> <span class="cmd-what">Set a timer, or list and cancel yours.</span></span> <span class="cmd-item"><code>/schedule</code> <span class="cmd-what">Set a daily or weekly recurring reminder.</span></span></p></details>
+<details class="cmd-group" id="grp-games"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><span class="cmd-item"><code>/adventure</code> <span class="cmd-what">Pick your path through a story she writes, up to 20 scenes.</span></span> <span class="cmd-item"><code>/story</code> <span class="cmd-what">Write a story together, up to 24 turns, export it anytime.</span></span> <span class="cmd-item"><code>/storyweave</code> <span class="cmd-what">Steer a story together with votes and twists, 5 rounds.</span></span> <span class="cmd-item"><code>/hangman</code> <span class="cmd-what">Guess her word letter by letter before the hearts run out.</span></span> <span class="cmd-item"><code>/trivia</code> <span class="cmd-what">A quick quiz in your language, answer with the buttons.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="wordchain">/wordchain</a></code> <span class="cmd-what">Play a word chain game, right in chat.</span></span> <span class="cmd-item"><code>/emojiguess</code> <span class="cmd-what">Decode a thing she turned into emoji.</span></span> <span class="cmd-item"><code>/picguess</code> <span class="cmd-what">Guess the picture she drew, with the buttons.</span></span> <span class="cmd-item"><code>/guessme</code> <span class="cmd-what">Ask yes or no questions and guess what she is thinking of.</span></span> <span class="cmd-item"><code>/twentyq</code> <span class="cmd-what">Think of something, she guesses it in 20 questions.</span></span> <span class="cmd-item"><code>/riddle</code> <span class="cmd-what">Solve an original riddle she made up in your language.</span></span> <span class="cmd-item"><code>/mystery</code> <span class="cmd-what">Solve a detective case with 3 suspects and gather clues.</span></span> <span class="cmd-item"><code>/oddone</code> <span class="cmd-what">Spot the one thing that does not belong.</span></span> <span class="cmd-item"><code>/lie</code> <span class="cmd-what">Guess the planted lie among three claims.</span></span> <span class="cmd-item"><code>/never</code> <span class="cmd-what">Answer I Have or Never to her prompts.</span></span> <span class="cmd-item"><code>/tod</code> <span class="cmd-what">Truth or dare, she invents the question or the dare.</span></span> <span class="cmd-item"><code>/wyr</code> <span class="cmd-what">Vote A or B on a dilemma she invented.</span></span> <span class="cmd-item"><code>/play</code> <span class="cmd-what">Build a tiny playable game from your idea, then play it.</span></span></p></details>
+<details class="cmd-group" id="grp-casino"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><span class="cmd-item"><code>/casino</code> <span class="cmd-what">Open the casino hub: wallet, daily coins, and games.</span></span> <span class="cmd-item"><code>/slots</code> <span class="cmd-what">Spin three reels, three diamonds hit the jackpot.</span></span> <span class="cmd-item"><code>/blackjack</code> <span class="cmd-what">Play blackjack against her, beat the dealer.</span></span> <span class="cmd-item"><code>/bluff</code> <span class="cmd-what">Play a 1v1 poker mini against her.</span></span> <span class="cmd-item"><code>/bet</code> <span class="cmd-what">Stake coins on an absurd bet, 10 to 500.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="mines">/mines</a></code> <span class="cmd-what">Play Mines, right in chat.</span></span> <span class="cmd-item"><code>/moonstone</code> <span class="cmd-what">Moonstones: the supporter balance that raises your daily limits.</span></span> <span class="cmd-item"><code>/leaderboard</code> <span class="cmd-what">See the game and casino leaderboards.</span></span> <span class="cmd-item"><code>/premium</code> <span class="cmd-what">Higher daily limits, priority brain, bigger memory.</span></span></p></details>
+<details class="cmd-group" id="grp-talk"><summary><span class="cmd-t">Talk &amp; decide</span><span class="cmd-n">4</span><span class="chev">+</span><span class="cmd-d">Debates, polls, and feedback.</span></summary><p><span class="cmd-item"><code>/debate</code> <span class="cmd-what">Debate her, she invents the topic and judges.</span></span> <span class="cmd-item"><code>/poll</code> <span class="cmd-what">Start a quick poll, vote with emoji.</span></span> <span class="cmd-item"><code>/pollclose</code> <span class="cmd-what">Close the active poll and show results.</span></span> <span class="cmd-item"><code>/feedback</code> <span class="cmd-what">Send feedback to her developer.</span></span></p></details>
 <div id="demo">
 <h3>Pick a command, see the real reply.</h3>
 <p class="lede">These are the actual reply cards Nara sends, not screenshots. Tap one.</p>
@@ -391,15 +403,6 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 <div class="reply-box" id="cmd-reply"><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Short first, detail when you ask. I answer to the point, in your language, and I remember what you told me.</div></div></div></div>
 <p class="demo-back"><a href="#commands">Back to all 55 commands</a></p>
 </div>
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-
-<nav class="cmd-jump" aria-label="Jump to a command group">Jump to: <a href="#grp-chat">Chat &amp; memory</a> · <a href="#grp-create">Create</a> · <a href="#grp-tasks">Search &amp; tasks</a> · <a href="#grp-games">Games</a> · <a href="#grp-casino">Casino &amp; rewards</a> · <a href="#grp-talk">Talk &amp; decide</a></nav>
-<details class="cmd-group" id="grp-chat" open><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><span class="cmd-item"><code>/help</code> <span class="cmd-what">See everything she can do.</span></span> <span class="cmd-item"><code>/tour</code> <span class="cmd-what">Take the quick intro tour and set your language.</span></span> <span class="cmd-item"><code>/introduce</code> <span class="cmd-what">Ask her to introduce herself to the server.</span></span> <span class="cmd-item"><code>/profile</code> <span class="cmd-what">See your profile card, level, streak, and badges.</span></span> <span class="cmd-item"><code>/memory</code> <span class="cmd-what">See the notes she keeps about you.</span></span> <span class="cmd-item"><code>/fix</code> <span class="cmd-what">Pick a note and edit it.</span></span> <span class="cmd-item"><code>/forget</code> <span class="cmd-what">Pick a note and delete it.</span></span> <span class="cmd-item"><code>/reset</code> <span class="cmd-what">Erase the notes she keeps about you.</span></span> <span class="cmd-item"><code>/setnotes</code> <span class="cmd-what">Replace all your notes in one go.</span></span> <span class="cmd-item"><code>/note</code> <span class="cmd-what">Add one note to what she remembers about you.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="language">/language</a></code> <span class="cmd-what">Switch the language she answers in.</span></span> <span class="cmd-item"><code>/translate</code> <span class="cmd-what">Translate text into any of her languages.</span></span> <span class="cmd-item"><code>/timezone</code> <span class="cmd-what">Set your timezone so her times match yours.</span></span></p></details>
-<details class="cmd-group" id="grp-create"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="image">/image</a></code> <span class="cmd-what">Make an image from a sentence.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="3dmodel">/3dmodel</a></code> <span class="cmd-what">Build a 3D model from a sentence.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="sfx">/sfx</a></code> <span class="cmd-what">Make a sound effect from a sentence.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="voice">/voice</a></code> <span class="cmd-what">Hear her answer in a voice note.</span></span> <span class="cmd-item"><code>/codeart</code> <span class="cmd-what">Ask her to draw by writing a tiny program.</span></span> <span class="cmd-item"><code>/library</code> <span class="cmd-what">Open your library of saved creations.</span></span></p></details>
-<details class="cmd-group" id="grp-tasks"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="search">/search</a></code> <span class="cmd-what">Search the live web, answered in short.</span></span> <span class="cmd-item"><code>/task</code> <span class="cmd-what">Give her a background research task.</span></span> <span class="cmd-item"><code>/watch</code> <span class="cmd-what">Watch a topic, she DMs you when news appears.</span></span> <span class="cmd-item"><code>/remind</code> <span class="cmd-what">Set a timer, or list and cancel yours.</span></span> <span class="cmd-item"><code>/schedule</code> <span class="cmd-what">Set a daily or weekly recurring reminder.</span></span></p></details>
-<details class="cmd-group" id="grp-games"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><span class="cmd-item"><code>/adventure</code> <span class="cmd-what">Pick your path through a story she writes, up to 20 scenes.</span></span> <span class="cmd-item"><code>/story</code> <span class="cmd-what">Write a story together, up to 24 turns, export it anytime.</span></span> <span class="cmd-item"><code>/storyweave</code> <span class="cmd-what">Steer a story together with votes and twists, 5 rounds.</span></span> <span class="cmd-item"><code>/hangman</code> <span class="cmd-what">Guess her word letter by letter before the hearts run out.</span></span> <span class="cmd-item"><code>/trivia</code> <span class="cmd-what">A quick quiz in your language, answer with the buttons.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="wordchain">/wordchain</a></code> <span class="cmd-what">Play a word chain game, right in chat.</span></span> <span class="cmd-item"><code>/emojiguess</code> <span class="cmd-what">Decode a thing she turned into emoji.</span></span> <span class="cmd-item"><code>/picguess</code> <span class="cmd-what">Guess the picture she drew, with the buttons.</span></span> <span class="cmd-item"><code>/guessme</code> <span class="cmd-what">Ask yes or no questions and guess what she is thinking of.</span></span> <span class="cmd-item"><code>/twentyq</code> <span class="cmd-what">Think of something, she guesses it in 20 questions.</span></span> <span class="cmd-item"><code>/riddle</code> <span class="cmd-what">Solve an original riddle she made up in your language.</span></span> <span class="cmd-item"><code>/mystery</code> <span class="cmd-what">Solve a detective case with 3 suspects and gather clues.</span></span> <span class="cmd-item"><code>/oddone</code> <span class="cmd-what">Spot the one thing that does not belong.</span></span> <span class="cmd-item"><code>/lie</code> <span class="cmd-what">Guess the planted lie among three claims.</span></span> <span class="cmd-item"><code>/never</code> <span class="cmd-what">Answer I Have or Never to her prompts.</span></span> <span class="cmd-item"><code>/tod</code> <span class="cmd-what">Truth or dare, she invents the question or the dare.</span></span> <span class="cmd-item"><code>/wyr</code> <span class="cmd-what">Vote A or B on a dilemma she invented.</span></span> <span class="cmd-item"><code>/play</code> <span class="cmd-what">Build a tiny playable game from your idea, then play it.</span></span></p></details>
-<details class="cmd-group" id="grp-casino"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><span class="cmd-item"><code>/casino</code> <span class="cmd-what">Open the casino hub: wallet, daily coins, and games.</span></span> <span class="cmd-item"><code>/slots</code> <span class="cmd-what">Spin three reels, three diamonds hit the jackpot.</span></span> <span class="cmd-item"><code>/blackjack</code> <span class="cmd-what">Play blackjack against her, beat the dealer.</span></span> <span class="cmd-item"><code>/bluff</code> <span class="cmd-what">Play a 1v1 poker mini against her.</span></span> <span class="cmd-item"><code>/bet</code> <span class="cmd-what">Stake coins on an absurd bet, 10 to 500.</span></span> <span class="cmd-item"><code><a class="cmd-demo" href="#demo" data-demo="mines">/mines</a></code> <span class="cmd-what">Play Mines, right in chat.</span></span> <span class="cmd-item"><code>/moonstone</code> <span class="cmd-what">Moonstones: the supporter balance that raises your daily limits.</span></span> <span class="cmd-item"><code>/leaderboard</code> <span class="cmd-what">See the game and casino leaderboards.</span></span> <span class="cmd-item"><code>/premium</code> <span class="cmd-what">Higher daily limits, priority brain, bigger memory.</span></span></p></details>
-<details class="cmd-group" id="grp-talk"><summary><span class="cmd-t">Talk &amp; decide</span><span class="cmd-n">4</span><span class="chev">+</span><span class="cmd-d">Debates, polls, and feedback.</span></summary><p><span class="cmd-item"><code>/debate</code> <span class="cmd-what">Debate her, she invents the topic and judges.</span></span> <span class="cmd-item"><code>/poll</code> <span class="cmd-what">Start a quick poll, vote with emoji.</span></span> <span class="cmd-item"><code>/pollclose</code> <span class="cmd-what">Close the active poll and show results.</span></span> <span class="cmd-item"><code>/feedback</code> <span class="cmd-what">Send feedback to her developer.</span></span></p></details>
 </section>
 
 
@@ -417,13 +420,24 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .wave-w { display: flex; gap: 2px; align-items: center; height: 22px; margin-bottom: 6px; }
 .wave-w i { width: 3px; background: var(--accent); border-radius: 2px; display: block; opacity: .85; }
 .g-tile .cap-top { position: static; margin-bottom: 8px; }
+.g-tile .g-img { width: 100%; height: 72px; object-fit: cover; object-position: center 70%; border-radius: 8px; display: block; margin-bottom: 8px; }
+.g-tile.has-img { height: auto; min-height: 150px; }
+.g-tile .real-tag { font-size: 11px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+.g-tile .prompt-tag { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 .cmd-group { border-top: 1px solid var(--border); padding: 12px 0; }
 .cmd-group.hidden { display: none; }
 .cmd-search-wrap { position: sticky; top: 8px; z-index: 5; margin: 4px 0 6px; }
-.cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 36px 11px 14px; font-size: 14px; font-family: inherit; margin: 0; }
+.cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 36px 11px 38px; font-size: 14px; font-family: inherit; margin: 0; }
 .cmd-key { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--muted-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; pointer-events: none; }
+.cmd-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; display: flex; }
+.cmd-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 999px; background: var(--muted-bg); color: var(--text); font-size: 16px; line-height: 1; cursor: pointer; padding: 0; }
+.cmd-clear:hover { border-color: var(--accent); color: var(--accent); }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.cmd-suggest { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+.cmd-suggest[hidden] { display: none; }
+.cmd-suggest button { border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.cmd-suggest button:hover, .cmd-suggest button:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
 .cmd-expand { background: none; border: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .cmd-jump { font-size: 13px; color: var(--muted); margin: 0 0 2px; padding: 16px 0 2px; line-height: 1.9; position: sticky; top: 50px; z-index: 4; background: var(--bg); }
 .cmd-jump a { color: var(--accent); text-decoration: none; }
@@ -529,6 +543,7 @@ footer strong { color: #fff; }
 <p class="steps-label">What happens after you add her:</p>
 <ol class="steps"><li><b>1</b>Add her to your server.</li><li><b>2</b>Say hi in any channel.</li><li><b>3</b>Come back tomorrow, she remembers you.</li></ol>
 <ul class="cta-checks"><li>Verified Discord app</li><li>No admin powers</li><li>DM memory stays in DMs</li><li>Delete memory anytime</li></ul>
+<p class="cta-proof" style="color:#cfc8f2">Join <b id="st-members-final">10,119</b> members in <b id="st-servers-final">59</b> servers already talking to her.</p>
 <div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
 <p class="cta-final-note">She only reads the chats where you talk to her. <a href="privacy.html">See what she can access.</a></p>
 <p class="cta-final-note">No server of your own? Install her to your account from the <a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory</a>.</p>
@@ -548,7 +563,7 @@ footer strong { color: #fff; }
 
 <section>
 <h2>What members ask Nara to make.</h2>
-<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Tap a tile to copy its prompt, then paste it in Discord and try it yourself. Filter by what she made.</p>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. The first tile shows a real result from Dec 7, 2026; the rest are prompts to try. Tap a tile to copy its prompt, then paste it in Discord and try it yourself. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All <span class="cnt">8</span></button>
 <button type="button" data-filter="image">Images <span class="cnt">4</span></button>
@@ -556,14 +571,14 @@ footer strong { color: #fff; }
 <button type="button" data-filter="sound">Sound <span class="cnt">2</span></button>
 </div>
 <div class="gallery" id="gallery" style="margin-top:12px">
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><span class="copy-tag">Copy</span><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><span class="copy-tag">Copy</span><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><span class="copy-tag">Copy</span><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><span class="copy-tag">Copy</span><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><span class="copy-tag">Copy</span><div class="cap">a dragon made of stained glass<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><span class="copy-tag">Copy</span><div class="cap">a floating market at dawn<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
+<div class="g-tile has-img" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><span class="copy-tag">Copy</span><img class="g-img" src="feed-image.jpg" alt="Real result: Nara's cat astronaut image, made in Discord"><div class="cap"><span class="real-tag">Real result, Dec 7, 2026</span>a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a dragon made of stained glass<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap"><span class="prompt-tag">Prompt to try</span>rain on a tin roof<span class="cmd">/sfx</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a floating market at dawn<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap"><span class="prompt-tag">Prompt to try</span>a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
 </div>
 </section>
 
@@ -597,6 +612,8 @@ footer strong { color: #fff; }
     countUp(document.getElementById("st-members"), s.members, 1100);
     countUp(document.getElementById("st-servers-cta"), s.servers, 900);
     countUp(document.getElementById("st-members-cta"), s.members, 1100);
+    var sf = document.getElementById("st-servers-final"); if (sf) { countUp(sf, s.servers, 900); }
+    var mf = document.getElementById("st-members-final"); if (mf) { countUp(mf, s.members, 1100); }
     countUp(document.getElementById("st-lang"), s.languages, 700);
     countUp(document.getElementById("st-cmds"), s.commands, 900);
     var upd = document.getElementById("st-updated");
@@ -848,14 +865,43 @@ footer strong { color: #fff; }
   for (var j = 0; j < cmdJump.length; j++) {
     cmdJump[j].addEventListener("click", function () {
       var target = document.getElementById(this.getAttribute("href").slice(1));
-      if (cmdSearch && cmdSearch.value) { cmdSearch.value = ""; cmdSearch.dispatchEvent(new Event("input")); }
+      if (cmdSearch && cmdSearch.value && target && target.classList.contains("hidden")) { cmdSearch.value = ""; cmdSearch.dispatchEvent(new Event("input")); }
       if (target) { target.open = true; }
     });
   }
   var cmdSavedOpen = null;
+  var cmdClear = document.getElementById("cmd-clear");
+  var cmdKey = document.querySelector(".cmd-key");
+  if (cmdClear && cmdSearch) {
+    cmdClear.addEventListener("click", function () {
+      cmdSearch.value = "";
+      cmdSearch.dispatchEvent(new Event("input"));
+      cmdSearch.focus();
+    });
+  }
+  var cmdSuggest = document.getElementById("cmd-suggest");
+  function syncSuggest() {
+    if (!cmdSuggest || !cmdSearch) { return; }
+    cmdSuggest.hidden = !(document.activeElement === cmdSearch && !cmdSearch.value);
+  }
+  if (cmdSuggest && cmdSearch) {
+    cmdSearch.addEventListener("focus", syncSuggest);
+    cmdSearch.addEventListener("blur", function () { setTimeout(syncSuggest, 150); });
+    var sugBtns = cmdSuggest.querySelectorAll("button[data-q]");
+    for (var sb = 0; sb < sugBtns.length; sb++) {
+      sugBtns[sb].addEventListener("click", function () {
+        cmdSearch.value = this.getAttribute("data-q");
+        cmdSearch.dispatchEvent(new Event("input"));
+        cmdSearch.focus();
+      });
+    }
+  }
   if (cmdSearch) {
     cmdSearch.addEventListener("input", function () {
       var q = cmdSearch.value.trim().toLowerCase();
+      if (cmdClear) { cmdClear.hidden = !cmdSearch.value; }
+      if (cmdKey) { cmdKey.style.display = cmdSearch.value ? "none" : ""; }
+      if (cmdSuggest) { cmdSuggest.hidden = !!cmdSearch.value; }
       if (q && cmdSavedOpen === null) {
         cmdSavedOpen = [];
         for (var s0 = 0; s0 < cmdGroups.length; s0++) { cmdSavedOpen.push(cmdGroups[s0].open); }
@@ -866,11 +912,17 @@ footer strong { color: #fff; }
         var gMatch = q && g.querySelector("summary").textContent.toLowerCase().indexOf(q) !== -1;
         var codes = g.querySelectorAll("code");
         var any = false;
+        var gShown = 0;
         for (var c = 0; c < codes.length; c++) {
           var item = codes[c].parentElement;
           var match = !q || gMatch || item.textContent.toLowerCase().indexOf(q) !== -1;
           item.style.display = match ? "" : "none";
-          if (match) { any = true; shown++; }
+          if (match) { any = true; shown++; gShown++; }
+        }
+        var badge = g.querySelector(".cmd-n");
+        if (badge) {
+          if (!badge.getAttribute("data-total")) { badge.setAttribute("data-total", badge.textContent.trim()); }
+          badge.textContent = q ? (gShown + " of " + badge.getAttribute("data-total")) : badge.getAttribute("data-total");
         }
         g.classList.toggle("hidden", !any);
         g.open = q ? any : (cmdSavedOpen ? cmdSavedOpen[d] : (d === 0));
@@ -883,7 +935,7 @@ footer strong { color: #fff; }
       }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
-        : "Showing " + shown + " of 55 commands.";
+        : (q ? "Results for \"" + cmdSearch.value.trim() + "\": " + shown + " of 55 commands." : "Showing all 55 commands.");
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
