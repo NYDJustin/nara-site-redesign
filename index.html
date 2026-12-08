@@ -60,9 +60,8 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .hero-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); margin-top: 18px; }
 .hero h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin: 14px auto 0; max-width: 560px; color: #fff; }
 .hero h1 .gold { color: var(--gold); }
-.rot-line { font-size: 19px; font-weight: 700; color: var(--gold); margin: 10px auto 0; min-height: 1.4em; }
-.rot-line .swap { transition: opacity .35s ease; }
-.rot-line .swap.fading { opacity: 0; }
+.hero-band .nest-link { margin: 12px auto 0; font-size: 13px; }
+.hero-band .nest-link a { color: #cfc8f2; text-decoration: underline; text-underline-offset: 3px; }
 .hero-band .sub { color: #cfc8f2; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
 .hero-band .stat { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #f5f2ff; }
 .hero-band .updated { color: #b9b0e0; }
@@ -73,6 +72,8 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .stat b { font-size: 13px; }
 .updated { font-size: 11px; color: var(--muted); margin-top: 8px; }
 .updated .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 5px; }
+.proof-strip { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.proof-strip a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 700; }
 section { padding: 30px 0 6px; }
 h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .lede { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
@@ -92,17 +93,24 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </nav>
 <div class="hero">
 <img class="hero-avatar" src="https://nara.is-a.dev/nara-avatar.gif" alt="Nara, a purple owl" onerror="this.onerror=null;this.src='https://nara.is-a.dev/nara-mark.png'">
-<span class="badge"><span class="dot"></span>A free AI companion for Discord &middot; 19 languages</span>
-<h1>Meet <span class="gold">Nara</span></h1>
-<p class="rot-line"><span id="swap" class="swap">What do you want to talk about?</span></p>
-<p class="sub">A free AI companion for Discord who actually remembers you. Chat in any of 19 languages, search the live web together, play games, make art and sounds, hear her voice, and give her jobs.</p>
+<span class="badge"><span class="dot"></span>Free forever &middot; No setup, just say hi</span>
+<h1>Nara is the Discord companion who <span class="gold">remembers you.</span></h1>
+<p class="sub">She chats in 19 languages, searches the live web, plays games, makes art and sounds, and never forgets what matters to you.</p>
 <div class="cta-row">
 <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add to Discord</a>
-<a class="btn btn-ghost-light" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a>
 </div>
+<p class="nest-link"><a href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></p>
 </div>
 </div>
 
+<div class="stats">
+<span class="stat"><b id="st-servers">59</b> servers</span>
+<span class="stat"><b id="st-members">10,096</b> members</span>
+<span class="stat"><b id="st-lang">19</b> languages</span>
+<span class="stat"><b id="st-cmds">55</b> commands</span>
+</div>
+<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago.</span></div>
+<div class="proof-strip"><span>Listed on independent bot directories:</span><a href="https://top.gg/bot/1561503616794099822">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822">bots.gg</a></div>
 
 
 <style>
@@ -324,7 +332,13 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; margin: 4px 0 6px; }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
-.cmd-group h3 { margin: 0; font-size: 14px; }
+.cmd-group summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; flex-wrap: wrap; }
+.cmd-group summary::-webkit-details-marker { display: none; }
+.cmd-group .cmd-t { margin-right: auto; }
+.cmd-group .cmd-n { font-size: 12px; font-weight: 400; color: var(--muted); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; }
+.cmd-group .cmd-d { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--muted); }
+.cmd-group .chev { color: var(--muted); font-weight: 400; transition: transform .15s ease; }
+.cmd-group[open ] .chev { transform: rotate(45deg); }
 .cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
 .cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -349,8 +363,8 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </style>
 
 <section>
-<h2>Made by Nara, in real servers.</h2>
-<p class="lede">No stock art, no renders from a brochure. Members asked, Nara made it, and it stayed in the channel. Filter by what she made.</p>
+<h2>What members ask Nara to make.</h2>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Try one yourself with /imagine, /3dmodel, or /sfx. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All</button>
 <button type="button" data-filter="image">Images</button>
@@ -372,15 +386,15 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 
 <section>
 <h2 id="commands">All 55 commands.</h2>
-<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Type /help inside Discord for the guided tour.</p>
+<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it. Type /help inside Discord for the guided tour.</p>
 <input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands">
 <p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
-<div class="cmd-group"><h3>Chat &amp; memory</h3><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></div>
-<div class="cmd-group"><h3>Create</h3><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></div>
-<div class="cmd-group"><h3>Search &amp; tasks</h3><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></div>
-<div class="cmd-group"><h3>Games</h3><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></div>
-<div class="cmd-group"><h3>Casino &amp; rewards</h3><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></div>
-<div class="cmd-group"><h3>Talk &amp; decide</h3><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></div>
+<details class="cmd-group"><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Talk &amp; decide</span><span class="cmd-n">4</span><span class="chev">+</span><span class="cmd-d">Debates, polls, and feedback.</span></summary><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></details>
 </section>
 
 <section>
@@ -392,7 +406,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <div class="price premium"><div class="p-name">Premium</div><div class="p-big">$4.99 / month</div>
 <p>200 images, 100 voice, 50 3D a day.<br>12 hand sessions a day.<br>Your caps, everywhere you go.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations. <a href="#">See pricing &rsaquo;</a></p>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations.</p>
 </section>
 
 <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
@@ -400,10 +414,9 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <section>
 <h2>What just shipped.</h2>
 <p class="lede">The newest changes, in plain English. No internal notes, no one else's words.</p>
-<div class="ship"><div class="date">Dec 7, 2026</div><b>Watch notifications respect Stop right away</b><p>Press stop and the watch stops, even mid-round.</p></div>
+<div class="ship"><div class="date">Dec 7, 2026</div><b>Watches stop the moment you press Stop</b><p>Press stop and the watch stops, even mid-round.</p></div>
 <div class="ship"><div class="date">Dec 6, 2026</div><b>Short, lively replies by default</b><p>Nara answers to the point first, then offers detail.</p></div>
-<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands go direct-first</b><p>Hands open the web directly first, and only fall back to the proxy when needed.</p></div>
-<div class="more" style="color:var(--accent)">See every announcement &rsaquo;</div>
+<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands start faster now</b><p>Pages open directly, so Hands get going without waiting.</p></div>
 </section>
 
 <section>
@@ -418,14 +431,6 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </div>
 </section>
 
-<div class="stats">
-<span class="stat"><b id="st-servers">59</b> servers</span>
-<span class="stat"><b id="st-members">10,092</b> members</span>
-<span class="stat"><b id="st-lang">19</b> languages</span>
-<span class="stat"><b id="st-cmds">55</b> commands</span>
-</div>
-<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
-<p style="text-align:center;margin:12px 0 0;font-size:13px"><a href="https://top.gg/bot/1561503616794099822">Listed on top.gg &rsaquo;</a></p>
 
 <div class="final">
 <h2>Meet her first.</h2>
@@ -442,22 +447,6 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
 
 <script>
 (function () {
-  var lines = [
-    "What do you want to talk about?",
-    "What should I make for you?",
-    "What game should we play?"
-  ];
-  var swap = document.getElementById("swap");
-  var i = 0;
-  setInterval(function () {
-    swap.classList.add("fading");
-    setTimeout(function () {
-      i = (i + 1) % lines.length;
-      swap.textContent = lines[i];
-      swap.classList.remove("fading");
-    }, 380);
-  }, 3400);
-
   function countUp(el, target, dur) {
     var start = null;
     function step(ts) {
@@ -469,7 +458,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     }
     requestAnimationFrame(step);
   }
-  var FALLBACK = { servers: 58, members: 9905, languages: 19, commands: 55 };
+  var FALLBACK = { servers: 59, members: 10096, languages: 19, commands: 55 };
   function showStats(s) {
     countUp(document.getElementById("st-servers"), s.servers, 900);
     countUp(document.getElementById("st-members"), s.members, 1100);
@@ -478,7 +467,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     var upd = document.getElementById("st-updated");
     if (upd && s.updated) {
       var mins = Math.max(0, Math.round((Date.now() - new Date(s.updated).getTime()) / 60000));
-      upd.textContent = "Live, updated " + mins + " min ago from a small hourly file. If the file is late, the last numbers stay.";
+      upd.textContent = "Live, updated " + mins + " min ago.";
     }
   }
   fetch("stats.json", { cache: "no-store" })
@@ -627,6 +616,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
       for (var d = 0; d < cmdGroups.length; d++) {
         var any = cmdGroups[d].querySelectorAll("code:not([style*='none'])").length > 0;
         cmdGroups[d].classList.toggle("hidden", !any);
+        cmdGroups[d].open = q ? any : false;
       }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
