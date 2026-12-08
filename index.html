@@ -321,6 +321,10 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .wave-w i { width: 3px; background: #fff; border-radius: 2px; display: block; opacity: .85; }
 .g-tile .cap-top { position: absolute; left: 10px; top: 10px; right: 10px; }
 .cmd-group { border-top: 1px solid var(--border); padding: 12px 0; }
+.cmd-group.hidden { display: none; }
+.cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; margin: 4px 0 6px; }
+.cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
 .cmd-group h3 { margin: 0; font-size: 14px; }
 .cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
 .cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); }
@@ -370,6 +374,8 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 <section>
 <h2 id="commands">All 55 commands.</h2>
 <p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Type /help inside Discord for the guided tour.</p>
+<input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands">
+<p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
 <div class="cmd-group"><h3>Chat &amp; memory</h3><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></div>
 <div class="cmd-group"><h3>Create</h3><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></div>
 <div class="cmd-group"><h3>Search &amp; tasks</h3><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></div>
@@ -600,6 +606,29 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
         var cat = tiles[t].getAttribute("data-cat");
         tiles[t].classList.toggle("hidden", f !== "all" && cat !== f);
       }
+    });
+  }
+
+  var cmdSearch = document.getElementById("cmd-search");
+  var cmdCount = document.getElementById("cmd-count");
+  var cmdGroups = document.querySelectorAll(".cmd-group");
+  var cmdCodes = document.querySelectorAll(".cmd-group code");
+  if (cmdSearch) {
+    cmdSearch.addEventListener("input", function () {
+      var q = cmdSearch.value.trim().toLowerCase();
+      var shown = 0;
+      for (var c = 0; c < cmdCodes.length; c++) {
+        var match = !q || cmdCodes[c].textContent.toLowerCase().indexOf(q) !== -1;
+        cmdCodes[c].style.display = match ? "" : "none";
+        if (match) { shown++; }
+      }
+      for (var d = 0; d < cmdGroups.length; d++) {
+        var any = cmdGroups[d].querySelectorAll("code:not([style*='none'])").length > 0;
+        cmdGroups[d].classList.toggle("hidden", !any);
+      }
+      cmdCount.textContent = shown === 0
+        ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
+        : "Showing " + shown + " of 55 commands.";
     });
   }
 
