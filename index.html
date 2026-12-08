@@ -67,6 +67,7 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .hero-band .updated { color: #b9b0e0; }
 .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
 .cta-row { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+.cta-proof { text-align: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
 .stats { display: flex; gap: 8px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
 .stat { border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 12px; background: var(--surface); }
 .stat b { font-size: 13px; }
@@ -104,12 +105,12 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </div>
 
 <div class="stats">
-<span class="stat"><b id="st-servers">59</b> servers</span>
 <span class="stat"><b id="st-members">10,096</b> members</span>
+<span class="stat"><b id="st-servers">59</b> servers</span>
 <span class="stat"><b id="st-lang">19</b> languages</span>
 <span class="stat"><b id="st-cmds">55</b> commands</span>
 </div>
-<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago.</span></div>
+<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated hourly.</span></div>
 <div class="proof-strip"><span>Listed on independent bot directories:</span><a href="https://top.gg/bot/1561503616794099822">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822">bots.gg</a></div>
 
 
@@ -410,6 +411,7 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </section>
 
 <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add to Discord</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
+<p class="cta-proof">Already in <b id="st-servers-cta">59</b> servers with <b id="st-members-cta">10,096</b> members. Free forever, no setup, remove anytime.</p>
 
 <section>
 <h2>What just shipped.</h2>
@@ -462,6 +464,8 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
   function showStats(s) {
     countUp(document.getElementById("st-servers"), s.servers, 900);
     countUp(document.getElementById("st-members"), s.members, 1100);
+    countUp(document.getElementById("st-servers-cta"), s.servers, 900);
+    countUp(document.getElementById("st-members-cta"), s.members, 1100);
     countUp(document.getElementById("st-lang"), s.languages, 700);
     countUp(document.getElementById("st-cmds"), s.commands, 900);
     var upd = document.getElementById("st-updated");
