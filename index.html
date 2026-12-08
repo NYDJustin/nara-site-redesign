@@ -409,8 +409,8 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .g-tile .cmd { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; margin-top: auto; }
 .g-tile.hidden { display: none; }
 .g-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.g-tile::after { content: "Copy"; position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 999px; }
-.g-tile.copied::after { content: "Copied!"; background: var(--gold); color: #221d3a; }
+.g-tile .copy-tag { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 999px; }
+.g-tile.copied .copy-tag { background: var(--gold); color: #221d3a; }
 .wave-w { display: flex; gap: 2px; align-items: center; height: 22px; margin-bottom: 6px; }
 .wave-w i { width: 3px; background: var(--accent); border-radius: 2px; display: block; opacity: .85; }
 .g-tile .cap-top { position: static; margin-bottom: 8px; }
@@ -420,10 +420,11 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
 .cmd-expand { background: none; border: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.cmd-jump { font-size: 13px; color: var(--muted); margin: 18px 0 2px; line-height: 1.9; }
+.cmd-jump { font-size: 13px; color: var(--muted); margin: 0 0 2px; padding: 16px 0 2px; line-height: 1.9; position: sticky; top: 50px; z-index: 4; background: var(--bg); }
 .cmd-jump a { color: var(--accent); text-decoration: none; }
 .cmd-jump a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .cmd-jump a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cmd-jump a.active { background: var(--gold); color: #221d3a; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
 .demo-back { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 .demo-back a { color: var(--accent); }
 .cmd-group summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; flex-wrap: wrap; }
@@ -548,16 +549,15 @@ footer strong { color: #fff; }
 <button type="button" data-filter="sound">Sound <span class="cnt">2</span></button>
 </div>
 <div class="gallery" id="gallery" style="margin-top:12px">
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><div class="cap">a dragon made of stained glass<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><div class="cap">a floating market at dawn<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><span class="copy-tag">Copy</span><div class="cap">a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><span class="copy-tag">Copy</span><div class="cap">a low-poly island with a lighthouse<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><span class="copy-tag">Copy</span><div class="cap">a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><span class="copy-tag">Copy</span><div class="cap">a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><span class="copy-tag">Copy</span><div class="cap">a dragon made of stained glass<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap">rain on a tin roof<span class="cmd">/sfx</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><span class="copy-tag">Copy</span><div class="cap">a floating market at dawn<span class="cmd">/image</span></div></div>
+<div class="g-tile" role="button" tabindex="0" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap">a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
 </div>
-<p class="note">The gallery updates as members create.</p>
 </section>
 
 <section>
@@ -783,10 +783,12 @@ footer strong { color: #fff; }
     }
     var text = cmd + " " + prompt.trim();
     var old = cmdEl.textContent;
+    var tagEl = tile.querySelector(".copy-tag");
     function done() {
       tile.classList.add("copied");
       cmdEl.textContent = "Copied! Paste it in Discord.";
-      setTimeout(function () { tile.classList.remove("copied"); cmdEl.textContent = old; }, 1800);
+      if (tagEl) { tagEl.textContent = "Copied!"; }
+      setTimeout(function () { tile.classList.remove("copied"); cmdEl.textContent = old; if (tagEl) { tagEl.textContent = "Copy"; } }, 1800);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
@@ -812,6 +814,29 @@ footer strong { color: #fff; }
     });
   }
   var cmdJump = document.querySelectorAll(".cmd-jump a");
+  var jumpCurrent = null;
+  function setJumpActive(id) {
+    jumpCurrent = id;
+    for (var a = 0; a < cmdJump.length; a++) {
+      var link = cmdJump[a];
+      var on = !!id && link.getAttribute("href") === "#" + id;
+      link.classList.toggle("active", on);
+      if (on) { link.setAttribute("aria-current", "true"); } else { link.removeAttribute("aria-current"); }
+    }
+  }
+  function onJumpObserve(entries) {
+    var last = null;
+    for (var i = 0; i < entries.length; i++) {
+      var en = entries[i];
+      if (en.isIntersecting) { last = en.target.id; }
+      else if (jumpCurrent === en.target.id && en.target.classList.contains("hidden")) { setJumpActive(null); }
+    }
+    if (last) { setJumpActive(last); }
+  }
+  if ("IntersectionObserver" in window) {
+    var jumpSpy = new IntersectionObserver(onJumpObserve, { rootMargin: "-40% 0px -55% 0px" });
+    for (var t = 0; t < cmdGroups.length; t++) { jumpSpy.observe(cmdGroups[t]); }
+  }
   for (var j = 0; j < cmdJump.length; j++) {
     cmdJump[j].addEventListener("click", function () {
       var target = document.getElementById(this.getAttribute("href").slice(1));
