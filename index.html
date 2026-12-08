@@ -73,6 +73,8 @@ nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-w
 .stat b { font-size: 13px; }
 .updated { font-size: 11px; color: var(--muted); margin-top: 8px; }
 .updated .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 5px; }
+.proof-strip { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.proof-strip a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 700; }
 section { padding: 30px 0 6px; }
 h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .lede { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
@@ -103,6 +105,14 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 </div>
 </div>
 
+<div class="stats">
+<span class="stat"><b id="st-servers">59</b> servers</span>
+<span class="stat"><b id="st-members">10,096</b> members</span>
+<span class="stat"><b id="st-lang">19</b> languages</span>
+<span class="stat"><b id="st-cmds">55</b> commands</span>
+</div>
+<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
+<div class="proof-strip"><span>Listed on independent bot directories:</span><a href="https://top.gg/bot/1561503616794099822">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822">bots.gg</a></div>
 
 
 <style>
@@ -350,8 +360,8 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </style>
 
 <section>
-<h2>Made by Nara, in real servers.</h2>
-<p class="lede">No stock art, no renders from a brochure. Members asked, Nara made it, and it stayed in the channel. Filter by what she made.</p>
+<h2>What members ask Nara to make.</h2>
+<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Try one yourself with /imagine, /3dmodel, or /sfx. Filter by what she made.</p>
 <div class="chips" id="gal-chips">
 <button type="button" data-filter="all" class="active">All</button>
 <button type="button" data-filter="image">Images</button>
@@ -419,14 +429,6 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 </div>
 </section>
 
-<div class="stats">
-<span class="stat"><b id="st-servers">59</b> servers</span>
-<span class="stat"><b id="st-members">10,092</b> members</span>
-<span class="stat"><b id="st-lang">19</b> languages</span>
-<span class="stat"><b id="st-cmds">55</b> commands</span>
-</div>
-<div class="updated" style="text-align:center"><span class="dot"></span><span id="st-updated">Live, updated 12 min ago from a small hourly file. If the file is late, the last numbers stay.</span></div>
-<p style="text-align:center;margin:12px 0 0;font-size:13px"><a href="https://top.gg/bot/1561503616794099822">Listed on top.gg &rsaquo;</a></p>
 
 <div class="final">
 <h2>Meet her first.</h2>
@@ -470,7 +472,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
     }
     requestAnimationFrame(step);
   }
-  var FALLBACK = { servers: 58, members: 9905, languages: 19, commands: 55 };
+  var FALLBACK = { servers: 59, members: 10096, languages: 19, commands: 55 };
   function showStats(s) {
     countUp(document.getElementById("st-servers"), s.servers, 900);
     countUp(document.getElementById("st-members"), s.members, 1100);
