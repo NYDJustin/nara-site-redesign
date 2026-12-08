@@ -332,7 +332,13 @@ h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
 .cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; margin: 4px 0 6px; }
 .cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
-.cmd-group h3 { margin: 0; font-size: 14px; }
+.cmd-group summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; flex-wrap: wrap; }
+.cmd-group summary::-webkit-details-marker { display: none; }
+.cmd-group .cmd-t { margin-right: auto; }
+.cmd-group .cmd-n { font-size: 12px; font-weight: 400; color: var(--muted); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; }
+.cmd-group .cmd-d { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--muted); }
+.cmd-group .chev { color: var(--muted); font-weight: 400; transition: transform .15s ease; }
+.cmd-group[open ] .chev { transform: rotate(45deg); }
 .cmd-group p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
 .cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -380,15 +386,15 @@ footer { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16p
 
 <section>
 <h2 id="commands">All 55 commands.</h2>
-<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Type /help inside Discord for the guided tour.</p>
+<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it. Type /help inside Discord for the guided tour.</p>
 <input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands">
 <p class="cmd-count" id="cmd-count">Showing all 55 commands.</p>
-<div class="cmd-group"><h3>Chat &amp; memory</h3><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></div>
-<div class="cmd-group"><h3>Create</h3><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></div>
-<div class="cmd-group"><h3>Search &amp; tasks</h3><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></div>
-<div class="cmd-group"><h3>Games</h3><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></div>
-<div class="cmd-group"><h3>Casino &amp; rewards</h3><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></div>
-<div class="cmd-group"><h3>Talk &amp; decide</h3><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></div>
+<details class="cmd-group"><summary><span class="cmd-t">Chat &amp; memory</span><span class="cmd-n">13</span><span class="chev">+</span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><p><code>/help</code> <code>/tour</code> <code>/introduce</code> <code>/profile</code> <code>/memory</code> <code>/fix</code> <code>/forget</code> <code>/reset</code> <code>/setnotes</code> <code>/note</code> <code>/language</code> <code>/translate</code> <code>/timezone</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Create</span><span class="cmd-n">6</span><span class="chev">+</span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><p><code>/image</code> <code>/3dmodel</code> <code>/sfx</code> <code>/voice</code> <code>/codeart</code> <code>/library</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Search &amp; tasks</span><span class="cmd-n">5</span><span class="chev">+</span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><p><code>/search</code> <code>/task</code> <code>/watch</code> <code>/remind</code> <code>/schedule</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Games</span><span class="cmd-n">18</span><span class="chev">+</span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><p><code>/adventure</code> <code>/story</code> <code>/storyweave</code> <code>/hangman</code> <code>/trivia</code> <code>/wordchain</code> <code>/emojiguess</code> <code>/picguess</code> <code>/guessme</code> <code>/twentyq</code> <code>/riddle</code> <code>/mystery</code> <code>/oddone</code> <code>/lie</code> <code>/never</code> <code>/tod</code> <code>/wyr</code> <code>/play</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Casino &amp; rewards</span><span class="cmd-n">9</span><span class="chev">+</span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><p><code>/casino</code> <code>/slots</code> <code>/blackjack</code> <code>/bluff</code> <code>/bet</code> <code>/mines</code> <code>/moonstone</code> <code>/leaderboard</code> <code>/premium</code></p></details>
+<details class="cmd-group"><summary><span class="cmd-t">Talk &amp; decide</span><span class="cmd-n">4</span><span class="chev">+</span><span class="cmd-d">Debates, polls, and feedback.</span></summary><p><code>/debate</code> <code>/poll</code> <code>/pollclose</code> <code>/feedback</code></p></details>
 </section>
 
 <section>
@@ -610,6 +616,7 @@ Redesign preview. The feed shows five real DM exchanges from Dec 7, 2026.
       for (var d = 0; d < cmdGroups.length; d++) {
         var any = cmdGroups[d].querySelectorAll("code:not([style*='none'])").length > 0;
         cmdGroups[d].classList.toggle("hidden", !any);
+        cmdGroups[d].open = q ? any : false;
       }
       cmdCount.textContent = shown === 0
         ? "No commands match \"" + cmdSearch.value.trim() + "\". Try another word."
