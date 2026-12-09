@@ -57,7 +57,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .final-steps{list-style:none;counter-reset:fs;display:grid;gap:8px;max-width:640px;margin:16px auto 0;padding:0;text-align:left}.final-steps li{counter-increment:fs;display:flex;gap:12px;align-items:baseline;font-size:14px;color:#d8d1f5}.final-steps li::before{content:counter(fs);flex:0 0 24px;height:24px;border-radius:50%;background:var(--gold);color:#221d3a;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;align-self:center}.final-steps b{color:#fff}
 .pricetable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0 0;font-size:14px}.pricetable th,.pricetable td{padding:9px 14px;text-align:left;border-top:1px solid var(--line)}.pricetable thead th{border-top:0;background:#f3f0ff}.pricetable th[scope=row]{font-weight:600;color:var(--mut)}.pricetable tr.ptgroup th{background:#ece7ff;color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.02em}footer{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:28px}
 @media(max-width:760px){.hero,.panel,.duo,.cmdgrid{grid-template-columns:1fr}.hero h1{font-size:31px}}
-.memlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.memgroup{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);margin:14px 0 6px}.memlist li{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.memlist code{flex:0 0 92px;font-weight:700}.memlist span{color:var(--mut)}.memindex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 4px;font-size:13px}.memindex span{color:var(--mut);font-weight:700}.memindex a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--ink);text-decoration:none}.memindex a:hover{border-color:var(--gold)}.memindex ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.memindex li{display:flex}
+.memlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.memgroup{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);margin:14px 0 6px}.memlist>div{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.memlist dt{flex:0 0 92px}.memlist code{font-weight:700}.memlist dd{color:var(--mut);margin:0}.memindex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 4px;font-size:13px}.memindex span{color:var(--mut);font-weight:700}.memindex a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--ink);text-decoration:none}.memindex a:hover{border-color:var(--gold)}.memindex ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.memindex li{display:flex}
 .memgroup,.memindex,#memory,#all-commands,details.cmdcol{scroll-margin-top:84px}details.cmdcol li[id]{scroll-margin-top:96px}details.cmdcol li:target{background:#fff8e6;border-radius:8px}.memlist a{text-decoration:none}.memlist a:hover code{text-decoration:underline}@media(max-width:760px){.memgroup,.memindex,#memory,#all-commands,details.cmdcol{scroll-margin-top:132px}}
 @media(pointer:coarse){.cmdhint{display:none}}
 @media print{#all-commands .cmdtools,#all-commands .cmdtry,#all-commands .cmdindex,#all-commands .cmdback,#all-commands #cmd-status,#all-commands .cmdempty{display:none}}
@@ -126,23 +126,23 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <p style="font-size:14px;color:var(--mut);margin-bottom:8px">You stay in charge. Control what she remembers, with the six controls grouped by what you want to do. Tap a control to jump to its entry in the full command reference below:</p>
 <nav class="memindex" id="mem-index" aria-label="Memory control groups"><span>Jump to a group:</span><ul><li><a href="#mem-see">See and add (/memory, /note)</a></li><li><a href="#mem-edit">Edit one (/fix)</a></li><li><a href="#mem-delete">Delete (/forget, /reset)</a></li><li><a href="#mem-replace">Replace all (/setnotes)</a></li></ul></nav>
 <section aria-labelledby="mem-see"><h3 class="memgroup" id="mem-see">See and add</h3>
-<ul class="memlist">
-<li><a href="#cmd-row-memory"><code>/memory</code></a><span>See the notes she keeps about you.</span></li>
-<li><a href="#cmd-row-note"><code>/note</code></a><span>Add one note to what she remembers about you.</span></li>
-</ul></section>
+<dl class="memlist">
+<div><dt><a href="#cmd-row-memory"><code>/memory</code></a></dt><dd>See the notes she keeps about you.</dd></div>
+<div><dt><a href="#cmd-row-note"><code>/note</code></a></dt><dd>Add one note to what she remembers about you.</dd></div>
+</dl></section>
 <section aria-labelledby="mem-edit"><h3 class="memgroup" id="mem-edit">Edit one</h3>
-<ul class="memlist">
-<li><a href="#cmd-row-fix"><code>/fix</code></a><span>Pick a note and edit it.</span></li>
-</ul></section>
+<dl class="memlist">
+<div><dt><a href="#cmd-row-fix"><code>/fix</code></a></dt><dd>Pick a note and edit it.</dd></div>
+</dl></section>
 <section aria-labelledby="mem-delete"><h3 class="memgroup" id="mem-delete">Delete</h3>
-<ul class="memlist">
-<li><a href="#cmd-row-forget"><code>/forget</code></a><span>Pick a note and delete it.</span></li>
-<li><a href="#cmd-row-reset"><code>/reset</code></a><span>Erase the notes she keeps about you.</span></li>
-</ul></section>
+<dl class="memlist">
+<div><dt><a href="#cmd-row-forget"><code>/forget</code></a></dt><dd>Pick a note and delete it.</dd></div>
+<div><dt><a href="#cmd-row-reset"><code>/reset</code></a></dt><dd>Erase the notes she keeps about you.</dd></div>
+</dl></section>
 <section aria-labelledby="mem-replace"><h3 class="memgroup" id="mem-replace">Replace all</h3>
-<ul class="memlist">
-<li><a href="#cmd-row-setnotes"><code>/setnotes</code></a><span>Replace all your notes in one go.</span></li>
-</ul></section>
+<dl class="memlist">
+<div><dt><a href="#cmd-row-setnotes"><code>/setnotes</code></a></dt><dd>Replace all your notes in one go.</dd></div>
+</dl></section>
 
 <p style="font-size:14px;color:var(--mut)">Related control, from the same command group: <a href="#cmd-row-privacy"><code>/privacy</code></a> turns on privacy mode, so only AI providers that promise not to train on your messages handle your chats. It is not a seventh memory control: it governs who processes your messages, not what she remembers.</p>
 <p style="font-size:14px;color:var(--mut)">Full details in the <a href="privacy.html">Privacy Policy</a>.</p><p style="font-size:13px;margin:0 0 8px"><a href="#mem-index">Back to the memory control groups</a></p>
