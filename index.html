@@ -24,6 +24,7 @@ a{color:var(--vio)}.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
 header.top{display:flex;align-items:center;gap:10px;padding:16px 0}header.top img{width:36px;height:36px;border-radius:50%}
 header.top b{font-size:19px}header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px;flex-wrap:wrap}header.top nav a{color:var(--ink);text-decoration:none}
 .btn{display:inline-block;border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;font-size:15px}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip:focus{width:auto;height:auto;clip:auto;left:0;top:0;background:var(--gold);color:#221d3a;padding:10px 16px;font-weight:700;z-index:20;outline:3px solid #221d3a;outline-offset:2px}main:focus{outline:none}
 .btn-gold{background:var(--gold);color:#221d3a}.btn-line{border:1px solid rgba(255,255,255,.55);color:#fff}.btn-darkline{border:1px solid var(--line);color:var(--ink);background:var(--card)}
 .hero{background:linear-gradient(150deg,#120a38,#2a1670 60%,#3a2494);color:#f5f2ff;border-radius:24px;padding:38px 34px;display:grid;grid-template-columns:1.5fr .7fr;gap:24px;align-items:center}
 .hero h1{font-size:40px;line-height:1.12;margin:8px 0 10px}.hero h1 em{color:var(--gold);font-style:normal}
@@ -64,11 +65,13 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <noscript><style>.panel{display:grid}.cmdtools,.cmdtry,#cmd-status{display:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#content">Skip to main content</a>
 <div class="wrap">
 <header class="top"><img src="https://nara.is-a.dev/nara-mark.png" alt="Nara"><b>Nara</b>
 <nav><a href="#moments">Moments</a><a href="#memory">Memory</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#all-commands">All commands</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main id="content" tabindex="-1">
 
-<section class="hero">
+<section class="hero" id="top">
 <div><p class="eyebrow">A FREE AI COMPANION FOR DISCORD</p>
 <h1>Say one sentence. <em>She does the rest.</em></h1>
 <p>Free. Friendly. She remembers. Nara is not a dashboard you learn or a feature list you study: you talk to her in plain sentences, in 19 languages, and she remembers you, finds things out, makes things, plays along, talks back, and even goes browsing for you. The six steps below are the whole tour, in the order a first conversation usually goes.</p>
@@ -182,7 +185,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <p class="cmdback"><a href="#cmd-tools">Back to the command search and group list</a></p>
 </section>
 
-<section class="final">
+<section class="final" id="start">
 <h2>Start with one moment.</h2>
 <p>Add Nara, say hi in any of 19 languages, and ask for the moment you need. She will remember it.</p>
 <p><a class="btn btn-gold" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a> <a class="btn btn-line" href="https://discord.gg/zAnc7FJmxW">Try her first in Nara's Nest, no install needed</a></p>
@@ -194,7 +197,8 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <p style="font-size:14px;max-width:640px;margin:14px auto 0">Live numbers, from the same <a href="stats.json" style="color:var(--gold)">hourly numbers file</a> as the top of this page: <b style="color:#fff" id="st-final-line">63 servers, 10,402 members, 19 languages, 56 commands</b>, as of <span id="st-when-final">Dec 9, 2026, 6:00 PM UTC</span>.</p>
 </section>
 
-<footer><span>Nara, a free AI companion for Discord.</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="index.html">Home</a></footer>
+</main>
+<footer><span>Nara, a free AI companion for Discord.</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="#top">Home</a></footer>
 </div>
 <script>
 var sq=document.getElementById('starter-q'),sstat=document.getElementById('starter-status'),spanels=document.querySelectorAll('.panel');
