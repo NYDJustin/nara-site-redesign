@@ -3,1225 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nara · a free AI companion for Discord</title>
-<meta name="description" content="Nara is a free AI companion bot for Discord: chat in 19 languages with long-term memory, live web search, images, voice, games, a casino, reminders and tasks.">
+<title>Nara, a free AI companion for Discord: pick a moment</title>
+<meta name="description" content="Nara is a free AI companion for Discord with memory, live search, images, voice, games and hands, in 19 languages and 56 commands. Pick a moment and see what she does.">
+<link rel="icon" href="https://nara.is-a.dev/nara-mark.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nydjustin.github.io/nara-site-redesign/">
-<meta property="og:site_name" content="Nara">
-<meta property="og:title" content="Nara · a free AI companion for Discord">
-<meta property="og:description" content="Nara is a free AI companion bot for Discord: chat in 19 languages with long-term memory, live web search, images, voice, games, a casino, reminders and tasks.">
+<meta property="og:title" content="Nara, a free AI companion for Discord: pick a moment">
+<meta property="og:description" content="Nara is a free AI companion for Discord with memory, live search, images, voice, games and hands, in 19 languages and 56 commands.">
 <meta property="og:image" content="https://nara.is-a.dev/og-banner.jpg">
-<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nara · a free AI companion for Discord">
-<meta name="twitter:description" content="Nara is a free AI companion bot for Discord: chat in 19 languages with long-term memory, live web search, images, voice, games, a casino, reminders and tasks.">
+<meta name="twitter:title" content="Nara, a free AI companion for Discord: pick a moment">
+<meta name="twitter:description" content="Nara is a free AI companion for Discord with memory, live search, images, voice, games and hands, in 19 languages and 56 commands.">
 <meta name="twitter:image" content="https://nara.is-a.dev/og-banner.jpg">
-<link rel="icon" href="https://nara.is-a.dev/nara-mark.png">
 <style>
-* { box-sizing: border-box; }
-:root {
-  --bg: var(--hatch-widget-bg, #f6f5fc);
-  --surface: var(--hatch-widget-surface, #ffffff);
-  --muted-bg: var(--hatch-widget-surface-muted, #efeafc);
-  --text: var(--hatch-widget-text, #221d3a);
-  --muted: var(--hatch-widget-muted, #5d5680);
-  --border: var(--hatch-widget-border, #e3defa);
-  --accent: #1a0f52;
-  --accent-soft: rgba(26, 15, 82, .08);
-  --gold: #ffd166;
-  --gold2: #f4a950;
-  --cmd-offset: 70px;
-  --green: #1a9e54;
-  --c-memory: #2e9e6b;
-  --c-search: #2e7fa8;
-  --c-hands: #4a6fd6;
-  --c-image: #c83c5e;
-  --c-voice: #7c5cbf;
-  --c-remind: #b07a3a;
-  --c-games: #e06a4d;
-  --c-opinion: #5b5bd6;
-}
-html[data-theme="dark"] {
-  --accent: #b9a8f0;
-  --accent-soft: rgba(185, 168, 240, .16);
-}
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-.wrap { max-width: 1024px; margin: 0 auto; padding: 0 16px 48px; }
-a { color: var(--accent); text-decoration: none; }
-.concept { padding: 8px 14px; background: var(--muted-bg); color: var(--muted); font-size: 11px; letter-spacing: .04em; text-align: center; border-bottom: 1px solid var(--border); }
-nav { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; flex-wrap: wrap; }
-.logo { width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; }
-.logo-name { font-weight: 800; font-size: 18px; }
-.nav-links { margin-left: auto; display: flex; gap: 14px; font-size: 13px; color: var(--muted); align-items: center; flex-wrap: wrap; }
-.btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 700; border: 1px solid transparent; cursor: pointer; }
-.nav-links a { color: inherit; text-decoration: none; }
-.nav-links a:hover { color: var(--gold); }
-.btn-primary { background: var(--gold); color: #221d3a; }
-.btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; }
-.btn-ghost-light { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; font-weight: 600; }
-.btn-sm { padding: 7px 14px; font-size: 13px; }
-.hero-band { border-radius: 20px; padding: 0 0 16px; margin-top: 14px; background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; position: relative; overflow: hidden; }
-.hero-band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 12% 30%, #ffd166 60%, transparent 61%), radial-gradient(1.6px 1.6px at 32% 70%, #fff 60%, transparent 61%), radial-gradient(2px 2px at 55% 20%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 71% 62%, #ffd166 60%, transparent 61%), radial-gradient(1.8px 1.8px at 86% 28%, #fff 60%, transparent 61%), radial-gradient(1.4px 1.4px at 93% 74%, #fff 60%, transparent 61%), radial-gradient(1.5px 1.5px at 43% 88%, #ffd166 60%, transparent 61%), radial-gradient(1.3px 1.3px at 5% 82%, #fff 60%, transparent 61%); opacity: .8; }
-.hero-band nav, .hero-band .hero { position: relative; }
-.hero-band nav { padding: 12px 18px 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
-.hero-band .nav-links { color: #e9e4ff; }
-.hero-band .logo-name { color: #fff; }
-.hero-band .logo { background: transparent; border-radius: 50%; width: auto; height: auto; }
-.hero-band .logo img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold); display: block; }
-.hero { display: flex; align-items: center; gap: 36px; text-align: left; padding: 24px 28px 12px; }
-.hero-copy { flex: 1 1 auto; min-width: 0; }
-.hero-visual { flex: 0 0 auto; text-align: center; }
-.hero-band .badge { display: inline-block; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #e9e4ff; }
-.badge .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
-.hero-avatar { width: 168px; height: 168px; border-radius: 50%; border: 3px solid var(--gold); margin-top: 0; }
-.hero-visual .hero-avatar { margin-bottom: 8px; }
-.hero-shot { width: 280px; height: 176px; object-fit: cover; object-position: center 70%; border-radius: 14px; border: 2px solid var(--gold); display: block; }
-.hero-shot-cap { color: #cfc8f2; font-size: 12px; margin: 6px 0 0; }
-.hero-bubble { display: inline-block; background: #fff; color: #241265; font-weight: 800; font-size: 14px; line-height: 1.3; padding: 8px 14px; border-radius: 16px; position: relative; margin: 0 0 12px; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: opacity .35s ease; cursor: pointer; }
-.hero-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-top-color: #fff; border-bottom: 0; }
-.hero-bubble-hint { color: #cfc8f2; font-size: 11px; margin: 2px 0 8px; }
-.hero h1 { font-size: 38px; line-height: 1.15; font-weight: 800; margin: 10px 0 0; max-width: 560px; color: #fff; }
-.hero h1 .gold { color: var(--gold); }
-.hero-band .vfy { color: var(--gold); font-size: 13px; font-weight: 700; margin: 10px 0 0; }
-.hero-note { color: #cfc8f2; font-size: 13px; margin: 6px 0 0; }
-.hero-note a { color: var(--gold); }
-.hero .cta-row { margin-top: 14px; justify-content: flex-start; }
-.hero-band .sub { color: #cfc8f2; font-size: 15px; line-height: 1.6; max-width: 520px; margin: 8px 0 0; }
-@media (max-width: 640px) {
-  .hero { flex-direction: column; text-align: center; gap: 0; padding: 8px 18px 0; }
-  .hero-avatar { width: 120px; height: 120px; margin-top: 14px; }
-  .hero-visual .hero-avatar { width: 120px; height: 120px; margin-bottom: 0; }
-  .hero-shot { width: 220px; height: 138px; margin: 10px auto 0; }
-  .hero-shot-cap { text-align: center; }
-  .hero h1 { margin: 10px auto 0; }
-  .hero-band .sub { margin: 8px auto 0; }
-  .hero .cta-row { justify-content: center; }
-}
-.hero-band .stat { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #f5f2ff; }
-.hero-band .updated { color: #b9b0e0; }
-.sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 520px; margin: 12px auto 0; }
-.cta-row { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
-.cta-proof { text-align: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
-.steps { display: flex; gap: 10px 26px; justify-content: center; margin: 20px auto 0; padding: 0; flex-wrap: wrap; max-width: 680px; }
-.steps li { list-style: none; font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 8px; }
-.steps b { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #221d3a; font-size: 12px; align-items: center; justify-content: center; flex: none; }
-.steps-label { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0 0; }
-.cta-final { background: linear-gradient(160deg, #120a38 0%, #241265 55%, #31207f 100%); color: #f5f2ff; border-radius: 20px; padding: 28px 20px; margin-top: 30px; }
-.cta-final h2 { color: #f5f2ff; }
-.cta-final .sub { color: #cfc8f2; }
-.cta-final .steps li { color: #f5f2ff; }
-.cta-final .steps-label { color: #cfc8f2; }
-.cta-final .cta-final-note { text-align: center; color: #cfc8f2; font-size: 13px; margin-top: 12px; }
-.cta-final .cta-final-note a { color: var(--gold); }
-.cta-final .proof-strip { color: #cfc8f2; margin-top: 10px; }
-.cta-final .proof-strip a { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); color: #f5f2ff; }
-.cta-final .proof-strip a small { color: #cfc8f2; }
-.cta-checks { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin: 16px auto 0; padding: 0; max-width: 680px; }
-.cta-checks li { list-style: none; font-size: 13px; color: #f5f2ff; display: flex; align-items: center; gap: 6px; }
-.cta-checks li::before { content: "\2713"; color: var(--gold); font-weight: 700; }
-.stats { display: flex; gap: 8px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
-.stat { border: 1px solid var(--border); border-radius: 999px; padding: 7px 15px; font-size: 14px; background: var(--surface); }
-.stat b { font-size: 18px; }
-.updated { font-size: 11px; color: var(--muted); margin-top: 8px; }
-.updated .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-right: 5px; }
-.updated .dot.live { background: var(--green); }
-.proof-strip { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.proof-strip a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 700; }
-.proof-strip a small { font-weight: 400; color: var(--muted); font-size: 11px; }
-.proof-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-}
-section { padding: 30px 0 6px; }
-h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
-.lede { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
-.note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
-.meet { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.meet .grow { flex: 1; min-width: 200px; }
-.meet h3 { margin: 0; font-size: 17px; font-weight: 800; }
-.meet p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+*{box-sizing:border-box}:root{--ink:#1d1836;--mut:#5b5480;--paper:#faf8ff;--card:#fff;--line:#e4ddf7;--deep:#170d45;--gold:#ffd166;--vio:#6c4bd8}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:var(--vio)}.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+header.top{display:flex;align-items:center;gap:10px;padding:16px 0}header.top img{width:36px;height:36px;border-radius:50%}
+header.top b{font-size:19px}header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px;flex-wrap:wrap}header.top nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;font-size:15px}
+.btn-gold{background:var(--gold);color:#221d3a}.btn-line{border:1px solid rgba(255,255,255,.55);color:#fff}.btn-darkline{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.hero{background:linear-gradient(150deg,#120a38,#2a1670 60%,#3a2494);color:#f5f2ff;border-radius:24px;padding:38px 34px;display:grid;grid-template-columns:1.5fr .7fr;gap:24px;align-items:center}
+.hero h1{font-size:40px;line-height:1.12;margin:8px 0 10px}.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d8d1f5;max-width:520px}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--gold)}
+.hero img{width:190px;height:190px;border-radius:50%;border:3px solid var(--gold);justify-self:center}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#d8d1f5}.stats b{color:#fff;font-size:19px;display:block}
+h2{font-size:27px;margin:44px 0 6px}.lede{color:var(--mut);max-width:640px;margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.tab.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:14px;grid-template-columns:1fr 1fr;gap:26px}
+.panel.active{display:grid}.kicker{color:var(--vio);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.panel h3{font-size:23px;margin:6px 0 8px}.panel p{color:var(--mut)}.chips code{background:#efeafd;border-radius:8px;padding:3px 9px;margin:0 6px 6px 0;display:inline-block;font-size:13px;color:var(--deep)}
+.chatbox{background:#f3f0ff;border-radius:14px;padding:14px}.chatlabel{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700;margin:0 0 8px}
+.msg{margin:0 0 10px}.msg .who{font-size:12px;font-weight:800}.msg p{margin:2px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--ink);font-size:14px}
+.msg.nara .who{color:var(--vio)}.panel-proof img{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:12px}
+.notecard{background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px;margin-top:12px}.notecard p{margin:4px 0 0;font-size:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:4px 0 6px;font-size:19px}.card p,.card li{color:var(--mut);font-size:14px}.tag{font-size:11px;font-weight:800;letter-spacing:.1em}
+.langs{display:flex;gap:7px;flex-wrap:wrap}.langs span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut)}
+.cmdtools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;position:sticky;top:8px;z-index:6;background:var(--paper);padding:8px 0}.cmdhint{align-self:center;font-size:13px;color:var(--mut)}.cmdhint kbd{border:1px solid var(--line);border-bottom-width:2px;background:var(--card);border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700;color:var(--ink)}.cmdindex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:13px}.cmdindex span{color:var(--mut);font-weight:700}.cmdindex a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--ink);text-decoration:none}.cmdindex a:hover{border-color:var(--gold)}.cmdgrid{display:grid;grid-template-columns:1fr;gap:10px}.cmdtry button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);font-size:13px}.cmdtry button:hover{border-color:var(--gold)}
+.cmdback{margin:12px 0 0;font-size:13px}.cmdback a{color:var(--vio);font-weight:700;text-decoration:none}.cmdback a:hover{text-decoration:underline}.cmdempty{background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px 18px;margin:12px 0 0;color:var(--mut);font-size:14px}.cmdempty button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}.cmdcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}details.cmdcol{padding:0;margin:0}details.cmdcol summary{padding:14px 18px;cursor:pointer;font-weight:700;list-style-position:outside}details.cmdcol summary .cmdcount{background:var(--gold);border-radius:999px;padding:1px 9px;font-size:12px}details.cmdcol summary .cmddesc{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:4px}details.cmdcol .cmdtoggle{float:right;color:var(--vio);font-size:13px}details.cmdcol .cmdtoggle::after{content:"Show"}details.cmdcol[open] .cmdtoggle::after{content:"Hide"}details.cmdcol ul{padding:0 18px 16px;list-style:none;display:grid;gap:6px}details.cmdcol li{display:flex;gap:12px;align-items:baseline}details.cmdcol li code{flex:0 0 118px}details.cmdcol li>a{flex:0 0 118px;text-decoration:none;color:inherit}details.cmdcol li>a:hover code{text-decoration:underline}details.cmdcol li>a:focus-visible code{text-decoration:underline}details.cmdcol li:focus-within{background:#fff8e6;border-radius:8px}
+.cmdcol h3{margin:0}.cmdcol h3 span{background:var(--gold);border-radius:999px;padding:1px 9px;font-size:12px}.cmdcol p{color:var(--mut);font-size:13px;margin:4px 0 8px}
+.cmdcol ul{margin:0;font-size:13px;color:var(--mut)}.cmdcol code{color:var(--deep);font-weight:700}
+.final{background:var(--deep);color:#f5f2ff;border-radius:24px;padding:34px;text-align:center;margin-top:46px}.final h2{color:#fff;margin-top:0}.final p{color:#d8d1f5}
+.proof{font-size:13px;margin-top:14px}.proof a{color:var(--gold);margin:0 8px}
+.proof-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut);margin:14px 2px 0}.proof-top b{color:var(--ink)}.proof-top a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--ink);text-decoration:none;font-weight:700}.proof-top a:hover{border-color:var(--gold)}
+.final-checks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 0;max-width:640px}.final-checks span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;color:#f5f2ff}.final-checks b{color:var(--gold)}
+.final-steps{list-style:none;counter-reset:fs;display:grid;gap:8px;max-width:640px;margin:16px auto 0;padding:0;text-align:left}.final-steps li{counter-increment:fs;display:flex;gap:12px;align-items:baseline;font-size:14px;color:#d8d1f5}.final-steps li::before{content:counter(fs);flex:0 0 24px;height:24px;border-radius:50%;background:var(--gold);color:#221d3a;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;align-self:center}.final-steps b{color:#fff}
+footer{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:28px}
+@media(max-width:760px){.hero,.panel,.duo,.cmdgrid{grid-template-columns:1fr}.hero h1{font-size:31px}}
+.memlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.memgroup{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);margin:14px 0 6px}.memlist li{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.memlist code{flex:0 0 92px;font-weight:700}.memlist span{color:var(--mut)}.memindex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 4px;font-size:13px}.memindex span{color:var(--mut);font-weight:700}.memindex a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--ink);text-decoration:none}.memindex a:hover{border-color:var(--gold)}
+.memgroup,.memindex,#memory,#all-commands,details.cmdcol{scroll-margin-top:84px}details.cmdcol li[id]{scroll-margin-top:96px}details.cmdcol li:target{background:#fff8e6;border-radius:8px}.memlist a{text-decoration:none}.memlist a:hover code{text-decoration:underline}@media(max-width:760px){.memgroup,.memindex,#memory,#all-commands,details.cmdcol{scroll-margin-top:132px}}
+@media(pointer:coarse){.cmdhint{display:none}}
+@media print{#all-commands .cmdtools,#all-commands .cmdtry,#all-commands .cmdindex,#all-commands .cmdback,#all-commands #cmd-status,#all-commands .cmdempty{display:none}}
 </style>
+<noscript><style>.panel{display:grid}</style></noscript>
 </head>
 <body>
 <div class="wrap">
-<div class="hero-band">
-<nav>
-<span class="logo"><img src="https://nara.is-a.dev/nara-mark.png" alt="Nara"></span><span class="logo-name">Nara</span>
-<span class="nav-links"><a href="index.html">Home</a><a href="#features">Features</a><a href="#commands">Commands</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
-</nav>
-<div class="hero">
-<div class="hero-copy">
-<span class="badge"><span class="dot"></span>Free forever &middot; No setup, just say hi</span>
-<h1>Nara is the AI companion for Discord who <span class="gold">remembers you.</span></h1>
-<p class="sub">Chats in 19 languages, searches the live web, plays games, makes art and voice notes, opens web pages herself while you watch, and keeps your reminders, watches, and tasks. Add her to your server, or install her to your account and take her anywhere.</p>
-<div class="cta-row">
-<a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost-light" href="https://discord.gg/zAnc7FJmxW">Try her first in Nara's Nest</a>
-</div>
-<p class="vfy">&#10003; A verified Discord app</p>
-<p class="hero-note">No admin powers. She only reads the chats where you talk to her, and asks only for what she needs to chat, react, share images and voice notes, and use slash commands. <a href="privacy.html">See what she can access.</a></p>
-</div>
-<div class="hero-visual">
-<p class="hero-bubble" id="hero-bubble" role="button" tabindex="0" title="Tap to see her say hello in another language.">Hi, I'm Nara!</p>
-<p class="hero-bubble-hint">Tap to see her say hello in another language.</p>
-<img class="hero-avatar" src="https://nara.is-a.dev/nara-avatar.gif" alt="Nara, a purple owl" onerror="this.onerror=null;this.src='https://nara.is-a.dev/nara-mark.png'">
-<img class="hero-shot" src="feed-image.jpg" alt="Nara's image of a cute cat astronaut, made in a real Discord chat">
-<p class="hero-shot-cap">A real /image reply in Discord, Dec 7, 2026.</p>
-</div>
-</div>
-</div>
+<header class="top"><img src="https://nara.is-a.dev/nara-mark.png" alt="Nara"><b>Nara</b>
+<nav><a href="#moments">Moments</a><a href="#memory">Memory</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#all-commands">All commands</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
 
-<div class="stats">
-<span class="stat"><b><data id="st-members" value="10244">10,244</data></b> members across her servers</span>
-<span class="stat"><b><data id="st-servers" value="61">61</data></b> servers</span>
-<span class="stat"><b><data id="st-lang" value="19">19</data></b> languages</span>
-<span class="stat"><b><data id="st-cmds" value="55">55</data></b> commands</span>
+<section class="hero">
+<div><p class="eyebrow">A FREE AI COMPANION FOR DISCORD</p>
+<h1>One companion. <em>Every moment</em> of your Discord day.</h1>
+<p>Most bots give you a feature list. Nara gives you moments: she remembers you, finds things out, makes things, plays along, talks back, and even goes browsing for you. Pick a moment below and watch what she does with it.</p>
+<p><a class="btn btn-gold" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a> <a class="btn btn-line" href="https://discord.gg/zAnc7FJmxW">Meet her first in Nara's Nest</a></p>
+<p style="font-size:13px">A verified Discord app. Free forever. No setup, just say hi. No Administrator permission requested.</p>
+<div class="stats"><span><b id="st-servers">62</b> servers</span><span><b id="st-members">10,297</b> members</span><span><b id="st-langs">19</b> languages</span><span><b id="st-cmds">56</b> commands</span></div><p style="font-size:12px;color:#bdb2ea">Numbers as of <span id="st-when-hero">Dec 9, 2026, 9:44 AM UTC</span>, from the <a href="stats.json">hourly numbers file</a> on this site. Members counts the total across all her servers, so someone in two of her servers counts twice.</p>
 </div>
-<div class="updated" style="text-align:center"><span class="dot" id="st-live-dot" aria-hidden="true"></span><span id="st-updated"><span id="st-updated-label">Numbers as of </span><time datetime="2026-12-09T03:03:32Z">Dec 9, 2026, 3:03 AM UTC</time>.</span></div>
-<p class="proof-note" style="margin-top:4px">How to read these numbers: Servers is how many Discord servers she is in. Members is the total member count across those servers, so someone in two of her servers counts twice. Languages and commands are what she supports today. Check them yourself in <a href="stats.json" target="_blank" rel="noopener" aria-label="stats.json, the hourly numbers file (opens in a new tab)">the hourly numbers file itself</a> (stats.json, opens in a new tab).</p>
-<div class="proof-strip"><span>Check her on (each opens in a new tab):</span><a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener" aria-label="top.gg, votes and reviews (opens in a new tab)">top.gg <small>votes and reviews &middot; new tab</small></a><a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener" aria-label="bots.gg, description and feature list (opens in a new tab)">bots.gg <small>description and features &middot; new tab</small></a><a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener" aria-label="Discord Bot List, upvotes and details (opens in a new tab)">Discord Bot List <small>upvotes and details &middot; new tab</small></a><a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener" aria-label="Discord App Directory, official profile (opens in a new tab)">Discord App Directory <small>official profile &middot; new tab</small></a></div>
-<p class="proof-note">Each link opens the listing itself, so you can check the votes, reviews, and official profile before you add her.</p>
+<img src="https://nara.is-a.dev/nara-avatar.gif" alt="Nara, a purple owl" onerror="this.onerror=null;this.src='https://nara.is-a.dev/nara-mark.png'">
+</section>
+<p class="proof-top"><b>Check her listings first:</b> <a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg</a> <a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener">bots.gg</a> <a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener">Discord Bot List</a> <a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory</a> <span>Free forever, Premium optional and only raises daily caps. Directory counts refresh on their own schedules and can lag behind the numbers above.</span> <span>Evidence on this page: 5 real DM screenshots from Dec 7, 2026, across 4 of the 6 moments below (live weather, an image, a 3D model, a Mines cash-out, and a voice note). The 2 moments without a screenshot are Remember and Send her browsing: Remember is shown as a written example only, and the Send her browsing panel explains why no screenshot is captured there.</span></p>
 
-<section id="memory" aria-labelledby="memory-heading">
-<h2 id="memory-heading">Her memory, your rules.</h2>
-<p class="lede">Nara keeps two kinds of notes about you, and the wall between them is hard.</p>
-<div class="mem-grid">
-<div class="mem-card"><div class="tag2" style="color:var(--c-memory)">LEARNED IN SERVERS</div><h3>Public memory</h3><p>Things learned in servers and public chats. These notes follow you across servers and DMs, so she recognizes you wherever you meet.</p></div>
-<div class="mem-card"><div class="tag2" style="color:var(--c-image)">LEARNED IN DMS</div><h3>Private memory</h3><p>Things learned in your DMs. These never leave your DM: they are never shown or used in any server or group chat. Ever.</p></div>
+<section id="moments">
+<h2>Pick a moment.</h2>
+<p class="lede">Six moments cover almost everything people ask Nara to do. Each one shows an example conversation, what is really happening behind it, and the commands that belong to it. The full list of 56 is at the bottom, because a list is a reference, not a first impression. Plus a virtual coin casino, live debates, and polls, all in the full command reference below.</p>
+<p style="font-size:13px;color:var(--mut);margin:0 0 12px">In plain words: memory, live search, reminders, schedules, and topic watches, image and 3D creation, games and casino, voice notes, and live web browsing.</p>
+<div class="tabs" role="tablist"><button type="button" class="tab active" data-scene="remember" role="tab" aria-selected="true">Remember</button><button type="button" class="tab" data-scene="find" role="tab" aria-selected="false">Find out</button><button type="button" class="tab" data-scene="make" role="tab" aria-selected="false">Make something</button><button type="button" class="tab" data-scene="play" role="tab" aria-selected="false">Play together</button><button type="button" class="tab" data-scene="speak" role="tab" aria-selected="false">Hear her voice</button><button type="button" class="tab" data-scene="browse" role="tab" aria-selected="false">Send her browsing</button></div>
+<article class="panel active" id="panel-remember" data-panel="remember">
+<div class="panel-text"><p class="kicker">She remembers</p><h3>You should not have to reintroduce yourself.</h3><p>Short notes, split in two: what she learns in servers follows you across servers, and what she learns in DMs never leaves your DM. You can read, edit, or erase every note at any time.</p><p class="chips"><code>/memory</code><code>/note</code><code>/fix</code><code>/forget</code><code>/reset</code></p><p><a href="#memory">How the memory wall works</a></p></div>
+<div class="panel-proof"><div class="chatbox"><p class="chatlabel">Example conversation, written for this page.</p><div class="msg me"><span class="who">You</span><p>Tell Nara once that your exam is on Friday and that you study best at night.</p></div><div class="msg nara"><span class="who">Nara</span><p>Saved. I will check in on Thursday night, and I will not mention it in any server, because you told me here in DMs.</p></div></div></div>
+</article><article class="panel" id="panel-find" data-panel="find">
+<div class="panel-text"><p class="kicker">She finds out</p><h3>Ask about today, not last year.</h3><p>Live web search across several providers, answered short and with sources. For hard questions, a second opinion panel drafts, reviews, and sharpens the answer before you see it.</p><p class="chips"><code>/search</code><code>/watch</code><code>/task</code><code>/remind</code><code>/schedule</code></p></div>
+<div class="panel-proof"><div class="chatbox"><p class="chatlabel">Example conversation, written for this page. The screenshot below is from a real DM.</p><div class="msg me"><span class="who">You</span><p>What is the weather in Miami today?</p></div><div class="msg nara"><span class="who">Nara</span><p>Miami is sunny and warm today. Here are the sources I checked, so you can see where that came from.</p></div></div><figure style="margin:0"><img src="feed-miami.jpg" alt="Real Discord DM screenshot: Nara answers the weather in Miami, Florida" loading="lazy"><figcaption style="font-size:12px;color:var(--mut)">Real DM, Dec 7, 2026, 3:42 PM: she checked the weather in Miami, Florida, live.</figcaption></figure></div>
+</article><article class="panel" id="panel-make" data-panel="make">
+<div class="panel-text"><p class="kicker">She makes things</p><h3>Describe it. She builds it in the chat.</h3><p>Images, 3D models, sound effects, and code art, delivered straight into Discord. Free every day, with higher caps on Premium.</p><p class="chips"><code>/image</code><code>/3dmodel</code><code>/sfx</code><code>/codeart</code><code>/library</code></p></div>
+<div class="panel-proof"><div class="chatbox"><p class="chatlabel">Example conversation, written for this page. The screenshot below is from a real DM.</p><div class="msg me"><span class="who">You</span><p>Draw a cat astronaut floating above a neon city.</p></div><div class="msg nara"><span class="who">Nara</span><p>Done, and I kept the settings with it, so you can remake or remix it any time.</p></div></div><figure style="margin:0"><img src="feed-image.jpg" alt="Real Discord DM screenshot: Nara generates a cute cat astronaut image" loading="lazy"><figcaption style="font-size:12px;color:var(--mut)">Real DM, Dec 7, 2026, 3:07 PM: she drew this cat astronaut with /image, right in the chat.</figcaption></figure><figure style="margin:12px 0 0"><img src="feed-3dmodel.jpg" alt="Real Discord DM screenshot: Nara assembles a cute low-poly owl with big eyes" loading="lazy"><figcaption style="font-size:12px;color:var(--mut)">Real DM, Dec 7, 2026, 5:40 PM: she built this low-poly owl with /3dmodel.</figcaption></figure></div>
+</article><article class="panel" id="panel-play" data-panel="play">
+<div class="panel-text"><p class="kicker">She plays along</p><h3>Games that start in one tap, inside chat.</h3><p>Party games, solo games, stories you steer together, and a virtual coin casino. Buttons do the work, so nobody has to learn syntax to play.</p><p class="chips"><code>/mines</code><code>/trivia</code><code>/wordchain</code><code>/hangman</code><code>/story</code></p></div>
+<div class="panel-proof"><div class="minesdemo" style="background:#f3f0ff;border-radius:14px;padding:14px;margin-bottom:12px"><p class="chatlabel">Try it here: a tiny Mines board</p><div id="md-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:220px"></div><p id="md-msg" style="font-size:13px;color:var(--mut);margin:8px 0 0">Tap tiles to find gems. One tile ends the round. Play money only.</p><button type="button" id="md-reset" style="margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-family:inherit">New board</button></div><div class="chatbox"><p class="chatlabel">Example conversation, written for this page. The screenshot below is from a real DM.</p><div class="msg me"><span class="who">You</span><p>Start a Mines round.</p></div><div class="msg nara"><span class="who">Nara</span><p>Board is up. Seven gems found, cash out now for 143 coins, or keep going? Play money only, nothing real is ever wagered.</p></div></div><figure style="margin:0"><img src="feed-mines.jpg" alt="Real Discord DM screenshot: Nara Mines game cashed out, 7 gems found" loading="lazy"><figcaption style="font-size:12px;color:var(--mut)">Real DM, Dec 7, 2026, 1:50 PM: Mines cashed out, 7 gems found, 143 coins. Play money only.</figcaption></figure></div>
+</article><article class="panel" id="panel-speak" data-panel="speak">
+<div class="panel-text"><p class="kicker">She talks back</p><h3>Send a voice note. Get a voice note back.</h3><p>Voice in and voice out in 19 languages. She follows the language you write or speak, automatically, or you can lock one with /language.</p><p class="chips"><code>/voice</code><code>/language</code><code>/translate</code></p></div>
+<div class="panel-proof"><div class="chatbox"><p class="chatlabel">Example conversation, written for this page. The screenshot below is from a real DM.</p><div class="msg me"><span class="who">You</span><p>(voice note) Tell me something surprising about the Moon.</p></div><div class="msg nara"><span class="who">Nara</span><p>(voice note) The Moon drifts about 3.8 cm away from Earth every year. Slow, but it never stops.</p></div></div><figure style="margin:0"><img src="feed-voice.jpg" alt="Real Discord DM screenshot: Nara replies with a voice note about the Moon drifting away" loading="lazy"><figcaption style="font-size:12px;color:var(--mut)">Real DM, Dec 7, 2026, 6:09 PM: a voice note reply, the Moon drifts 3.8 cm a year.</figcaption></figure></div>
+</article><article class="panel" id="panel-browse" data-panel="browse">
+<div class="panel-text"><p class="kicker">She goes browsing</p><h3>Some jobs need hands, not answers.</h3><p>Hands: she opens a web page or web game in her own careful browser and works through your step by step instructions while you watch. She stops at any login wall.</p><p class="chips"><code>/task</code><code>/help</code></p></div>
+<div class="panel-proof"><div class="chatbox"><p class="chatlabel">Example conversation, written for this page.</p><div class="msg me"><span class="who">You</span><p>Open this web game and try the first level while I watch.</p></div><div class="msg nara"><span class="who">Nara</span><p>On it. You will see a live view update in place, and you can steer me or stop me with a word. I never sign in and I never pay.</p></div></div><p style="font-size:13px;color:var(--mut)">No screenshot here: Hands sessions are live and watched in Discord, not captured for this page. Try one in Nara's Nest and watch it happen.</p></div>
+</article>
+<p style="margin:18px 0 4px"><a class="btn btn-gold" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a></p>
+<p style="font-size:13px;color:var(--mut);margin:6px 0 0">In <b id="st-mid-servers">62</b> servers with <b id="st-mid-members">10,297</b> members, as of <span id="st-when-mid">Dec 9, 2026, 9:44 AM UTC</span>. Free forever, no Administrator permission, remove anytime. The screenshots in the panels above are real DMs from Dec 7, 2026.</p>
+</section>
+
+<section id="memory">
+<h2>Her memory, your rules.</h2>
+<p class="lede">Memory is the reason the moments above feel personal, so it gets its own chapter, and a hard wall inside it.</p>
+<div class="duo">
+<div class="card"><p class="tag" style="color:#2e9e6b">LEARNED IN SERVERS</p><h3>Public memory</h3><p>Things learned in servers and public chats. These notes follow you across servers and DMs, so she recognizes you wherever you meet.</p></div>
+<div class="card"><p class="tag" style="color:#c83c5e">LEARNED IN DMS</p><h3>Private memory</h3><p>Things learned in your DMs. These never leave your DM: they are never shown or used in any server or group chat. Ever.</p></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">You stay in charge: <a href="#cmd-slash-memory">/memory</a> shows your notes, <a href="#cmd-slash-note">/note</a> adds one, <a href="#cmd-slash-fix">/fix</a> edits one, <a href="#cmd-slash-forget">/forget</a> deletes one, <a href="#cmd-slash-setnotes">/setnotes</a> replaces them all, and <a href="#cmd-slash-reset">/reset</a> erases everything. Each one is listed with its full description in the <a href="#grp-chat">Chat &amp; memory commands</a> below. The full details live in the <a href="privacy.html">Privacy Policy</a>.</p>
+<p style="font-size:14px;color:var(--mut);margin-bottom:8px">You stay in charge. Control what she remembers, with the six controls grouped by what you want to do. Tap a control to jump to its entry in the full command reference below:</p>
+<nav class="memindex" id="mem-index" aria-label="Memory control groups"><span>Jump to a group:</span><a href="#mem-see">See and add</a><a href="#mem-edit">Edit</a><a href="#mem-delete">Delete</a></nav>
+<h3 class="memgroup" id="mem-see">See and add</h3>
+<ul class="memlist">
+<li><a href="#cmd-row-memory"><code>/memory</code></a><span>See the notes she keeps about you.</span></li>
+<li><a href="#cmd-row-note"><code>/note</code></a><span>Add one note to what she remembers about you.</span></li>
+</ul>
+<h3 class="memgroup" id="mem-edit">Edit</h3>
+<ul class="memlist">
+<li><a href="#cmd-row-fix"><code>/fix</code></a><span>Pick a note and edit it.</span></li>
+<li><a href="#cmd-row-setnotes"><code>/setnotes</code></a><span>Replace all your notes in one go.</span></li>
+</ul>
+<h3 class="memgroup" id="mem-delete">Delete</h3>
+<ul class="memlist">
+<li><a href="#cmd-row-forget"><code>/forget</code></a><span>Pick a note and delete it.</span></li>
+<li><a href="#cmd-row-reset"><code>/reset</code></a><span>Erase the notes she keeps about you.</span></li>
+</ul>
+<p style="font-size:13px;margin:0 0 8px"><a href="#mem-index">Back to the memory control groups</a></p>
+<p style="font-size:14px;color:var(--mut)">Full details in the <a href="privacy.html">Privacy Policy</a>.</p>
 </section>
 
 <section>
-<h2 id="exchanges">Real exchanges, straight from a DM.</h2>
-<p class="lede">Five real screenshots from a 1:1 DM with Nara, Dec 7, 2026. Cropped tight to each exchange. Three show at once on a wide screen, scroll for the other two.</p>
-<div class="feed">
-<div class="feed-head"><span class="hash">#</span> Direct message <span style="color:var(--muted);font-weight:600">&middot; Nara</span><span class="ex">DEC 7, 2026</span></div>
-<div class="feed-body">
-<figure class="shot"><img src="feed-mines.jpg" width="540" height="625" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara Mines game cashed out, 7 gems found, 3.87x multiplier"><figcaption>She ran a Mines game, found 7 gems, and cashed out 143 coins. Play money only, nothing real is wagered. 1:50 PM</figcaption></figure>
-<figure class="shot"><img src="feed-image.jpg" width="540" height="715" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara generates a cute cat astronaut image"><figcaption>She drew this cat astronaut with /image, right in a DM. 3:07 PM</figcaption></figure>
-<figure class="shot"><img src="feed-miami.jpg" width="540" height="339" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara answers the weather in Miami, Florida"><figcaption>She checked the weather in Miami, Florida, live. 3:42 PM</figcaption></figure>
-<figure class="shot"><img src="feed-3dmodel.jpg" width="1133" height="1248" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara assembles a cute low-poly owl with big eyes"><figcaption>She built this low-poly owl with /3dmodel. 5:40 PM</figcaption></figure>
-<figure class="shot"><img src="feed-voice.jpg" width="1131" height="1256" loading="lazy" decoding="async" alt="Real Discord DM screenshot: Nara replies with a voice note about the Moon drifting away"><figcaption>She answered with a voice note: the Moon drifts 3.8 cm a year. 6:09 PM</figcaption></figure>
-</div>
-</div>
+<h2>Your language is the interface.</h2>
+<p class="lede">Write to her in Spanish and she answers in Spanish. No settings hunt, no restart. All 19, always on:</p>
+<p class="langs"><span>English</span><span>Indonesian</span><span>Vietnamese</span><span>Spanish</span><span>Portuguese</span><span>French</span><span>German</span><span>Japanese</span><span>Thai</span><span>Arabic</span><span>Turkish</span><span>Hindi</span><span>Dutch</span><span>Korean</span><span>Russian</span><span>Ukrainian</span><span>Italian</span><span>Chinese</span><span>Polish</span></p>
 </section>
 
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-proof">No setup, just say hi, and she remembers you.</p>
-
-<style>
-.lang-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.lang-chips button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-family: inherit; }
-.lang-chips button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.lang-reply { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 14px; margin-top: 12px; }
-.feed { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; }
-.feed-head { padding: 12px 14px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 13px; }
-.feed-head .hash { color: var(--muted); font-weight: 600; }
-.feed-head .ex { float: right; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
-.feed-body { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 14px 14px; align-items: stretch; }
-.shot { flex: 0 0 78%; scroll-snap-align: start; margin: 14px 0 0; display: flex; flex-direction: column; }
-.shot img { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
-.shot figcaption { font-size: 12px; color: var(--muted); margin: auto 0 0; padding-top: 6px; }
-@media (min-width: 900px) { .shot { flex-basis: 31%; } }
-
-.feed-msg { display: flex; gap: 10px; padding: 12px 0 0; align-items: flex-start; }
-.avatar { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
-.avatar.user { background: var(--muted); }
-.msg-body { flex: 1; min-width: 0; }
-.msg-name { font-size: 12px; font-weight: 700; }
-.msg-name .tag { font-weight: 600; color: var(--muted); margin-left: 6px; }
-.msg-text { font-size: 14px; line-height: 1.6; margin-top: 2px; }
-.mini-card { border: 1px solid var(--border); border-radius: 12px; background: var(--muted-bg); padding: 10px 12px; margin-top: 6px; font-size: 13px; line-height: 1.5; }
-.weather-row { display: flex; gap: 16px; margin-top: 4px; flex-wrap: wrap; }
-.img-tile { border-radius: 10px; height: 120px; background: linear-gradient(135deg, #2b1d4e, #7c5cbf 55%, #e8a2c0); position: relative; margin-top: 6px; }
-.img-tile .cap { position: absolute; left: 10px; bottom: 8px; right: 10px; color: #fff; font-size: 12px; line-height: 1.4; }
-.mines-static { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 6px; max-width: 220px; }
-.mines-static span { aspect-ratio: 1; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; }
-.mines-static span.gem { background: var(--accent-soft); border-color: var(--accent); }
-.mines-static span.boom { background: rgba(200, 60, 60, .14); border-color: #c83c3c; }
-.wave { display: flex; gap: 2px; align-items: center; height: 28px; margin-top: 6px; }
-.wave i { width: 3px; background: var(--accent); border-radius: 2px; display: block; }
-.module { display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid var(--border); align-items: flex-start; }
-.icon { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
-.module h3 { font-size: 19px; font-weight: 800; margin: 0; }
-.module p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 6px 0 8px; }
-.module ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
-.more { margin-top: 8px; font-size: 13px; font-weight: 600; }
-</style>
-
-<section>
-<h2 id="features">What Nara can do.</h2>
-<p class="lede">Nine jobs, one bot. Each one works on its own or together, and each one has a single promise.</p>
-
-<div class="module">
-<span class="icon" style="background:var(--c-memory)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-<div><h3>She remembers you.</h3>
-<p>Long-term memory is Nara's heart: she keeps short notes about your name, interests, and plans, and recalls what matters when it matters.</p>
-<div class="more" style="color:var(--c-memory)"><a href="#memory" style="color:inherit">How memory works &rsaquo;</a></div>
-<div class="more" style="color:var(--c-memory)"><a class="cmd-demo" href="#demo" data-demo="chat" style="color:inherit">See a real reply: /chat &rsaquo;</a></div></div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-search)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-<div><h3>Live web search.</h3>
-<p>Ask about today's news, prices, or scores. She searches the web across several providers and answers with sources, instead of guessing from stale training data.</p>
-<div class="more" style="color:var(--c-search)"><a class="cmd-demo" href="#demo" data-demo="search" style="color:inherit">See a real reply: /search &rsaquo;</a></div>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-hands)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-<div><h3>Hands, when words are not enough.</h3>
-<p>Share a web page or a web game and ask her to try it: she opens it in her own careful browser and you watch a live view update in place while she works. Give her step-by-step instructions and she follows them in order; steer her mid-task or stop her with a word. She never signs in, never pays, and stops at any login wall.</p>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-image)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
-<div><h3>Images and sound effects.</h3>
-<p>She draws pictures on request and generates sound effects (rain, thunder, a busy caf&eacute;), delivered straight into your chat.</p>
-<ul><li>30 images a day free, 200 with Premium.</li><li>Every image keeps its settings, so you can remake it.</li></ul>
-<div class="more" style="color:var(--c-image)"><a class="cmd-demo" href="#demo" data-demo="image" style="color:inherit">See a real reply: /image &rsaquo;</a></div>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-voice)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span>
-<div><h3>Voice in, voice out.</h3>
-<p>Send her a voice note and she understands it; ask for a spoken reply and she talks back. Speech runs on a multi-provider cascade with a local fallback.</p>
-<ul><li>25 voice notes a day free, 100 with Premium.</li></ul>
-<div class="more" style="color:var(--c-voice)"><a class="cmd-demo" href="#demo" data-demo="voice" style="color:inherit">See a real reply: /voice &rsaquo;</a></div>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-remind)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
-<div><h3>Reminders, watches and tasks.</h3>
-<p>One-off reminders, recurring schedules, topic watches that DM you when something new appears, and background research tasks she completes while you do other things.</p>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-games)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-<div><h3>Games, a casino and debates.</h3>
-<p>Hangman, trivia with modes, word-chain, emoji and picture guessing, twenty questions, truth or dare, interactive stories and polls with real buttons, plus a virtual-coin casino (slots, blackjack, bluff, mines) and debates with a live audience vote.</p>
-<div class="more" style="color:var(--c-games)"><a class="cmd-demo" href="#demo" data-demo="mines" style="color:inherit">See a real reply: /mines &rsaquo;</a></div>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-opinion)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
-<div><h3>A second opinion, on demand.</h3>
-<p>Run a /search, then tap Ask: a two-brain panel drafts the answer, a second brain reviews it and writes the final version. A little slower, noticeably sharper, for questions that deserve it.</p>
-</div>
-</div>
-
-<div class="module">
-<span class="icon" style="background:var(--c-voice)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-<div><h3>Take her anywhere.</h3>
-<p>Install Nara to your Discord account and she works in your DMs and in any server you visit, no invite needed. Server admins can also add her the classic way, with the button above.</p>
-</div>
-</div>
+<section id="fresh">
+<h2>Still improving, recently.</h2>
+<p class="lede"><strong>Dec 7, 2026:</strong> watches stop the moment you press Stop.<br><strong>Dec 6, 2026:</strong> short, lively replies by default, answers to the point first, then detail.<br><strong>Dec 6, 2026:</strong> Hands start faster now, pages open directly so sessions get going without waiting.</p>
 </section>
-<section>
-<h2 id="languages">She speaks 19 languages.</h2>
-<p class="lede">She follows yours automatically: write to her in Spanish and she answers in Spanish. Tap a language to see her say hello. Example greetings.</p>
-<div class="lang-chips" id="lang-chips">
-<button type="button" data-lang="en" class="active">English</button>
-<button type="button" data-lang="id">Indonesian</button>
-<button type="button" data-lang="vi">Vietnamese</button>
-<button type="button" data-lang="es">Spanish</button>
-<button type="button" data-lang="pt">Portuguese</button>
-<button type="button" data-lang="fr">French</button>
-<button type="button" data-lang="de">German</button>
-<button type="button" data-lang="ja">Japanese</button>
-<button type="button" data-lang="th">Thai</button>
-<button type="button" data-lang="ar">Arabic</button>
-<button type="button" data-lang="tr">Turkish</button>
-<button type="button" data-lang="hi">Hindi</button>
-<button type="button" data-lang="nl">Dutch</button>
-<button type="button" data-lang="ko">Korean</button>
-<button type="button" data-lang="ru">Russian</button>
-<button type="button" data-lang="uk">Ukrainian</button>
-<button type="button" data-lang="it">Italian</button>
-<button type="button" data-lang="zh">Chinese</button>
-<button type="button" data-lang="pl">Polish</button>
+<section id="price">
+<h2>Free, with a bigger shelf if you want it.</h2>
+<div class="duo">
+<div class="card"><p class="tag">FREE</p><h3>$0 forever</h3><ul><li>Every command, all 19 languages</li><li>30 images, 25 voice notes, 15 3D models a day</li><li>3 hand sessions a day</li></ul><p style="margin:14px 0 0"><a class="btn btn-gold" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara free</a></p></div>
+<div class="card"><p class="tag">PREMIUM</p><h3>$4.99 a month</h3><ul><li>200 images, 100 voice notes, 50 3D models a day</li><li>12 hand sessions a day</li><li>Per person, not per server: your caps follow you everywhere</li></ul><p style="margin:14px 0 0"><a class="btn btn-darkline" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara free, upgrade anytime</a></p></div>
 </div>
-<div class="lang-reply" id="lang-reply"><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">in English &middot; example greeting</span></div><div class="msg-text">Hi! What should we do today?</div></div></div></div>
+<p class="note" style="color:var(--mut);font-size:13px">Moonstone packs top up extra creations. A hand session is Nara driving a web page for you, step by step, while you watch.</p>
+<p style="font-size:13px;color:var(--mut);margin:16px 0 0">In <b id="st-price-servers">62</b> servers with <b id="st-price-members">10,297</b> members, as of <span id="st-when-price">Dec 9, 2026, 9:44 AM UTC</span>. Premium is optional and only raises daily caps. Remove anytime.</p>
 </section>
 
-<style>
-.mem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mem-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: var(--surface); }
-.mem-card h3 { margin: 0; font-size: 16px; }
-.mem-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 6px 0 0; }
-.mem-card .tag2 { font-size: 11px; font-weight: 700; letter-spacing: .04em; }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-.chips button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-family: inherit; }
-.chips button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-#gal-chips .cnt { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 2px; }
-#gal-chips button.active .cnt { color: #fff; opacity: .85; }
-.reply-box { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 14px; margin-top: 12px; }
-#cmd-chips[role="tablist"] { background: var(--surface); border: 1px solid var(--border); border-bottom: none; border-radius: 16px 16px 0 0; padding: 10px 10px 0; margin-top: 12px; }
-#cmd-chips[role="tablist"] button { border-radius: 10px 10px 0 0; border-bottom: none; }
-#cmd-chips[role="tablist"] button.active { box-shadow: inset 0 -3px 0 var(--gold); }
-.reply-box[role="tabpanel"] { border-radius: 0 0 16px 16px; margin-top: 0; }
-.mines-play { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 16px; }
-.mines-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.mines-head b { font-size: 15px; }
-.mines-head .score { margin-left: auto; font-size: 13px; color: var(--muted); }
-.mines-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; max-width: 300px; }
-.mines-grid button { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border); background: var(--muted-bg); cursor: pointer; font-size: 16px; color: var(--text); font-family: inherit; padding: 0; }
-.mines-grid button.revealed { background: var(--surface); cursor: default; }
-.mines-grid button.gem { background: var(--accent-soft); border-color: var(--accent); }
-.mines-grid button.boom { background: rgba(200, 60, 60, .16); border-color: #c83c3c; }
-.mines-msg { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 1.4em; }
-@media (max-width: 560px) { .mem-grid { grid-template-columns: 1fr; } }
-</style>
-
-
-<section aria-labelledby="commands">
-<h2 id="commands">All 55 commands.</h2>
-<p class="lede">Slash commands everywhere: servers, DMs, even group DMs, grouped here by what you want to do. Tap a group to open it, the first one starts open. A link straight to a group opens that group on arrival. Underlined commands have a live reply, tap one to see it right here. Every command below carries a one-line note. Type /help inside Discord for the guided tour.</p>
-<search aria-label="Search commands" title="Commands">
-<label class="cmd-search-label" for="cmd-search">Find a command</label>
-<div class="cmd-search-wrap"><span class="cmd-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg></span><input class="cmd-search" id="cmd-search" type="search" placeholder="Search commands, try: voice" aria-label="Search commands" aria-describedby="cmd-count" aria-controls="grp-chat grp-create grp-tasks grp-games grp-casino grp-talk" aria-keyshortcuts="/"><kbd class="cmd-key" title="Press / to search" aria-hidden="true">/</kbd><button type="button" class="cmd-clear" id="cmd-clear" aria-label="Clear search" hidden>&times;</button></div>
-<noscript><style>.cmd-search-wrap, #cmd-suggest, .cmd-hint, #cmd-expand, #cmd-chips { display: none !important; }</style><p class="cmd-count">JavaScript is off, so search is unavailable and the reply cards cannot be switched. Tap a group to open it: every command is listed inside its group.</p></noscript>
-<p class="cmd-hint">Matches light up in gold while you search. Everyday words work too: try picture, photo, reminder, or music.</p>
-<div class="cmd-suggest" id="cmd-suggest" hidden><span>Try:</span><button type="button" data-q="image">image</button><button type="button" data-q="voice">voice</button><button type="button" data-q="games">games</button><button type="button" data-q="remind">remind</button><button type="button" data-q="remember">remember</button></div>
-<p class="cmd-count" id="cmd-count" role="status" aria-live="polite">55 commands in 6 groups. The first group is open, search or tap a group to see the rest.</p>
-<div class="cmd-noresult" id="cmd-noresult" hidden><span>Try:</span><button type="button" data-q="image">image</button><button type="button" data-q="voice">voice</button><button type="button" data-q="remind">remind</button><button type="button" class="cmd-showall" id="cmd-showall">Show all commands</button></div>
-</search>
-
-<nav class="cmd-jump" aria-label="Jump to a command group">Command groups: <a href="#grp-chat">Chat &amp; memory</a> · <a href="#grp-create">Create</a> · <a href="#grp-tasks">Search &amp; tasks</a> · <a href="#grp-games">Games</a> · <a href="#grp-casino">Casino &amp; rewards</a> · <a href="#grp-talk">Talk &amp; decide</a> · <button type="button" class="cmd-expand" id="cmd-expand" aria-expanded="false" aria-controls="grp-chat grp-create grp-tasks grp-games grp-casino grp-talk">Expand all groups (5 closed)</button></nav>
-<p class="cmd-hint">Keyboard: press / anywhere to jump to the search box.</p>
-<details class="cmd-group" id="grp-chat" open><summary><h3 class="cmd-t">Chat &amp; memory</h3><span class="cmd-n">13</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span class="cmd-d">Talk, remember, and fix what she knows.</span></summary><ul class="cmd-list" role="list"><li class="cmd-item" role="listitem"><code id="cmd-slash-help">/help</code> <span class="cmd-what">See everything she can do.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-tour">/tour</code> <span class="cmd-what">Take the quick intro tour and set your language.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-introduce">/introduce</code> <span class="cmd-what">Ask her to introduce herself to the server.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-profile">/profile</code> <span class="cmd-what">See your profile card, level, streak, and badges.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-memory">/memory</code> <span class="cmd-what">See the notes she keeps about you.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-fix">/fix</code> <span class="cmd-what">Pick a note and edit it.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-forget">/forget</code> <span class="cmd-what">Pick a note and delete it.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-reset">/reset</code> <span class="cmd-what">Erase the notes she keeps about you.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-setnotes">/setnotes</code> <span class="cmd-what">Replace all your notes in one go.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-note">/note</code> <span class="cmd-what">Add one note to what she remembers about you.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-language"><a class="cmd-demo" href="#demo" data-demo="language">/language</a></code> <span class="cmd-what">Switch the language she answers in.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-translate">/translate</code> <span class="cmd-what">Translate text into any of her languages.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-timezone">/timezone</code> <span class="cmd-what">Set your timezone so her times match yours.</span></li></ul></details>
-<details class="cmd-group" id="grp-create"><summary><h3 class="cmd-t">Create</h3><span class="cmd-n">6</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span class="cmd-d">Images, 3D models, sounds, and voice.</span></summary><ul class="cmd-list" role="list"><li class="cmd-item" role="listitem"><code id="cmd-slash-image"><a class="cmd-demo" href="#demo" data-demo="image">/image</a></code> <span class="cmd-what">Make an image from a sentence.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-3dmodel"><a class="cmd-demo" href="#demo" data-demo="3dmodel">/3dmodel</a></code> <span class="cmd-what">Build a 3D model from a sentence.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-sfx"><a class="cmd-demo" href="#demo" data-demo="sfx">/sfx</a></code> <span class="cmd-what">Make a sound effect from a sentence.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-voice"><a class="cmd-demo" href="#demo" data-demo="voice">/voice</a></code> <span class="cmd-what">Hear her answer in a voice note.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-codeart">/codeart</code> <span class="cmd-what">Ask her to draw by writing a tiny program.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-library">/library</code> <span class="cmd-what">Open your library of saved creations.</span></li></ul></details>
-<details class="cmd-group" id="grp-tasks"><summary><h3 class="cmd-t">Search &amp; tasks</h3><span class="cmd-n">5</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span class="cmd-d">Live answers, reminders, and watches.</span></summary><ul class="cmd-list" role="list"><li class="cmd-item" role="listitem"><code id="cmd-slash-search"><a class="cmd-demo" href="#demo" data-demo="search">/search</a></code> <span class="cmd-what">Search the live web, answered in short.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-task">/task</code> <span class="cmd-what">Give her a background research task.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-watch">/watch</code> <span class="cmd-what">Watch a topic, she DMs you when news appears.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-remind">/remind</code> <span class="cmd-what">Set a timer, or list and cancel yours.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-schedule">/schedule</code> <span class="cmd-what">Set a daily or weekly recurring reminder.</span></li></ul></details>
-<details class="cmd-group" id="grp-games"><summary><h3 class="cmd-t">Games</h3><span class="cmd-n">18</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span class="cmd-d">Party games and solo play, right in chat.</span></summary><ul class="cmd-list" role="list"><li class="cmd-item" role="listitem"><code id="cmd-slash-adventure">/adventure</code> <span class="cmd-what">Pick your path through a story she writes, up to 20 scenes.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-story">/story</code> <span class="cmd-what">Write a story together, up to 24 turns, export it anytime.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-storyweave">/storyweave</code> <span class="cmd-what">Steer a story together with votes and twists, 5 rounds.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-hangman">/hangman</code> <span class="cmd-what">Guess her word letter by letter before the hearts run out.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-trivia">/trivia</code> <span class="cmd-what">A quick quiz in your language, answer with the buttons.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-wordchain"><a class="cmd-demo" href="#demo" data-demo="wordchain">/wordchain</a></code> <span class="cmd-what">Play a word chain game, right in chat.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-emojiguess">/emojiguess</code> <span class="cmd-what">Decode a thing she turned into emoji.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-picguess">/picguess</code> <span class="cmd-what">Guess the picture she drew, with the buttons.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-guessme">/guessme</code> <span class="cmd-what">Ask yes or no questions and guess what she is thinking of.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-twentyq">/twentyq</code> <span class="cmd-what">Think of something, she guesses it in 20 questions.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-riddle">/riddle</code> <span class="cmd-what">Solve an original riddle she made up in your language.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-mystery">/mystery</code> <span class="cmd-what">Solve a detective case with 3 suspects and gather clues.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-oddone">/oddone</code> <span class="cmd-what">Spot the one thing that does not belong.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-lie">/lie</code> <span class="cmd-what">Guess the planted lie among three claims.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-never">/never</code> <span class="cmd-what">Answer I Have or Never to her prompts.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-tod">/tod</code> <span class="cmd-what">Truth or dare, she invents the question or the dare.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-wyr">/wyr</code> <span class="cmd-what">Vote A or B on a dilemma she invented.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-play">/play</code> <span class="cmd-what">Build a tiny playable game from your idea, then play it.</span></li></ul></details>
-<details class="cmd-group" id="grp-casino"><summary><h3 class="cmd-t">Casino &amp; rewards</h3><span class="cmd-n">9</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span class="cmd-d">Play-money casino, coins, and Premium.</span></summary><ul class="cmd-list" role="list"><li class="cmd-item" role="listitem"><code id="cmd-slash-casino">/casino</code> <span class="cmd-what">Open the casino hub: wallet, daily coins, and games.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-slots">/slots</code> <span class="cmd-what">Spin three reels, three diamonds hit the jackpot.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-blackjack">/blackjack</code> <span class="cmd-what">Play blackjack against her, beat the dealer.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-bluff">/bluff</code> <span class="cmd-what">Play a 1v1 poker mini against her.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-bet">/bet</code> <span class="cmd-what">Stake coins on an absurd bet, 10 to 500.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-mines"><a class="cmd-demo" href="#demo" data-demo="mines">/mines</a></code> <span class="cmd-what">Play Mines, right in chat.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-moonstone">/moonstone</code> <span class="cmd-what">Moonstones: the supporter balance that raises your daily limits.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-leaderboard">/leaderboard</code> <span class="cmd-what">See the game and casino leaderboards.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-premium">/premium</code> <span class="cmd-what">Higher daily limits, priority brain, bigger memory.</span></li></ul></details>
-<details class="cmd-group" id="grp-talk"><summary><h3 class="cmd-t">Talk &amp; decide</h3><span class="cmd-n">4</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span><span class="cmd-d">Debates, polls, and feedback.</span></summary><ul class="cmd-list" role="list"><li class="cmd-item" role="listitem"><code id="cmd-slash-debate">/debate</code> <span class="cmd-what">Debate her, she invents the topic and judges.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-poll">/poll</code> <span class="cmd-what">Start a quick poll, vote with emoji.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-pollclose">/pollclose</code> <span class="cmd-what">Close the active poll and show results.</span></li> <li class="cmd-item" role="listitem"><code id="cmd-slash-feedback">/feedback</code> <span class="cmd-what">Send feedback to her developer.</span></li></ul></details>
-<div id="demo">
-<h3>Pick a command, see the real reply.</h3>
-<p class="lede">These are the actual reply cards Nara sends, not screenshots. Tap one.</p>
-<div class="chips" id="cmd-chips" role="tablist" aria-label="Command reply examples">
-<button type="button" role="tab" id="cmd-tab-chat" data-cmd="chat" aria-controls="cmd-panel-chat" aria-selected="true" tabindex="0" class="active">Plain chat</button>
-<button type="button" role="tab" id="cmd-tab-image" data-cmd="image" aria-controls="cmd-panel-image" aria-selected="false" tabindex="-1">/image</button>
-<button type="button" role="tab" id="cmd-tab-3dmodel" data-cmd="3dmodel" aria-controls="cmd-panel-3dmodel" aria-selected="false" tabindex="-1">/3dmodel</button>
-<button type="button" role="tab" id="cmd-tab-sfx" data-cmd="sfx" aria-controls="cmd-panel-sfx" aria-selected="false" tabindex="-1">/sfx</button>
-<button type="button" role="tab" id="cmd-tab-voice" data-cmd="voice" aria-controls="cmd-panel-voice" aria-selected="false" tabindex="-1">/voice</button>
-<button type="button" role="tab" id="cmd-tab-search" data-cmd="search" aria-controls="cmd-panel-search" aria-selected="false" tabindex="-1">/search</button>
-<button type="button" role="tab" id="cmd-tab-mines" data-cmd="mines" aria-controls="cmd-panel-mines" aria-selected="false" tabindex="-1">/mines</button>
-<button type="button" role="tab" id="cmd-tab-wordchain" data-cmd="wordchain" aria-controls="cmd-panel-wordchain" aria-selected="false" tabindex="-1">/wordchain</button>
-<button type="button" role="tab" id="cmd-tab-language" data-cmd="language" aria-controls="cmd-panel-language" aria-selected="false" tabindex="-1">/language</button>
-</div>
-<div class="reply-box" id="cmd-panel-chat" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-chat"><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Short first, detail when you ask. I answer to the point, in your language, and I remember what you told me.</div></div></div></div>
-<div class="reply-box" id="cmd-panel-image" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-image" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here it is.</div><div class="img-tile"><div class="cap">a cat astronaut floating above a neon city &middot; /image &middot; 1 of 30 free today</div></div></div></div></div>
-<div class="reply-box" id="cmd-panel-3dmodel" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-3dmodel" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Your model is ready. Turn it around, zoom in, and keep it in your library.</div><div class="img-tile" style="background:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><div class="cap">a low-poly island with a lighthouse &middot; /3dmodel &middot; 1 of 15 free today</div></div></div></div></div>
-<div class="reply-box" id="cmd-panel-sfx" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-sfx" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here is your sound, 0:24 of rain on a tin roof.</div><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div></div></div>
-<div class="reply-box" id="cmd-panel-voice" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-voice" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Voice note, 0:14. I answered in voice too, and left the text below so you can read it later.</div><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div></div></div>
-<div class="reply-box" id="cmd-panel-search" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-search" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Here is the tidy version: the short answer first, then the sources, then what to read next if you want the detail.</div></div></div></div>
-<div class="reply-box" id="cmd-panel-mines" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-mines" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Mines is open. Pick a tile, any tile.</div><div class="mines-static"><span class="gem">&#9670;</span><span></span><span class="gem">&#9670;</span><span></span><span></span><span></span><span class="gem">&#9670;</span><span></span><span class="boom">&#9679;</span><span></span><span></span><span></span><span class="gem">&#9670;</span><span></span><span></span></div></div></div></div>
-<div class="reply-box" id="cmd-panel-wordchain" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-wordchain" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Wordchain, round 12. Last word: <b>island</b>. Your turn, it has to start with D.</div></div></div></div>
-<div class="reply-box" id="cmd-panel-language" role="tabpanel" tabindex="0" aria-labelledby="cmd-tab-language" hidden><div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">APP</span></div><div class="msg-text">Done. Your language is now locked to English. Change it anytime with /language.</div></div></div></div>
-<p class="demo-back"><a id="demo-back-link" href="#commands">Back to all 55 commands</a></p>
-</div>
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-proof">No setup, just say hi, and she remembers you.</p>
+<section id="questions">
+<h2>Questions, answered.</h2>
+<details open><summary>Is Nara free?</summary><p>Yes. Chatting, memory, search, games, and a daily creation allowance are free forever. Premium raises the caps for heavy creators.</p></details>
+<details><summary>How do I set her up?</summary><p>There is no setup. Add her to a server, or install her to your own account, then just talk to her in plain chat. /tour gives you the two minute tour, and /help the full map.</p></details>
+<details><summary>Which languages does she speak?</summary><p>19 languages: English, Indonesian, Vietnamese, Spanish, Portuguese, French, German, Japanese, Thai, Arabic, Turkish, Hindi, Dutch, Korean, Russian, Ukrainian, Italian, Chinese, and Polish. Write in yours and she answers in it automatically, or lock one with /language.</p></details>
+<details><summary>What is Moon Casino?</summary><p>Her play-money casino inside Discord: slots, blackjack, bluff, and mines, played with virtual coins. Nothing real is ever wagered.</p></details>
+<details><summary>Which AI does she use?</summary><p>Not one fixed model. Nara runs a pool of leading AI models that race on every reply, so answers stay fast and strong, with a second opinion panel for questions that deserve extra care.</p></details>
+<details><summary>Can I remove her?</summary><p>Any time, with no form and no waiting: right click Nara in your member list, choose Kick, and she is gone. She asks only for the permissions she needs to chat, react, share images and voice notes, and use slash commands. No Administrator, no Manage Server, no kick or ban powers.</p></details>
 </section>
 
-
-<style>
-.nara-msg { display: flex; gap: 10px; align-items: flex-start; }
-.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.g-tile { border-radius: 12px; height: 150px; position: relative; overflow: hidden; cursor: pointer; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px 14px 12px; }
-.g-tile::before { content: ""; display: block; height: 6px; margin: -14px -14px 10px; background: var(--acc); }
-.g-tile .cap { position: static; color: var(--text); font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; flex: 1; }
-.g-tile .cmd { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; margin-top: auto; }
-.g-tile.hidden { display: none; }
-.g-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.g-tile .copy-tag { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 999px; }
-.g-tile.copied .copy-tag { background: var(--gold); color: #221d3a; }
-.wave-w { display: flex; gap: 2px; align-items: center; height: 22px; margin-bottom: 6px; }
-.wave-w i { width: 3px; background: var(--accent); border-radius: 2px; display: block; opacity: .85; }
-.g-tile .cap-top { position: static; margin-bottom: 8px; }
-.g-tile .g-img { width: 100%; height: 72px; object-fit: cover; object-position: center 70%; border-radius: 8px; display: block; margin-bottom: 8px; }
-.g-tile.has-img { height: auto; min-height: 150px; }
-.g-tile .real-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #fff; background: var(--green); border-radius: 999px; padding: 3px 9px; margin-bottom: 6px; }
-.g-tile .prompt-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; margin-bottom: 6px; }
-.g-tile.is-real { background: color-mix(in srgb, var(--green) 6%, var(--surface)); }
-.cmd-group { border-top: 1px solid var(--border); padding: 12px 0; scroll-margin-top: var(--cmd-offset); }
-#demo { scroll-margin-top: var(--cmd-offset); }
-.cmd-group.hidden { display: none; }
-.cmd-search-wrap { position: sticky; top: 8px; z-index: 5; margin: 0; padding: 4px 0 6px; background: var(--bg); }
-.cmd-search { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); padding: 11px 36px 11px 38px; font-size: 14px; font-family: inherit; margin: 0; }
-.cmd-key { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--muted-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; pointer-events: none; }
-.cmd-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; display: flex; }
-.cmd-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 999px; background: var(--muted-bg); color: var(--text); font-size: 16px; line-height: 1; cursor: pointer; padding: 0; }
-.cmd-clear:hover { border-color: var(--accent); color: var(--accent); }
-.cmd-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-@media print { .cmd-search-wrap, .cmd-jump, .cmd-suggest, .cmd-noresult, .cmd-hint { display: none !important; } .cmd-group { break-inside: auto; } .cmd-group > ul { display: block !important; } }
-.cmd-count { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
-.cmd-search-label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
-.cmd-hint { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
-.cmd-noresult { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-.cmd-noresult[hidden] { display: none; }
-.cmd-noresult button[data-q] { border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.cmd-noresult button[data-q]:hover, .cmd-noresult button[data-q]:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
-.cmd-showall { border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.cmd-showall:hover, .cmd-showall:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
-.cmd-suggest { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
-.cmd-suggest[hidden] { display: none; }
-.cmd-suggest button { border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.cmd-suggest button:hover, .cmd-suggest button:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
-.cmd-expand { background: none; border: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.cmd-jump { font-size: 13px; color: var(--muted); margin: 0 0 2px; padding: 16px 0 2px; line-height: 1.9; }
-.cmd-jump a { color: var(--accent); text-decoration: none; }
-.cmd-jump a:hover { text-decoration: underline; text-underline-offset: 2px; }
-.cmd-jump a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.cmd-jump a.active { background: var(--gold); color: #221d3a; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
-.cmd-jump .cmd-expand { font-size: 13px; }
-.demo-back { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-.demo-back a { color: var(--accent); }
-.cmd-group summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; flex-wrap: wrap; }
-.cmd-group summary .chev { order: -1; }
-.cmd-group summary::-webkit-details-marker { display: none; }
-.cmd-group .cmd-t { margin: 0; margin-right: auto; font-size: 14px; font-weight: 700; }
-.cmd-group .cmd-n { font-size: 12px; font-weight: 400; color: var(--muted); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; }
-.cmd-group mark.cmd-hl { background: #ffd97a; color: #221c3f; border-radius: 3px; padding: 0 1px; }
-.cmd-group .cmd-d { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--muted); }
-.cmd-group .chev { color: var(--muted); font-weight: 400; transition: transform .15s ease; }
-.cmd-group .chev svg { display: block; }
-.cmd-group[open ] .chev { transform: rotate(180deg); }
-.cmd-group ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); line-height: 1.9; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 2px; }
-.cmd-group .cmd-item { display: contents; }
-.cmd-item code:target { background: var(--accent-soft); outline: 2px solid var(--gold); outline-offset: 2px; scroll-margin-top: var(--cmd-offset); }
-@media (max-width: 640px) { :root { --cmd-offset: 70px; } }
-.cmd-group code { font-family: inherit; background: var(--muted-bg); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--text); justify-self: start; align-self: start; }
-.cmd-group code a.cmd-demo, .cmd-group code a.cmd-demo:visited { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.cmd-group .cmd-what { font-size: 12px; color: var(--muted); align-self: start; }
-.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.price { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: var(--surface); }
-.price.premium { border: 2px solid var(--gold2); }
-.price .p-name { font-weight: 800; }
-.price .p-big { font-size: 24px; font-weight: 800; margin: 4px 0; }
-.price p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
-.ship { border-top: 1px solid var(--border); padding: 14px 0; }
-.ship .date { font-size: 12px; color: var(--muted); }
-.ship b { font-size: 15px; display: block; margin-top: 2px; }
-.ship p { font-size: 13px; color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
-.ship-list { border-top: 1px solid var(--border); padding: 12px 0; }
-.ship-list summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; flex-wrap: wrap; }
-.ship-list summary::-webkit-details-marker { display: none; }
-.ship-list .ship-t { margin-right: auto; }
-.ship-list .ship-n { font-size: 12px; font-weight: 400; color: var(--muted); background: var(--muted-bg); border-radius: 999px; padding: 2px 8px; }
-.ship-list .ship-d { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--muted); }
-.ship-list .chev { color: var(--muted); font-weight: 400; transition: transform .15s ease; }
-.ship-list[open ] .chev { transform: rotate(45deg); }
-.faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 8px; overflow: hidden; }
-.faq-q { width: 100%; text-align: left; background: none; border: 0; padding: 13px 14px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; font-family: inherit; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-.faq-q .chev { color: var(--muted); font-weight: 400; }
-.faq-a { display: none; padding: 0 14px 13px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-.faq-item.open .faq-a { display: block; }
-.final { text-align: center; padding: 34px 0 10px; }
-.final h2 { font-size: 26px; }
-.nest-live { font-size: 14px; color: var(--muted); margin-top: 8px; }
-.nest-live .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-right: 5px; }
-.nest-live .dot.live { background: var(--green); }
-footer { background: #1a0f52; color: #cfc6fa; margin-top: 30px; padding: 18px 14px; border-radius: 14px; font-size: 12px; text-align: center; line-height: 1.8; }
-footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
-footer strong { color: #fff; }
-@media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; } }
-</style>
-
-
-
-<section>
-<h2 id="pricing">Free for every server.</h2>
-<p class="lede">Every command works free, with daily caps. Premium raises the caps. No per-server slots, no surprise bills.</p>
-<div class="price-grid">
-<div class="price"><div class="p-name">Free</div><div class="p-big">$0 forever</div>
-<p>Every command, all 19 languages.<br>30 images, 25 voice, 15 3D a day.<br>3 hand sessions a day.</p></div>
-<div class="price premium"><div class="p-name">Premium</div><div class="p-big">$4.99 / month</div>
-<p>200 images, 100 voice, 50 3D a day.<br>12 hand sessions a day.<br>Your caps, everywhere you go.</p></div>
-</div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">Premium is per person, not per server. One Premium, every server you are in. Moonstone packs top up extra creations. A hand session is Nara driving a web page for you, step by step.</p>
+<section id="all-commands">
+<h2>All 56 commands, as a reference.</h2>
+<p class="lede">Grouped by what you want to do. The first group is open, and the rest open when you tap them. Type /help inside Discord for the guided tour. <a href="#price">See pricing</a>. Printing this page opens every group, so the full list lands on paper. Tap any command name for a link to that exact command, so you can share or bookmark it.</p>
+<div class="cmdtools" id="cmd-tools"><input type="search" id="cmd-search" placeholder="Search commands, try: mines" aria-label="Search commands" aria-keyshortcuts="/" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-family:inherit;background:var(--card);color:var(--ink)"><button type="button" id="cmd-toggle-all" aria-expanded="false" aria-controls="cmd-chat cmd-create cmd-tasks cmd-games cmd-casino cmd-talk" style="border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit">Show all groups</button><span class="cmdhint">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear</span></div><p class="cmdtry" style="font-size:13px;color:var(--mut);margin:0 0 8px">Try: <button type="button" class="cmdtrybtn" data-q="mines">/mines</button> <button type="button" class="cmdtrybtn" data-q="image">/image</button> <button type="button" class="cmdtrybtn" data-q="trivia">/trivia</button></p>
+<p id="cmd-status" role="status" aria-live="polite" style="font-size:13px;color:var(--mut);margin:0 0 12px">56 commands in 6 groups. The first group is open. Search matches group names too, so try create or games to open a whole group.</p><p class="cmdempty" id="cmd-empty" role="status" aria-live="polite" hidden>No commands match &ldquo;<span id="cmd-empty-q"></span>&rdquo;. <span id="cmd-suggest"></span><button type="button" id="cmd-clear">Clear search</button> to see the whole list again.</p><nav class="cmdindex" aria-label="Command groups"><span>Jump to a group:</span><a href="#cmd-chat">Chat & memory (14)</a><a href="#cmd-create">Create (6)</a><a href="#cmd-tasks">Search & tasks (5)</a><a href="#cmd-games">Games (18)</a><a href="#cmd-casino">Casino & rewards (9)</a><a href="#cmd-talk">Talk & decide (4)</a></nav><div class="cmdgrid"><details class="cmdcol" id="cmd-chat" open><summary>Chat & memory <span class="cmdcount">14</span> <span class="cmddesc">Memory, profile, and language: /memory, /profile, /language.</span> <span class="cmdtoggle" aria-hidden="true"></span></summary><ul><li id="cmd-row-help"><a href="#cmd-row-help"><code>/help</code></a> See everything she can do.</li><li id="cmd-row-tour"><a href="#cmd-row-tour"><code>/tour</code></a> Take the quick intro tour and set your language.</li><li id="cmd-row-introduce"><a href="#cmd-row-introduce"><code>/introduce</code></a> Ask her to introduce herself to the server.</li><li id="cmd-row-profile"><a href="#cmd-row-profile"><code>/profile</code></a> See your profile card, level, streak, and badges.</li><li id="cmd-row-memory"><a href="#cmd-row-memory"><code>/memory</code></a> See the notes she keeps about you.</li><li id="cmd-row-fix"><a href="#cmd-row-fix"><code>/fix</code></a> Pick a note and edit it.</li><li id="cmd-row-forget"><a href="#cmd-row-forget"><code>/forget</code></a> Pick a note and delete it.</li><li id="cmd-row-reset"><a href="#cmd-row-reset"><code>/reset</code></a> Erase the notes she keeps about you.</li><li id="cmd-row-setnotes"><a href="#cmd-row-setnotes"><code>/setnotes</code></a> Replace all your notes in one go.</li><li id="cmd-row-note"><a href="#cmd-row-note"><code>/note</code></a> Add one note to what she remembers about you.</li><li id="cmd-row-privacy"><a href="#cmd-row-privacy"><code>/privacy</code></a> Turn on privacy mode: stricter provider routing, and your data is never used for training.</li><li id="cmd-row-language"><a href="#cmd-row-language"><code>/language</code></a> Switch the language she answers in.</li><li id="cmd-row-translate"><a href="#cmd-row-translate"><code>/translate</code></a> Translate text into any of her languages.</li><li id="cmd-row-timezone"><a href="#cmd-row-timezone"><code>/timezone</code></a> Set your timezone so her times match yours.</li></ul></details><details class="cmdcol" id="cmd-create"><summary>Create <span class="cmdcount">6</span> <span class="cmddesc">Make images, 3D, and voice: /image, /3dmodel, /voice.</span> <span class="cmdtoggle" aria-hidden="true"></span></summary><ul><li id="cmd-row-image"><a href="#cmd-row-image"><code>/image</code></a> Make an image from a sentence.</li><li id="cmd-row-3dmodel"><a href="#cmd-row-3dmodel"><code>/3dmodel</code></a> Build a 3D model from a sentence.</li><li id="cmd-row-sfx"><a href="#cmd-row-sfx"><code>/sfx</code></a> Make a sound effect from a sentence.</li><li id="cmd-row-voice"><a href="#cmd-row-voice"><code>/voice</code></a> Hear her answer in a voice note.</li><li id="cmd-row-codeart"><a href="#cmd-row-codeart"><code>/codeart</code></a> Ask her to draw by writing a tiny program.</li><li id="cmd-row-library"><a href="#cmd-row-library"><code>/library</code></a> Open your library of saved creations.</li></ul></details><details class="cmdcol" id="cmd-tasks"><summary>Search & tasks <span class="cmdcount">5</span> <span class="cmddesc">Live answers and reminders: /search, /watch, /remind.</span> <span class="cmdtoggle" aria-hidden="true"></span></summary><ul><li id="cmd-row-search"><a href="#cmd-row-search"><code>/search</code></a> Search the live web, answered in short.</li><li id="cmd-row-task"><a href="#cmd-row-task"><code>/task</code></a> Give her a background research task.</li><li id="cmd-row-watch"><a href="#cmd-row-watch"><code>/watch</code></a> Watch a topic, she DMs you when news appears.</li><li id="cmd-row-remind"><a href="#cmd-row-remind"><code>/remind</code></a> Set a timer, or list and cancel yours.</li><li id="cmd-row-schedule"><a href="#cmd-row-schedule"><code>/schedule</code></a> Set a daily or weekly recurring reminder.</li></ul></details><details class="cmdcol" id="cmd-games"><summary>Games <span class="cmdcount">18</span> <span class="cmddesc">Party and solo play: /trivia, /wordchain, /hangman.</span> <span class="cmdtoggle" aria-hidden="true"></span></summary><ul><li id="cmd-row-adventure"><a href="#cmd-row-adventure"><code>/adventure</code></a> Pick your path through a story she writes, up to 20 scenes.</li><li id="cmd-row-story"><a href="#cmd-row-story"><code>/story</code></a> Write a story together, up to 24 turns, export it anytime.</li><li id="cmd-row-storyweave"><a href="#cmd-row-storyweave"><code>/storyweave</code></a> Steer a story together with votes and twists, 5 rounds.</li><li id="cmd-row-hangman"><a href="#cmd-row-hangman"><code>/hangman</code></a> Guess her word letter by letter before the hearts run out.</li><li id="cmd-row-trivia"><a href="#cmd-row-trivia"><code>/trivia</code></a> A quick quiz in your language, answer with the buttons.</li><li id="cmd-row-wordchain"><a href="#cmd-row-wordchain"><code>/wordchain</code></a> Play a word chain game, right in chat.</li><li id="cmd-row-emojiguess"><a href="#cmd-row-emojiguess"><code>/emojiguess</code></a> Decode a thing she turned into emoji.</li><li id="cmd-row-picguess"><a href="#cmd-row-picguess"><code>/picguess</code></a> Guess the picture she drew, with the buttons.</li><li id="cmd-row-guessme"><a href="#cmd-row-guessme"><code>/guessme</code></a> Ask yes or no questions and guess what she is thinking of.</li><li id="cmd-row-twentyq"><a href="#cmd-row-twentyq"><code>/twentyq</code></a> Think of something, she guesses it in 20 questions.</li><li id="cmd-row-riddle"><a href="#cmd-row-riddle"><code>/riddle</code></a> Solve an original riddle she made up in your language.</li><li id="cmd-row-mystery"><a href="#cmd-row-mystery"><code>/mystery</code></a> Solve a detective case with 3 suspects and gather clues.</li><li id="cmd-row-oddone"><a href="#cmd-row-oddone"><code>/oddone</code></a> Spot the one thing that does not belong.</li><li id="cmd-row-lie"><a href="#cmd-row-lie"><code>/lie</code></a> Guess the planted lie among three claims.</li><li id="cmd-row-never"><a href="#cmd-row-never"><code>/never</code></a> Answer I Have or Never to her prompts.</li><li id="cmd-row-tod"><a href="#cmd-row-tod"><code>/tod</code></a> Truth or dare, she invents the question or the dare.</li><li id="cmd-row-wyr"><a href="#cmd-row-wyr"><code>/wyr</code></a> Vote A or B on a dilemma she invented.</li><li id="cmd-row-play"><a href="#cmd-row-play"><code>/play</code></a> Build a tiny playable game from your idea, then play it.</li></ul></details><details class="cmdcol" id="cmd-casino"><summary>Casino & rewards <span class="cmdcount">9</span> <span class="cmddesc">Play-money casino: /casino, /slots, /mines.</span> <span class="cmdtoggle" aria-hidden="true"></span></summary><ul><li id="cmd-row-casino"><a href="#cmd-row-casino"><code>/casino</code></a> Open the casino hub: wallet, daily coins, and games.</li><li id="cmd-row-slots"><a href="#cmd-row-slots"><code>/slots</code></a> Spin three reels, three diamonds hit the jackpot.</li><li id="cmd-row-blackjack"><a href="#cmd-row-blackjack"><code>/blackjack</code></a> Play blackjack against her, beat the dealer.</li><li id="cmd-row-bluff"><a href="#cmd-row-bluff"><code>/bluff</code></a> Play a 1v1 poker mini against her.</li><li id="cmd-row-bet"><a href="#cmd-row-bet"><code>/bet</code></a> Stake coins on an absurd bet, 10 to 500.</li><li id="cmd-row-mines"><a href="#cmd-row-mines"><code>/mines</code></a> Play Mines, right in chat.</li><li id="cmd-row-moonstone"><a href="#cmd-row-moonstone"><code>/moonstone</code></a> Moonstones: the supporter balance that raises your daily limits.</li><li id="cmd-row-leaderboard"><a href="#cmd-row-leaderboard"><code>/leaderboard</code></a> See the game and casino leaderboards.</li><li id="cmd-row-premium"><a href="#cmd-row-premium"><code>/premium</code></a> Higher daily limits, priority brain, bigger memory.</li></ul></details><details class="cmdcol" id="cmd-talk"><summary>Talk & decide <span class="cmdcount">4</span> <span class="cmddesc">Debates and polls: /debate, /poll, /feedback.</span> <span class="cmdtoggle" aria-hidden="true"></span></summary><ul><li id="cmd-row-debate"><a href="#cmd-row-debate"><code>/debate</code></a> Debate her, she invents the topic and judges.</li><li id="cmd-row-poll"><a href="#cmd-row-poll"><code>/poll</code></a> Start a quick poll, vote with emoji.</li><li id="cmd-row-pollclose"><a href="#cmd-row-pollclose"><code>/pollclose</code></a> Close the active poll and show results.</li><li id="cmd-row-feedback"><a href="#cmd-row-feedback"><code>/feedback</code></a> Send feedback to her developer.</li></ul></details></div>
+<p class="cmdback"><a href="#cmd-tools">Back to the command search and group list</a></p>
 </section>
 
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-proof">Already in <b><data id="st-servers-cta" value="61">61</data></b> servers with <b><data id="st-members-cta" value="10244">10,244</data></b> members, as of <time id="st-updated-cta" datetime="2026-12-09T03:03:32Z">Dec 9, 2026, 3:03 AM UTC</time>. Free forever, no setup, remove anytime: right-click Nara in your member list, choose Kick, and she is gone. No form, no waiting.</p>
-<p class="cta-proof" style="margin-top:4px">The Add button asks for exactly 10 permissions, all for chatting and voice. No Administrator, no Manage Server, no kick or ban powers.</p>
-
-<section>
-<h2 id="changelog">What just shipped.</h2>
-<details class="ship-list"><summary><span class="ship-t">See the latest changes</span><span class="ship-n">3</span><span class="chev">+</span><span class="ship-d">The newest changes, in plain English. No internal notes, no one else's words.</span></summary>
-<div class="ship"><div class="date">Dec 7, 2026</div><b>Watches stop the moment you press Stop</b><p>Even mid-round, the watch stays stopped.</p></div>
-<div class="ship"><div class="date">Dec 6, 2026</div><b>Short, lively replies by default</b><p>Nara answers to the point first, then offers detail.</p></div>
-<div class="ship"><div class="date">Dec 6, 2026</div><b>Hands start faster now</b><p>Pages open directly, so Hands get going without waiting.</p></div>
-</details>
+<section class="final">
+<h2>Start with one moment.</h2>
+<p>Add Nara, say hi in any of 19 languages, and ask for the moment you need. She will remember it.</p>
+<p><a class="btn btn-gold" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a> <a class="btn btn-line" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></p>
+<p style="font-size:13px;color:#d8d1f5;margin:8px 0 0">In <b id="st-fin-servers">62</b> servers with <b id="st-fin-members">10,297</b> members, as of <span id="st-when-fin">Dec 9, 2026, 9:44 AM UTC</span>. Free forever, no Administrator permission, remove anytime.</p>
+<p class="final-checks"><span><b>Free</b> forever</span><span><b>No</b> Administrator permission</span><span><b>Remove</b> anytime with one Kick</span></p>
+<ol class="final-steps"><li><span><b>Pick your server.</b></span></li><li><span><b>Check the 10 permissions.</b> Discord shows them before you confirm, and here they are by name so you can check them before you leave this page: View Channel, Send Messages, Embed Links, Attach Files, Read Message History, Add Reactions, Connect, Speak, Use Voice Activity, and Use Application Commands. No Administrator, no Manage Server, no kick or ban powers.</span></li><li><span><b>Authorize.</b> That is the whole install. There is no setup step after it.</span></li><li><span><b>Say hi.</b> Talk to her in plain chat, in any of 19 languages, and ask for the moment you need.</span></li></ol>
+<p style="font-size:13px;color:#bdb2ea;max-width:640px;margin:10px auto 0">Remove her any time: right click Nara in your member list, choose Kick, and she is gone.</p>
+<p style="font-size:14px;max-width:640px;margin:14px auto 0">Live numbers, from the same <a href="stats.json" style="color:var(--gold)">hourly numbers file</a> as the top of this page: <b style="color:#fff" id="st-final-line">62 servers, 10,297 members, 19 languages, 56 commands</b>, as of <span id="st-when-final">Dec 9, 2026, 9:44 AM UTC</span>.</p>
+<p class="proof">Check her listings first: <a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg</a><a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener">bots.gg</a><a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener">Discord Bot List</a><a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord App Directory</a></p>
+<p style="font-size:12px;color:#bdb2ea;max-width:640px;margin:8px auto 0">Directory pages refresh on their own schedules, so a server count there can lag behind the live numbers above. If the numbers differ, the hourly file on this page is the newer one.</p>
 </section>
 
-<section>
-<h2 id="faq">Questions, answered.</h2>
-<div style="margin-top:14px">
-<div class="faq-item open"><button class="faq-q" type="button">Is Nara free?<span class="chev">−</span></button><div class="faq-a">Yes. Chatting, memory, search, games, and a daily creation allowance are free forever. Optional Premium ($4.99/mo) raises the image, audio, 3D, and hand-session limits for heavy creators, and Moonstone packs top up extra creations.</div></div>
-<div class="faq-item open"><button class="faq-q" type="button">Which AI does she use?<span class="chev">−</span></button><div class="faq-a">Not one fixed model. Nara runs a pool of leading AI models that race on every reply, so answers stay fast and strong, with a second-opinion panel for questions that deserve extra care.</div></div>
-<div class="faq-item open"><button class="faq-q" type="button">How do I set her up?<span class="chev">−</span></button><div class="faq-a">There is no setup. Add her to a server, or install her to your own account, then just talk to her in plain chat. /tour gives you the two-minute tour, and /help the full map.</div></div>
-<div class="faq-item open"><button class="faq-q" type="button">Which languages does she speak?<span class="chev">−</span></button><div class="faq-a">19 languages, and she follows yours automatically: write to her in Spanish and she answers in Spanish. You can also lock one language anytime with /language.</div></div>
-<div class="faq-item open"><button class="faq-q" type="button">What is Moon Casino?<span class="chev">−</span></button><div class="faq-a">Her virtual-coin casino: slots, blackjack, bluff, and mines, plus a dice arena inside her Activity. Coins are play money, earned from a daily claim and from playing, never bought with real money.</div></div>
-<div class="faq-item open"><button class="faq-q" type="button">What does she remember about me?<span class="chev">−</span></button><div class="faq-a">Short notes, split in two: things learned in servers, which follow you anywhere, and things learned in DMs, which never leave your DM. The full picture lives in <a href="#memory">Her memory, your rules</a>.</div></div>
+<footer><span>Nara, a free AI companion for Discord.</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="index.html">Home</a></footer>
 </div>
-</section>
-
-
-<div class="final">
-<h2 id="meet">Meet her first.</h2>
-<p class="sub">Not sure yet? Nara lives in her own support server, Nara's Nest. Drop in, say hi in #nara-chat, and try everything before inviting her anywhere.</p>
-<p class="nest-live" id="nest-live"><span class="dot" id="nest-live-dot" aria-hidden="true"></span><span id="nest-live-text">The Nest is open around the clock, and Nara is home. Come say hi.</span></p>
-<div class="cta-row"><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Try her first, then add her</a><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a></div>
-</div>
-
-<section class="cta-final">
-<h2 id="get-started">Add Nara to your server.</h2>
-<p class="sub">Free forever, no setup, no credit card, remove anytime: right-click Nara, choose Kick, done. She works in servers, DMs, and group DMs.</p>
-<p class="sub" style="font-size:13px">The honest deal: free includes 30 images, 25 voice notes, 15 3D models, and 3 hand sessions a day. Optional Premium is $4.99 a month, per person, and raises those caps.</p>
-<p class="steps-label">What happens after you add her:</p>
-<ol class="steps"><li><b>1</b>Add her to your server.</li><li><b>2</b>Say hi in any channel.</li><li><b>3</b>Come back tomorrow, she remembers you.</li></ol>
-<ul class="cta-checks"><li>No admin powers</li><li>DM memory stays in DMs</li><li>Delete memory anytime</li><li>Remove anytime: right-click, Kick</li></ul>
-<p class="cta-proof" style="color:#cfc8f2">Nara is already in <b><data id="st-servers-final" value="61">61</data></b> servers, with <b><data id="st-members-final" value="10244">10,244</data></b> members in total, as of <time id="st-updated-final" datetime="2026-12-09T03:03:32Z">Dec 9, 2026, 3:03 AM UTC</time>.</p>
-<div class="proof-strip"><span>Check her before you add her (each opens in a new tab):</span><a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener" aria-label="top.gg, votes and reviews (opens in a new tab)">top.gg <small>votes and reviews &middot; new tab</small></a><a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener" aria-label="bots.gg, description and feature list (opens in a new tab)">bots.gg <small>description and features &middot; new tab</small></a><a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener" aria-label="Discord Bot List, upvotes and details (opens in a new tab)">Discord Bot List <small>upvotes and details &middot; new tab</small></a><a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener" aria-label="Discord App Directory, official profile (opens in a new tab)">Discord App Directory <small>official profile &middot; new tab</small></a></div>
-<div class="cta-row"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-final-note">What happens when you click: Discord opens, you pick your server, then press Authorize. That is the whole install.</p>
-<p class="cta-final-note">That screen lists exactly what she asks for: 10 permissions, to view channels, send messages, add reactions, embed links, attach files, read message history, join and speak in voice channels, use voice activity, and run slash commands. No Administrator, no Manage Server, no kick or ban powers, and you see the same list before you press Authorize.</p>
-<p class="cta-final-note">She only reads the chats where you talk to her. <a href="privacy.html">See what she can access.</a></p>
-<p class="cta-final-note">No server of your own? Install her to your account from the <a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener" aria-label="Discord App Directory (opens in a new tab)">Discord App Directory</a> (opens in a new tab).</p>
-</section>
-
-<section>
-<h2 id="play-mines">Play Mines, right here.</h2>
-<p class="lede">The real game, not a picture of it. Twenty-five tiles, three mines. Find all twenty-two gems without hitting a mine. Tap a tile to play. The coins are play money only, nothing real is wagered.</p>
-<div class="mines-play">
-<div class="mines-head"><b>Mines</b><span class="score" id="mines-score">Gems found: 0 / 22</span><button class="btn btn-ghost btn-sm" id="mines-reset" type="button">New game</button></div>
-<div class="mines-grid" id="mines-grid"></div>
-<div class="mines-msg" id="mines-msg">Pick a tile. Good luck.</div>
-</div>
-<p style="margin-top:10px">This is the same game inside Discord.</p>
-<p><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to play it with your friends</a></p>
-</section>
-
-<section>
-<h2 id="gallery-showcase">What members ask Nara to make.</h2>
-<p class="lede">The kind of thing members ask her to make, from images and 3D models to sound. Two tiles are real results from Dec 7, 2026; the other six are prompts to try. If she is not in your server yet, add her first. Then tap a tile to copy its prompt, paste it in Discord, and try it yourself. Filter by what she made.</p>
-<div class="chips" id="gal-chips">
-<button type="button" data-filter="all" class="active" aria-pressed="true">All <span class="cnt">8</span></button>
-<button type="button" data-filter="image" aria-pressed="false">Images <span class="cnt">4</span></button>
-<button type="button" data-filter="3d" aria-pressed="false">3D models <span class="cnt">2</span></button>
-<button type="button" data-filter="sound" aria-pressed="false">Sound <span class="cnt">2</span></button>
-</div>
-<p class="proof-note" id="gal-status" role="status" aria-live="polite" aria-atomic="true" style="text-align:left;margin-top:8px">Showing all 8 tiles: 2 real results and 6 prompts to try.</p>
-<div class="gallery" id="gallery" style="margin-top:12px">
-<div class="g-tile has-img is-real" role="button" tabindex="0" aria-label="Copy prompt: /image a cat astronaut floating above a neon city" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#7c5cbf 55%,#e8a2c0)"><span class="copy-tag">Copy</span><img class="g-img" src="feed-image.jpg" width="540" height="715" loading="lazy" decoding="async" alt="Real result: Nara's cat astronaut image, made in Discord"><div class="cap"><span class="real-tag">Real result, <time datetime="2026-12-07">Dec 7, 2026</time></span>a cat astronaut floating above a neon city<span class="cmd">/image</span></div></div>
-<div class="g-tile has-img is-real" role="button" tabindex="0" aria-label="Copy prompt: /3dmodel a cute low-poly owl" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#0f3d2e,#2e9e6b 55%,#a8e6c9)"><span class="copy-tag">Copy</span><img class="g-img" src="feed-3dmodel.jpg" width="1133" height="1248" loading="lazy" decoding="async" alt="Real result: Nara's cute low-poly owl 3D model, made in Discord"><div class="cap"><span class="real-tag">Real result, <time datetime="2026-12-07">Dec 7, 2026</time></span>a cute low-poly owl<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" role="button" tabindex="0" aria-label="Copy prompt: /image a cozy library in the rain, watercolor" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#3a2b1a,#b07a3a 55%,#e8c88a)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a cozy library in the rain, watercolor<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" aria-label="Copy prompt: /3dmodel a tiny robot gardener" title="Tap to copy this prompt" data-cat="3d" style="--acc:linear-gradient(135deg,#123a4d,#2e7fa8 55%,#9fd8e8)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a tiny robot gardener<span class="cmd">/3dmodel</span></div></div>
-<div class="g-tile" role="button" tabindex="0" aria-label="Copy prompt: /image a dragon made of stained glass" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#4d1220,#c83c5e 55%,#f0a35e)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a dragon made of stained glass<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" aria-label="Copy prompt: /sfx rain on a tin roof" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#1c2733,#3a5a7a 60%,#7a9cc0)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:14px"></i></div></div><div class="cap"><span class="prompt-tag">Prompt to try</span>rain on a tin roof<span class="cmd">/sfx</span></div></div>
-<div class="g-tile" role="button" tabindex="0" aria-label="Copy prompt: /image a floating market at dawn" title="Tap to copy this prompt" data-cat="image" style="--acc:linear-gradient(135deg,#2b1d4e,#e06a4d 55%,#f5c86e)"><span class="copy-tag">Copy</span><div class="cap"><span class="prompt-tag">Prompt to try</span>a floating market at dawn<span class="cmd">/image</span></div></div>
-<div class="g-tile" role="button" tabindex="0" aria-label="Copy prompt: /sfx a busy café in the morning" title="Tap to copy this prompt" data-cat="sound" style="--acc:linear-gradient(135deg,#3a2b1a,#8a5a2e 60%,#d8a860)"><span class="copy-tag">Copy</span><div class="cap-top"><div class="wave-w"><i style="height:12px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:8px"></i><i style="height:16px"></i></div></div><div class="cap"><span class="prompt-tag">Prompt to try</span>a busy caf&eacute; in the morning<span class="cmd">/sfx</span></div></div>
-</div>
-<p class="proof-note" id="gal-copy-status">Copied a prompt? If Nara is not in your server yet, add her with the button below first, then paste the prompt in any channel and she makes it.</p>
-<p class="proof-note" id="gal-copy-live" role="status" aria-live="polite" aria-atomic="true"></p>
-</section>
-
-<section>
-<div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a><a class="btn btn-ghost" href="https://discord.gg/zAnc7FJmxW">Join Nara's Nest</a></div>
-<p class="cta-proof">No setup, just say hi, and she remembers you.</p>
-<p class="cta-proof" style="margin-top:4px">What happens when you click Add: Discord opens, you pick your server, then press Authorize.</p>
-<p class="cta-proof" style="margin-top:4px">Changed your mind later? Right-click Nara in your member list, choose Kick, and she is gone. No form, no waiting.</p>
-</section>
-
-<footer>
-<strong>Nara</strong>, free for everyone, living in her nest<br>
-<a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="https://discord.gg/zAnc7FJmxW">Support server</a>
-</footer>
-</div>
-
 <script>
-(function () {
-  function countUp(el, target, dur) {
-    if (!el) { return; }
-    var from = parseInt(String(el.textContent || "").replace(/[^0-9]/g, ""), 10);
-    if (isNaN(from)) { from = target; }
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || from === target) { el.textContent = target.toLocaleString("en-US"); if (el.tagName === "DATA") { el.setAttribute("value", String(target)); } return; }
-    var start = null;
-    function step(ts) {
-      if (!start) { start = ts; }
-      var p = Math.min((ts - start) / dur, 1);
-      var v = Math.round(from + (target - from) * p);
-      el.textContent = v.toLocaleString("en-US"); if (p >= 1 && el.tagName === "DATA") { el.setAttribute("value", String(v)); }
-      if (p < 1) { requestAnimationFrame(step); }
-    }
-    requestAnimationFrame(step);
-  }
-  var FALLBACK = { servers: 61, members: 10244, languages: 19, commands: 55, updated: "2026-12-09T03:03:32Z" };
-  function showStats(s) {
-    countUp(document.getElementById("st-servers"), s.servers, 900);
-    countUp(document.getElementById("st-members"), s.members, 1100);
-    countUp(document.getElementById("st-servers-cta"), s.servers, 900);
-    countUp(document.getElementById("st-members-cta"), s.members, 1100);
-    var sf = document.getElementById("st-servers-final"); if (sf) { countUp(sf, s.servers, 900); }
-    var mf = document.getElementById("st-members-final"); if (mf) { countUp(mf, s.members, 1100); }
-    countUp(document.getElementById("st-lang"), s.languages, 700);
-    countUp(document.getElementById("st-cmds"), s.commands, 900);
-    var upd = document.getElementById("st-updated");
-    if (upd && s.updated) {
-      var mins = Math.max(0, Math.round((Date.now() - new Date(s.updated).getTime()) / 60000));
-      var clock = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(s.updated));
-      var lbl = document.getElementById("st-updated-label"); var tm = upd.querySelector("time");
-      if (tm && s.updated) { tm.setAttribute("datetime", s.updated); tm.textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(s.updated)); }
-      var stDot = document.getElementById("st-live-dot");
-      if (mins <= 120) { if (stDot) { stDot.classList.add("live"); } if (lbl) { lbl.textContent = "Live, updated " + (mins < 1 ? "just now" : mins + " min ago") + " from Discord (" + clock + "). Numbers as of "; } }
-      else if (lbl) { var hrs = Math.floor(mins / 60); lbl.textContent = "Last known numbers, " + hrs + (hrs === 1 ? " hr" : " hrs") + " old, as of "; }
-      var extraTimes = ["st-updated-cta", "st-updated-final"];
-      for (var et = 0; et < extraTimes.length; et++) { var etEl = document.getElementById(extraTimes[et]); if (etEl) { etEl.setAttribute("datetime", s.updated); etEl.textContent = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(s.updated)); } }
-    }
-  }
-  fetch("stats.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) { throw new Error("stats " + r.status); } return r.json(); })
-    .then(showStats)
-    .catch(function () { showStats(FALLBACK); var lblF = document.getElementById("st-updated-label"); if (lblF) { lblF.textContent = "Last known numbers as of "; } });
+var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false')});panels.forEach(function(p){p.classList.remove('active')});t.classList.add('active');t.setAttribute('aria-selected','true');document.querySelector('[data-panel="'+t.getAttribute('data-scene')+'"]').classList.add('active');});});
+var mdGrid=document.getElementById('md-grid'),mdMsg=document.getElementById('md-msg'),mdBomb=0,mdGems=0,mdOver=false;
+function mdBuild(){mdGrid.innerHTML='';mdBomb=Math.floor(Math.random()*25);mdGems=0;mdOver=false;mdMsg.textContent='Tap tiles to find gems. One tile ends the round. Play money only.';for(var i=0;i<25;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='?';b.setAttribute('aria-label','Hidden tile');b.style.cssText='aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;font-family:inherit';b.addEventListener('click',function(){if(mdOver||b.disabled)return;b.disabled=true;if(i===mdBomb){b.textContent='X';b.style.background='#f8d7d7';mdOver=true;mdMsg.textContent='Boom. Round over with '+mdGems+' gems found. In Discord, /mines pays out only if you cash out first.';}else{b.textContent='\u25C6';b.style.background='#e9f7ee';mdGems++;mdMsg.textContent=mdGems+' gems found. Cash out in Discord with /mines, or keep going here.';}});mdGrid.appendChild(b);})(i);}}
+document.getElementById('md-reset').addEventListener('click',mdBuild);mdBuild();
 
-  var nestLive = document.getElementById("nest-live-text");
-  if (nestLive && window.fetch) {
-    var nestCtl = window.AbortController ? new AbortController() : null;
-    var nestTo = nestCtl ? setTimeout(function () { nestCtl.abort(); }, 5000) : null;
-    fetch("https://discord.com/api/guilds/806134080860717066/widget.json", nestCtl ? { signal: nestCtl.signal } : {})
-      .then(function (r) { if (!r.ok) { throw new Error("widget " + r.status); } return r.json(); })
-      .then(function (d) {
-        if (nestTo) { clearTimeout(nestTo); }
-        if (d && typeof d.presence_count === "number") {
-          var nestDot = document.getElementById("nest-live-dot"); if (nestDot) { nestDot.classList.add("live"); }
-          nestLive.textContent = "Right now, " + d.presence_count + (d.presence_count === 1 ? " member is" : " members are") + " online in the Nest, and Nara is home. Come say hi.";
-        }
-      })
-      .catch(function () { if (nestTo) { clearTimeout(nestTo); } });
-  }
-
-  var greetings = {
-    en: ["English", "Hi! What should we do today?"],
-    id: ["Indonesian", "Hai! Hari ini kita ngapain?"],
-    vi: ["Vietnamese", "Xin ch\u00e0o! H\u00f4m nay b\u1ea1n mu\u1ed1n l\u00e0m g\u00ec?"],
-    es: ["Spanish", "\u00a1Hola! \u00bfQu\u00e9 hacemos hoy?"],
-    pt: ["Portuguese", "Ol\u00e1! O que vamos fazer hoje?"],
-    fr: ["French", "Salut ! Qu'est-ce qu'on fait aujourd'hui ?"],
-    de: ["German", "Hallo! Was machen wir heute?"],
-    ja: ["Japanese", "\u3053\u3093\u306b\u3061\u306f\uff01\u4eca\u65e5\u306f\u4f55\u3092\u3057\u3088\u3046\uff1f"],
-    th: ["Thai", "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35! \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49\u0e40\u0e23\u0e32\u0e08\u0e30\u0e17\u0e33\u0e2d\u0e30\u0e44\u0e23\u0e14\u0e35?"],
-    ar: ["Arabic", "\u0645\u0631\u062d\u0628\u0627\u064b! \u0645\u0627\u0630\u0627 \u0646\u0641\u0639\u0644 \u0627\u0644\u064a\u0648\u0645\u061f"],
-    tr: ["Turkish", "Merhaba! Bugün ne yapalım?"],
-    hi: ["Hindi", "नमस्ते! आज हम क्या करें?"],
-    nl: ["Dutch", "Hallo! Wat gaan we vandaag doen?"],
-    ko: ["Korean", "안녕하세요! 오늘 뭐 할까요?"],
-    ru: ["Russian", "Привет! Что будем делать сегодня?"],
-    uk: ["Ukrainian", "Привіт! Що робитимемо сьогодні?"],
-    it: ["Italian", "Ciao! Cosa facciamo oggi?"],
-    zh: ["Chinese", "你好！今天我们做什么？"],
-    pl: ["Polish", "Cześć! Co dziś robimy?"],
-  };
-  var langReply = document.getElementById("lang-reply");
-  var langChips = document.querySelectorAll("#lang-chips button");
-  function showLang(code) {
-    var g = greetings[code] || greetings.en;
-    langReply.innerHTML = '<div class="nara-msg"><span class="avatar">N</span><div class="msg-body"><div class="msg-name">Nara <span class="tag">in ' + g[0] + ' &middot; example greeting</span></div><div class="msg-text">' + g[1] + '</div></div></div>';
-    for (var j = 0; j < langChips.length; j++) {
-      langChips[j].classList.toggle("active", langChips[j].getAttribute("data-lang") === code);
-    }
-  }
-  for (var k = 0; k < langChips.length; k++) {
-    langChips[k].addEventListener("click", function () { showLang(this.getAttribute("data-lang")); });
-  }
-  showLang("en");
-
-  var cmdPanels = document.querySelectorAll("#demo .reply-box[role=\"tabpanel\"]");
-  var chips = document.querySelectorAll("#cmd-chips button");
-  function showCmd(cmd) {
-    for (var j = 0; j < chips.length; j++) {
-      var on = chips[j].getAttribute("data-cmd") === cmd;
-      chips[j].classList.toggle("active", on);
-      chips[j].setAttribute("aria-selected", on ? "true" : "false");
-      chips[j].tabIndex = on ? 0 : -1;
-    }
-    for (var k = 0; k < cmdPanels.length; k++) {
-      cmdPanels[k].hidden = cmdPanels[k].id !== "cmd-panel-" + cmd;
-    }
-  }
-  for (var m = 0; m < chips.length; m++) {
-    chips[m].addEventListener("click", function () { showCmd(this.getAttribute("data-cmd")); });
-    chips[m].addEventListener("keydown", function (ev) {
-      var idx = -1;
-      for (var q = 0; q < chips.length; q++) { if (chips[q] === this) { idx = q; } }
-      if (idx < 0) { return; }
-      var dest = -1;
-      if (ev.key === "ArrowRight") { dest = (idx + 1) % chips.length; }
-      else if (ev.key === "ArrowLeft") { dest = (idx - 1 + chips.length) % chips.length; }
-      else if (ev.key === "Home") { dest = 0; }
-      else if (ev.key === "End") { dest = chips.length - 1; }
-      if (dest >= 0 && dest !== idx) { ev.preventDefault(); chips[dest].focus(); showCmd(chips[dest].getAttribute("data-cmd")); }
-    });
-  }
-  var demoLinks = document.querySelectorAll(".cmd-demo");
-  var demoBack = document.getElementById("demo-back-link");
-  for (var n = 0; n < demoLinks.length; n++) {
-    demoLinks[n].addEventListener("click", function () {
-      showCmd(this.getAttribute("data-demo"));
-      if (!demoBack) { return; }
-      var item = this.closest ? this.closest(".cmd-item") : null;
-      var code = item ? item.querySelector("code") : null;
-      var group = this.closest ? this.closest(".cmd-group") : null;
-      var groupName = group ? group.querySelector(".cmd-t") : null;
-      if (item && code && code.id) {
-        demoBack.setAttribute("href", "#" + code.id);
-        demoBack.textContent = "Back to " + this.textContent.trim() + (groupName ? " in " + groupName.textContent.trim() : "");
-      } else {
-        demoBack.setAttribute("href", "#commands");
-        demoBack.textContent = "Back to all 55 commands";
-      }
-    });
-  }
-  showCmd("chat");
-
-  var grid = document.getElementById("mines-grid");
-  var scoreEl = document.getElementById("mines-score");
-  var msgEl = document.getElementById("mines-msg");
-  var minesSet = {};
-  var found = 0;
-  var over = false;
-  function newGame() {
-    minesSet = {};
-    found = 0;
-    over = false;
-    grid.innerHTML = "";
-    scoreEl.textContent = "Gems found: 0 / 22";
-    msgEl.textContent = "Pick a tile. Good luck.";
-    var placed = 0;
-    while (placed < 3) {
-      var r = Math.floor(Math.random() * 25);
-      if (!minesSet[r]) { minesSet[r] = true; placed++; }
-    }
-    for (var t = 0; t < 25; t++) {
-      (function (idx) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.setAttribute("aria-label", "Tile " + (idx + 1));
-        b.addEventListener("click", function () { reveal(idx, b); });
-        grid.appendChild(b);
-      })(t);
-    }
-  }
-  function reveal(idx, b) {
-    if (over || b.classList.contains("revealed")) { return; }
-    b.classList.add("revealed");
-    if (minesSet[idx]) {
-      b.classList.add("boom");
-      b.textContent = "\u25CF";
-      over = true;
-      var cells = grid.children;
-      for (var q = 0; q < cells.length; q++) {
-        var c = cells[q];
-        if (minesSet[q] && !c.classList.contains("revealed")) {
-          c.classList.add("revealed", "boom");
-          c.textContent = "\u25CF";
-        }
-      }
-      msgEl.textContent = "Boom. That was a mine. You found " + found + " gems. Tap New game to play again.";
-    } else {
-      b.classList.add("gem");
-      b.textContent = "\u25C6";
-      found++;
-      scoreEl.textContent = "Gems found: " + found + " / 22";
-      if (found === 22) {
-        over = true;
-        msgEl.textContent = "You found all 22 gems. Clean sweep. Tap New game to play again.";
-      } else {
-        msgEl.textContent = "A gem. " + (22 - found) + " left.";
-      }
-    }
-  }
-  document.getElementById("mines-reset").addEventListener("click", newGame);
-  newGame();
-
-  var galChips = document.querySelectorAll("#gal-chips button");
-  var tiles = document.querySelectorAll("#gallery .g-tile");
-  for (var g = 0; g < galChips.length; g++) {
-    galChips[g].addEventListener("click", function () {
-      var f = this.getAttribute("data-filter");
-      for (var h = 0; h < galChips.length; h++) {
-        galChips[h].classList.toggle("active", galChips[h] === this);
-      }
-      for (var h2 = 0; h2 < galChips.length; h2++) {
-        galChips[h2].setAttribute("aria-pressed", galChips[h2] === this ? "true" : "false");
-      }
-      var shown = 0, realShown = 0;
-      for (var t = 0; t < tiles.length; t++) {
-        var cat = tiles[t].getAttribute("data-cat");
-        var hide = f !== "all" && cat !== f;
-        tiles[t].classList.toggle("hidden", hide);
-        if (!hide) { shown++; if (tiles[t].classList.contains("is-real")) realShown++; }
-      }
-      var galStatus = document.getElementById("gal-status");
-      if (galStatus) {
-        var label = { image: "Images", "3d": "3D models", sound: "Sound" }[f] || f;
-        var promptShown = shown - realShown;
-        galStatus.textContent = "Showing " + shown + " of " + tiles.length + " tiles" + (f === "all" ? "" : ": " + label) + ": " + realShown + (realShown === 1 ? " real result" : " real results") + " and " + promptShown + (promptShown === 1 ? " prompt" : " prompts") + " to try.";
-      }
-    });
-  }
-  for (var c = 0; c < galChips.length; c++) {
-    var cf = galChips[c].getAttribute("data-filter");
-    var cn = 0;
-    for (var t2 = 0; t2 < tiles.length; t2++) {
-      if (cf === "all" || tiles[t2].getAttribute("data-cat") === cf) cn++;
-    }
-    var cspan = galChips[c].querySelector(".cnt");
-    if (cspan) cspan.textContent = cn;
-  }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function copyTile(tile) {
-    var cap = tile.querySelector(".cap");
-    var cmdEl = tile.querySelector(".cmd");
-    if (!cap || !cmdEl || tile.classList.contains("copied")) { return; }
-    var cmd = cmdEl.textContent.split("\u00b7")[0].trim();
-    var prompt = "";
-    for (var n = 0; n < cap.childNodes.length; n++) {
-      if (cap.childNodes[n].nodeType === 3) { prompt += cap.childNodes[n].textContent; }
-    }
-    var text = cmd + " " + prompt.trim();
-    var old = cmdEl.textContent;
-    var tagEl = tile.querySelector(".copy-tag");
-    function done() {
-      tile.classList.add("copied");
-      var copyStatus = document.getElementById("gal-copy-live");
-      if (copyStatus) { copyStatus.textContent = "Prompt copied: " + text + ". Paste it in Discord and she makes it."; }
-      cmdEl.textContent = "Copied! Paste it in Discord.";
-      if (tagEl) { tagEl.textContent = "Copied!"; }
-      setTimeout(function () { tile.classList.remove("copied"); cmdEl.textContent = old; if (tagEl) { tagEl.textContent = "Copy"; } }, 1800);
-    }
-    function failed() {
-      var copyStatus = document.getElementById("gal-copy-live");
-      if (copyStatus) { copyStatus.textContent = "Copy did not work in this browser. Copy it by hand: " + text; }
-      cmdEl.textContent = "Copy failed. Prompt is below the gallery.";
-      if (tagEl) { tagEl.textContent = "Not copied"; }
-      setTimeout(function () { cmdEl.textContent = old; if (tagEl) { tagEl.textContent = "Copy"; } }, 3600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) { done(); } else { failed(); } });
-    } else if (fallbackCopy(text)) { done(); } else { failed(); }
-  }
-  for (var k = 0; k < tiles.length; k++) {
-    tiles[k].addEventListener("click", function () { copyTile(this); });
-    tiles[k].addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); copyTile(this); }
-    });
-  }
-
-  var cmdSearch = document.getElementById("cmd-search");
-  var cmdCount = document.getElementById("cmd-count");
-  var cmdGroups = document.querySelectorAll(".cmd-group");
-  var cmdExpand = document.getElementById("cmd-expand");
-  function syncCmdExpand() {
-    if (!cmdExpand) { return; }
-    var allOpen = true;
-    var closedCount = 0;
-    for (var e = 0; e < cmdGroups.length; e++) {
-      if (cmdGroups[e].classList.contains("hidden")) { continue; }
-      if (!cmdGroups[e].open) { allOpen = false; closedCount++; }
-    }
-    cmdExpand.textContent = allOpen ? "Collapse all groups" : "Expand all groups (" + closedCount + " closed)";
-    cmdExpand.setAttribute("aria-expanded", allOpen ? "true" : "false");
-  }
-  if (cmdExpand) {
-    cmdExpand.addEventListener("click", function () {
-      var allOpen = true;
-      for (var e = 0; e < cmdGroups.length; e++) {
-        if (cmdGroups[e].classList.contains("hidden")) { continue; }
-        if (!cmdGroups[e].open) { allOpen = false; }
-      }
-      for (var e2 = 0; e2 < cmdGroups.length; e2++) {
-        if (cmdGroups[e2].classList.contains("hidden")) { continue; }
-        cmdGroups[e2].open = !allOpen;
-      }
-      syncCmdExpand();
-    });
-    for (var tg = 0; tg < cmdGroups.length; tg++) { cmdGroups[tg].addEventListener("toggle", syncCmdExpand); }
-    syncCmdExpand();
-  }
-  var cmdPrintSaved = null;
-  window.addEventListener("beforeprint", function () {
-    cmdPrintSaved = [];
-    for (var bp = 0; bp < cmdGroups.length; bp++) { cmdPrintSaved.push(cmdGroups[bp].open); cmdGroups[bp].open = true; }
-  });
-  window.addEventListener("afterprint", function () {
-    if (!cmdPrintSaved) { return; }
-    for (var ap = 0; ap < cmdGroups.length; ap++) { cmdGroups[ap].open = cmdPrintSaved[ap]; }
-    cmdPrintSaved = null;
-    syncCmdExpand();
-  });
-  function openGroupFromHash() {
-    if (!window.location.hash) { return; }
-    var target = document.getElementById(window.location.hash.slice(1));
-    if (!target) { return; }
-    if (target.classList && target.classList.contains("cmd-group")) { target.open = true; return; }
-    var group = target.closest ? target.closest(".cmd-group") : null;
-    if (group && !group.open) { group.open = true; if (target.scrollIntoView) { target.scrollIntoView({ block: "center" }); } }
-  }
-  openGroupFromHash();
-  window.addEventListener("hashchange", openGroupFromHash);
-  var cmdJump = document.querySelectorAll(".cmd-jump a");
-  var jumpCurrent = null;
-  function setJumpActive(id) {
-    jumpCurrent = id;
-    for (var a = 0; a < cmdJump.length; a++) {
-      var link = cmdJump[a];
-      var on = !!id && link.getAttribute("href") === "#" + id;
-      link.classList.toggle("active", on);
-      if (on) { link.setAttribute("aria-current", "true"); } else { link.removeAttribute("aria-current"); }
-    }
-  }
-  function onJumpObserve(entries) {
-    var last = null;
-    for (var i = 0; i < entries.length; i++) {
-      var en = entries[i];
-      if (en.isIntersecting) { last = en.target.id; }
-      else if (jumpCurrent === en.target.id && en.target.classList.contains("hidden")) { setJumpActive(null); }
-    }
-    if (last) { setJumpActive(last); }
-  }
-  if ("IntersectionObserver" in window) {
-    var jumpSpy = new IntersectionObserver(onJumpObserve, { rootMargin: "-40% 0px -55% 0px" });
-    for (var t = 0; t < cmdGroups.length; t++) { jumpSpy.observe(cmdGroups[t]); }
-  }
-  for (var j = 0; j < cmdJump.length; j++) {
-    cmdJump[j].addEventListener("click", function () {
-      var target = document.getElementById(this.getAttribute("href").slice(1));
-      if (cmdSearch && cmdSearch.value && target && target.classList.contains("hidden")) { cmdSearch.value = ""; cmdSearch.dispatchEvent(new Event("input")); }
-      if (target) { target.open = true; }
-    });
-  }
-  var cmdSavedOpen = null;
-  var cmdClear = document.getElementById("cmd-clear");
-  var cmdKey = document.querySelector(".cmd-key");
-  if (cmdClear && cmdSearch) {
-    cmdClear.addEventListener("click", function () {
-      cmdSearch.value = "";
-      cmdSearch.dispatchEvent(new Event("input"));
-      cmdSearch.focus();
-    });
-  }
-  var cmdShowAll = document.getElementById("cmd-showall");
-  if (cmdShowAll && cmdSearch) {
-    cmdShowAll.addEventListener("click", function () {
-      cmdSearch.value = "";
-      cmdSearch.dispatchEvent(new Event("input"));
-      cmdSearch.focus();
-    });
-  }
-  var cmdNoResultBtns = document.querySelectorAll("#cmd-noresult button[data-q]");
-  for (var nb = 0; nb < cmdNoResultBtns.length; nb++) {
-    cmdNoResultBtns[nb].addEventListener("click", function () {
-      cmdSearch.value = this.getAttribute("data-q");
-      cmdSearch.dispatchEvent(new Event("input"));
-      cmdSearch.focus();
-    });
-  }
-  var cmdSuggest = document.getElementById("cmd-suggest");
-  function syncSuggest() {
-    if (!cmdSuggest || !cmdSearch) { return; }
-    cmdSuggest.hidden = !(document.activeElement === cmdSearch && !cmdSearch.value);
-  }
-  if (cmdSuggest && cmdSearch) {
-    cmdSearch.addEventListener("focus", syncSuggest);
-    cmdSearch.addEventListener("blur", function () { setTimeout(syncSuggest, 150); });
-    var sugBtns = cmdSuggest.querySelectorAll("button[data-q]");
-    for (var sb = 0; sb < sugBtns.length; sb++) {
-      sugBtns[sb].addEventListener("click", function () {
-        cmdSearch.value = this.getAttribute("data-q");
-        cmdSearch.dispatchEvent(new Event("input"));
-        cmdSearch.focus();
-      });
-    }
-  }
-  function highlightCmdText(node, q) {
-    if (node.nodeType === 3) {
-      var lower = node.nodeValue.toLowerCase();
-      if (lower.indexOf(q) === -1) { return; }
-      var frag = document.createDocumentFragment();
-      var rest = node.nodeValue;
-      var pos = 0;
-      var at = lower.indexOf(q, pos);
-      while (at !== -1) {
-        frag.appendChild(document.createTextNode(rest.slice(pos, at)));
-        var mk = document.createElement("mark");
-        mk.className = "cmd-hl";
-        mk.textContent = rest.slice(at, at + q.length);
-        frag.appendChild(mk);
-        pos = at + q.length;
-        at = lower.indexOf(q, pos);
-      }
-      frag.appendChild(document.createTextNode(rest.slice(pos)));
-      node.parentNode.replaceChild(frag, node);
-    } else if (node.nodeType === 1 && node.tagName !== "MARK") {
-      var kids = [];
-      for (var n = 0; n < node.childNodes.length; n++) { kids.push(node.childNodes[n]); }
-      for (var m = 0; m < kids.length; m++) { highlightCmdText(kids[m], q); }
-    }
-  }
-  function clearCmdHl() {
-    var marks = document.querySelectorAll(".cmd-group mark.cmd-hl");
-    for (var i = 0; i < marks.length; i++) {
-      var old = marks[i];
-      old.parentNode.replaceChild(document.createTextNode(old.textContent), old);
-    }
-    var items = document.querySelectorAll(".cmd-group .cmd-item");
-    for (var j = 0; j < items.length; j++) { items[j].normalize(); }
-  }
-  if (cmdSearch) {
-    cmdSearch.addEventListener("input", function () {
-      var q = cmdSearch.value.trim().toLowerCase();
-      var cmdSyn = { picture: ["image"], pictures: ["image"], photo: ["image"], photos: ["image"], photograph: ["image"], reminder: ["remind"], reminders: ["remind"], alarm: ["remind"], alarms: ["remind"], music: ["sound"], song: ["sound"], songs: ["sound"], audio: ["voice", "sound"], drawing: ["image"], weather: ["search"], money: ["coin"] };
-      var cmdTerms = q ? [q].concat(cmdSyn[q] || []) : [];
-      function cmdTermIn(text) {
-        for (var ti = 0; ti < cmdTerms.length; ti++) { if (text.indexOf(cmdTerms[ti]) !== -1) { return cmdTerms[ti]; } }
-        return null;
-      }
-      clearCmdHl();
-      if (cmdClear) { cmdClear.hidden = !cmdSearch.value; }
-      if (cmdKey) { cmdKey.style.display = cmdSearch.value ? "none" : ""; }
-      if (cmdSuggest) { cmdSuggest.hidden = !!cmdSearch.value; }
-      if (q && cmdSavedOpen === null) {
-        cmdSavedOpen = [];
-        for (var s0 = 0; s0 < cmdGroups.length; s0++) { cmdSavedOpen.push(cmdGroups[s0].open); }
-      }
-      var shown = 0;
-      for (var d = 0; d < cmdGroups.length; d++) {
-        var g = cmdGroups[d];
-        var gMatch = q && cmdTermIn(g.querySelector("summary").textContent.toLowerCase()) !== null;
-        var codes = g.querySelectorAll("code");
-        var any = false;
-        var gShown = 0;
-        for (var c = 0; c < codes.length; c++) {
-          var item = codes[c].parentElement;
-          var matchTerm = q ? cmdTermIn(item.textContent.toLowerCase()) : null;
-          var match = !q || gMatch || matchTerm !== null;
-          item.style.display = match ? "" : "none";
-          if (match) { any = true; shown++; gShown++; if (q) { highlightCmdText(item, matchTerm || q); } }
-        }
-        var badge = g.querySelector(".cmd-n");
-        if (badge) {
-          if (!badge.getAttribute("data-total")) { badge.setAttribute("data-total", badge.textContent.trim()); }
-          badge.textContent = q ? (gShown + " of " + badge.getAttribute("data-total")) : badge.getAttribute("data-total");
-        }
-        if (q) {
-          var sumT = g.querySelector(".cmd-t");
-          if (sumT) { highlightCmdText(sumT, cmdTermIn(sumT.textContent.toLowerCase()) || q); }
-          var sumD = g.querySelector(".cmd-d");
-          if (sumD) { highlightCmdText(sumD, cmdTermIn(sumD.textContent.toLowerCase()) || q); }
-        }
-        g.classList.toggle("hidden", !any);
-        g.open = q ? any : (cmdSavedOpen ? cmdSavedOpen[d] : (d === 0));
-      }
-      if (!q) { cmdSavedOpen = null; }
-      syncCmdExpand();
-      var cmdJumpLinks = document.querySelectorAll(".cmd-jump a");
-      for (var jl = 0; jl < cmdJumpLinks.length; jl++) {
-        var jumpLink = cmdJumpLinks[jl];
-        var jumpGroup = document.getElementById(jumpLink.getAttribute("href").slice(1));
-        var jumpShow = !jumpGroup || !jumpGroup.classList.contains("hidden");
-        jumpLink.style.display = jumpShow ? "" : "none";
-        var jumpSep = jumpLink.nextSibling;
-        if (jumpSep && jumpSep.nodeType === 3) {
-          if (jumpSep._cmdOrig === undefined) { jumpSep._cmdOrig = jumpSep.textContent; }
-          jumpSep.textContent = jumpShow ? jumpSep._cmdOrig : "";
-        }
-      }
-      var cmdNoResult = document.getElementById("cmd-noresult");
-      var cmdNoMatch = !!(q && shown === 0);
-      if (cmdNoResult) { cmdNoResult.hidden = !cmdNoMatch; }
-      if (cmdExpand) { cmdExpand.hidden = cmdNoMatch; }
-      var cmdJumpNav = document.querySelector(".cmd-jump");
-      if (cmdJumpNav) { cmdJumpNav.hidden = cmdNoMatch; }
-      cmdCount.textContent = shown === 0
-        ? "No commands match \"" + cmdSearch.value.trim() + "\". Check the spelling, or try a shorter word."
-        : (q ? "Results for \"" + cmdSearch.value.trim() + "\": " + shown + " of 55 commands." : "55 commands in 6 groups. The first group is open, search or tap a group to see the rest.");
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
-        var t = ev.target;
-        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) { return; }
-        ev.preventDefault();
-        cmdSearch.focus();
-      }
-    });
-    cmdSearch.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") { cmdSearch.value = ""; cmdSearch.dispatchEvent(new Event("input")); cmdSearch.blur(); }
-    });
-    var cmdQ = null;
-    try { cmdQ = new URLSearchParams(window.location.search).get("q"); } catch (e) { cmdQ = null; }
-    if (cmdQ) { cmdSearch.value = cmdQ; cmdSearch.dispatchEvent(new Event("input")); }
-  }
-
-  var heroBubble = document.getElementById("hero-bubble");
-  if (heroBubble) {
-    var bubbleSay = ["Hi, I'm Nara!", "Hai, aku Nara!", "\u00a1Hola, soy Nara!", "\u3053\u3093\u306b\u3061\u306f\u3001\u30ca\u30e9\u3067\u3059\uff01"];
-    var bubbleIdx = 0;
-    var bubbleTimer = null;
-    var bubbleMotion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function bubbleNext() {
-      bubbleIdx = (bubbleIdx + 1) % bubbleSay.length;
-      if (bubbleMotion) {
-        heroBubble.style.opacity = 0;
-        setTimeout(function () {
-          heroBubble.textContent = bubbleSay[bubbleIdx];
-          heroBubble.style.opacity = 1;
-        }, 350);
-      } else {
-        heroBubble.textContent = bubbleSay[bubbleIdx];
-      }
-    }
-    function bubbleArm() {
-      if (bubbleTimer) { clearInterval(bubbleTimer); }
-      bubbleTimer = setInterval(function () {
-        if (document.hidden) { return; }
-        bubbleNext();
-      }, 4000);
-    }
-    heroBubble.addEventListener("click", function () { bubbleNext(); if (bubbleMotion) { bubbleArm(); } });
-    heroBubble.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bubbleNext(); if (bubbleMotion) { bubbleArm(); } }
-    });
-    if (bubbleMotion) { bubbleArm(); }
-  }
-
-  var faqQs = document.querySelectorAll(".faq-q");
-  for (var f = 0; f < faqQs.length; f++) {
-    faqQs[f].addEventListener("click", function () {
-      var item = this.parentElement;
-      var open = item.classList.toggle("open");
-      this.querySelector(".chev").textContent = open ? "\u2212" : "+";
-    });
-  }
-})();
+var cmdSearch=document.getElementById('cmd-search'),cmdStatus=document.getElementById('cmd-status'),cmdGroups=document.querySelectorAll('details.cmdcol'),cmdBtn=document.getElementById('cmd-toggle-all');
+function cmdAllOpen(){var a=true;cmdGroups.forEach(function(g){if(!g.open)a=false});return a}
+function cmdSyncBtn(){var a=cmdAllOpen();cmdBtn.textContent=a?'Hide all groups':'Show all groups';cmdBtn.setAttribute('aria-expanded',a?'true':'false')}
+cmdGroups.forEach(function(g){g.addEventListener('toggle',cmdSyncBtn)});
+cmdBtn.addEventListener('click',function(){var t=!cmdAllOpen();cmdGroups.forEach(function(g){g.open=t});cmdSyncBtn();});
+cmdSyncBtn();
+var cmdPrintSnapshot=null;
+window.addEventListener('beforeprint',function(){cmdPrintSnapshot=[];cmdGroups.forEach(function(g){var items=[];g.querySelectorAll('li').forEach(function(li){items.push(li.style.display);li.style.display=''});cmdPrintSnapshot.push({open:g.open,display:g.style.display,items:items});g.open=true;g.style.display='';});});
+window.addEventListener('afterprint',function(){if(cmdPrintSnapshot){cmdGroups.forEach(function(g,i){var snap=cmdPrintSnapshot[i];g.open=snap.open;g.style.display=snap.display;g.querySelectorAll('li').forEach(function(li,j){li.style.display=snap.items[j]});});cmdPrintSnapshot=null;cmdSyncBtn();}});
+document.querySelectorAll('.cmdindex a').forEach(function(a){a.addEventListener('click',function(){var g=document.querySelector(a.getAttribute('href'));if(g)g.open=true;});});
+function cmdOpenFromHash(){if(!location.hash)return;var g=document.getElementById(location.hash.slice(1));if(!g)return;if(g.classList.contains('cmdcol')){g.open=true;return}var d=g.closest?g.closest('details.cmdcol'):null;if(d)d.open=true;}
+cmdOpenFromHash();window.addEventListener('hashchange',cmdOpenFromHash);
+var cmdEmpty=document.getElementById('cmd-empty'),cmdEmptyQ=document.getElementById('cmd-empty-q'),cmdSuggest=document.getElementById('cmd-suggest'),cmdSnapshot=null,cmdNames=[],cmdIndexLinks=document.querySelectorAll('.cmdindex a'),cmdStatusHome=cmdStatus.textContent;
+cmdGroups.forEach(function(g){g.querySelectorAll('li code').forEach(function(c){cmdNames.push(c.textContent.replace('/',''))})});
+var cmdSyn={'reminder':'remind','reminders':'remind','picture':'image','photo':'image','draw':'image','slot':'slots','mine':'mines','alarm':'remind','weather':'search'};
+function cmdLev(a,b){var m=[];for(var i=0;i<=b.length;i++)m[i]=[i];for(var j=0;j<=a.length;j++)m[0][j]=j;for(var i2=1;i2<=b.length;i2++){for(var j2=1;j2<=a.length;j2++){m[i2][j2]=Math.min(m[i2-1][j2]+1,m[i2][j2-1]+1,m[i2-1][j2-1]+(a[j2-1]===b[i2-1]?0:1))}}return m[b.length][a.length]}
+function cmdSuggestions(q){var out=[];if(cmdSyn[q])out.push(cmdSyn[q]);if(q.length>=4){var scored=cmdNames.map(function(n){return [cmdLev(q,n),n]}).filter(function(x){return x[0]<=2}).sort(function(a,b){return a[0]-b[0]});scored.forEach(function(x){if(out.indexOf(x[1])===-1&&out.length<2)out.push(x[1])})}return out.slice(0,2)}
+function cmdReset(){cmdSearch.value='';cmdSearch.dispatchEvent(new Event('input'));cmdSearch.focus();}
+document.getElementById('cmd-clear').addEventListener('click',cmdReset);
+document.addEventListener('keydown',function(e){var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();cmdSearch.scrollIntoView({block:'center'});cmdSearch.focus();}else if(e.key==='Escape'&&document.activeElement===cmdSearch){if(cmdSearch.value){cmdReset()}else{cmdSearch.blur()}}});
+document.querySelectorAll('.cmdtrybtn').forEach(function(b){b.addEventListener('click',function(){cmdSearch.value=b.getAttribute('data-q');cmdSearch.dispatchEvent(new Event('input'));cmdSearch.focus();});});
+cmdSearch.addEventListener('input',function(){var q=cmdSearch.value.trim().toLowerCase(),shown=0;if(q&&cmdSnapshot===null){cmdSnapshot=[];cmdGroups.forEach(function(g){cmdSnapshot.push(g.open)})}cmdGroups.forEach(function(g){var items=g.querySelectorAll('li'),any=false,gh=0,gs=g.querySelector('summary'),ghdr=!q||(gs&&gs.childNodes[0].textContent.toLowerCase().indexOf(q)>-1);items.forEach(function(li){var hit=!q||ghdr||li.textContent.toLowerCase().indexOf(q)>-1;li.style.display=hit?'':'none';if(hit){any=true;shown++;gh++}});g.setAttribute('data-hits',gh);g.setAttribute('data-total',items.length);g.style.display=(!q||any)?'':'none';if(q){g.open=any}else if(cmdSnapshot){g.open=cmdSnapshot[[].indexOf.call(cmdGroups,g)]}else{g.open=(g===cmdGroups[0])}});if(!q)cmdSnapshot=null;cmdIndexLinks.forEach(function(a){var g=document.querySelector(a.getAttribute('href'));if(!a.getAttribute('data-home'))a.setAttribute('data-home',a.textContent);a.style.display=(g&&g.style.display==='none')?'none':'';a.textContent=q?(a.getAttribute('data-home').replace(/ \(\d+\)$/,'')+' ('+g.getAttribute('data-hits')+' of '+g.getAttribute('data-total')+')'):a.getAttribute('data-home')});cmdStatus.textContent=q?('Results: '+shown+' of 56 commands'):cmdStatusHome;cmdSyncBtn();if(q&&shown===0){cmdEmptyQ.textContent=cmdSearch.value.trim();cmdSuggest.innerHTML='';cmdSuggestions(q).forEach(function(term){var b=document.createElement('button');b.type='button';b.textContent='Did you mean /'+term+'?';b.addEventListener('click',function(){cmdSearch.value=term;cmdSearch.dispatchEvent(new Event('input'));cmdSearch.focus()});cmdSuggest.appendChild(b);cmdSuggest.appendChild(document.createTextNode(' '))});cmdEmpty.hidden=false}else{cmdEmpty.hidden=true}});
+</script>
+<script>
+fetch('stats.json').then(function(r){if(!r.ok)throw new Error('stats');return r.json()}).then(function(d){var nf=new Intl.NumberFormat('en-US');function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v}set('st-servers',nf.format(d.servers));set('st-members',nf.format(d.members));set('st-mid-servers',nf.format(d.servers));set('st-mid-members',nf.format(d.members));set('st-price-servers',nf.format(d.servers));set('st-price-members',nf.format(d.members));set('st-fin-servers',nf.format(d.servers));set('st-fin-members',nf.format(d.members));set('st-langs',nf.format(d.languages));set('st-cmds',nf.format(d.commands));set('st-final-line',nf.format(d.servers)+' servers, '+nf.format(d.members)+' members, '+nf.format(d.languages)+' languages, '+nf.format(d.commands)+' commands');var when=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZoneName:'short'}).format(new Date(d.updated));set('st-when-hero',when);set('st-when-mid',when);set('st-when-price',when);set('st-when-fin',when);set('st-when-final',when)}).catch(function(){['st-when-hero','st-when-mid','st-when-price','st-when-fin','st-when-final'].forEach(function(id){var e=document.getElementById(id);if(e&&e.textContent.indexOf('last saved')===-1)e.textContent=e.textContent+' (last saved numbers)'})});
 </script>
 </body>
 </html>
