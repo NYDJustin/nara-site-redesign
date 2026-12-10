@@ -69,7 +69,8 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <h3>Chapter 2: Remember, under your rules</h3>
 <p>Here is exactly how memory works, in one worked example. This is an invented example, not a real note:</p>
 <p class="say">You say: Remember that my exam is on Friday. She saves one short note: Exam on Friday. On Thursday you ask: What is tomorrow? She answers with your exam, because the note is still there, until you delete it.</p>
-<p>Your controls, all in one place: <a href="#cmd-memory">/memory</a> to see what she holds, <a href="#cmd-note">/note</a> to add a note, <a href="#cmd-fix">/fix</a> to correct one, <a href="#cmd-forget">/forget</a> to delete one, <a href="#cmd-reset">/reset</a> to clear everything, <a href="#cmd-setnotes">/setnotes</a> to replace all your notes in one go, and <a href="#cmd-privacy">/privacy</a> to turn on privacy mode, with the full rules in the <a href="privacy.html">Privacy Policy</a>. Each name jumps to its full entry in the reference list below. Things she learns in your DMs are never shown or used in any server or group chat. Ever.</p>
+<p>Your controls, all in one place: <a href="#cmd-memory">/memory</a> to see what she holds, <a href="#cmd-note">/note</a> to add a note, <a href="#cmd-fix">/fix</a> to correct one, <a href="#cmd-forget">/forget</a> to delete one, <a href="#cmd-reset">/reset</a> to clear everything, <a href="#cmd-setnotes">/setnotes</a> to replace all your notes in one go, and <a href="#cmd-privacy">/privacy</a> to turn on privacy mode, with the full rules in the <a href="privacy.html">Privacy Policy</a>. Each name jumps to its full entry in the reference list below.</p>
+<p>Things she learns in your DMs are never shown or used in any server or group chat. Ever.</p>
 </div>
 
 <div class="chapter" id="chapter-make">
@@ -193,7 +194,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <footer><div class="wrap"><p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p><p>Nara, a free AI companion for Discord.</p></div></footer>
 <script>
 var input=document.getElementById('cmd-search'),list=document.getElementById('cmd-list'),count=document.getElementById('cmd-count'),empty=document.getElementById('cmd-empty'),clear=document.getElementById('cmd-clear');
-function filterCommands(){var q=input.value.toLowerCase(),n=0;Array.prototype.forEach.call(list.children,function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)>-1;li.style.display=hit?'':'none';if(hit)n++;});count.textContent='Showing '+n+' of 56 commands';if(empty){empty.hidden=n!==0;}}
+function filterCommands(){var q=input.value.toLowerCase(),n=0;Array.prototype.forEach.call(list.children,function(li){var code=li.querySelector('code'),desc=li.querySelector('span');var hit=!q||((li.dataset.search||'')+' '+(code?code.textContent:'')+' '+(desc?desc.textContent:'')).toLowerCase().indexOf(q)>-1;li.style.display=hit?'':'none';if(hit)n++;});count.textContent='Showing '+n+' of 56 commands';if(empty){empty.hidden=n!==0;}}
 if(input){input.addEventListener('input',filterCommands);if(clear){clear.addEventListener('click',function(){input.value='';filterCommands();input.focus();});}}
 </script>
 </body>
