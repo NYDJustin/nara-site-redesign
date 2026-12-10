@@ -25,7 +25,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 .stop{border-top:4px solid var(--gold);margin-top:30px;padding-top:22px;text-align:center}
 .refnote{color:var(--mut);text-align:center}
 #cmd-list{columns:2;list-style:none;padding:0}#cmd-list li{break-inside:avoid;padding:4px 0;scroll-margin-top:12px}
-#cmd-list li:target{background:#fff3c4;box-shadow:inset 3px 0 0 var(--gold);padding-left:6px}
+#cmd-list li:target{background:#fff3c4;box-shadow:inset 3px 0 0 var(--gold);outline:2px solid var(--gold);outline-offset:-2px}#cmd-list li:target code{font-weight:800}
 footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 @media(max-width:640px){#cmd-list{columns:1}h1{font-size:27px}}
 </style>
@@ -116,7 +116,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 
 <section id="commands">
 <h2>Reference: all 56 commands, in one list.</h2>
-<p class="refnote">You can stop here. This list is here for looking things up, not for reading top to bottom.</p>
+<p class="refnote">You can stop here. This list is here for looking things up, not for reading top to bottom. Following a link to a command clears any search filter first, so the linked command is always shown and highlighted.</p>
 <search><p><label>Search commands <input id="cmd-search" type="search" placeholder="Search commands, try: voice"></label></p>
 <p id="cmd-count" role="status" aria-live="polite">Showing 56 of 56 commands</p>
 <p id="cmd-empty" hidden>No commands match that search. <button type="button" id="cmd-clear">Clear the search</button> to see all 56 commands again.</p></search>
@@ -195,7 +195,8 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <script>
 var input=document.getElementById('cmd-search'),list=document.getElementById('cmd-list'),count=document.getElementById('cmd-count'),empty=document.getElementById('cmd-empty'),clear=document.getElementById('cmd-clear');
 function filterCommands(){var q=input.value.toLowerCase(),n=0;Array.prototype.forEach.call(list.children,function(li){var code=li.querySelector('code'),desc=li.querySelector('span');var hit=!q||((li.dataset.search||'')+' '+(code?code.textContent:'')+' '+(desc?desc.textContent:'')).toLowerCase().indexOf(q)>-1;li.style.display=hit?'':'none';if(hit)n++;});count.textContent='Showing '+n+' of 56 commands';if(empty){empty.hidden=n!==0;}}
-if(input){input.addEventListener('input',filterCommands);if(clear){clear.addEventListener('click',function(){input.value='';filterCommands();input.focus();});}}
+function revealCmd(){var h=window.location.hash;if(h.indexOf('#cmd-')!==0){return;}var el=document.querySelector(h);if(!el||!list.contains(el)){return;}if(input.value){input.value='';filterCommands();}el.scrollIntoView();}
+if(input){input.addEventListener('input',filterCommands);if(clear){clear.addEventListener('click',function(){input.value='';filterCommands();input.focus();});}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="#cmd-"]'):null;if(!a){return;}var href=a.getAttribute('href');if(input.value){input.value='';filterCommands();}if(window.location.hash===href){var el=document.querySelector(href);if(el){el.scrollIntoView();}}});window.addEventListener('hashchange',revealCmd);revealCmd();}
 </script>
 </body>
 </html>
