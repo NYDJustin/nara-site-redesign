@@ -63,6 +63,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <p>Write in any of 19 languages and Nara answers in that language. No commands to memorise: plain chat is the interface, and slash commands are there when you want them.</p>
 <p class="say">Say this first: What is the weather in Miami?</p>
 <p>She searches the live web for answers, holds a conversation, and keeps the thread of what you were talking about.</p>
+<p>Your starting controls, all in one place: <a href="#cmd-tour">/tour</a> to take the quick intro tour and set your language, <a href="#cmd-help">/help</a> to see everything she can do, <a href="#cmd-introduce">/introduce</a> to ask her to introduce herself to the server, <a href="#cmd-profile">/profile</a> to see your profile card, <a href="#cmd-language">/language</a> to switch the language she answers in, <a href="#cmd-translate">/translate</a> to translate text, and <a href="#cmd-timezone">/timezone</a> to set your timezone so her times match yours. Each name jumps to its full entry in the reference list below.</p>
 </div>
 
 <div class="chapter" id="chapter-remember">
@@ -75,7 +76,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 
 <div class="chapter" id="chapter-make">
 <h3>Chapter 3: Make things, and send her to do things</h3>
-<p>Ask for an image, a voice note, a sound, a story, or a 3D model, and play games in chat, including Mines, trivia, hangman and wordchain. She also runs game nights and casino games with play money only.</p>
+<p>Ask for an <a href="#cmd-image">image</a>, a <a href="#cmd-voice">voice note</a>, a <a href="#cmd-sfx">sound</a>, a <a href="#cmd-story">story</a>, or a <a href="#cmd-3dmodel">3D model</a>, and play games in chat, including <a href="#cmd-mines">Mines</a>, <a href="#cmd-trivia">trivia</a>, <a href="#cmd-hangman">hangman</a> and <a href="#cmd-wordchain">wordchain</a>. She also runs game nights and casino games with play money only. Each name jumps to its full entry in the reference list below.</p>
 <p class="say">Say this first: Make an image of a cat astronaut.</p>
 <p>Hands: ask her to open a web page and she drives it step by step while you watch a live screen, steer her from chat, or stop her at any time. One session at a time, up to 40 steps or 10 minutes.</p>
 </div>
@@ -122,13 +123,13 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <p id="cmd-empty" hidden>No commands match that search. <button type="button" id="cmd-clear">Clear the search</button> to see all 56 commands again.</p></search>
 <ul id="cmd-list">
 
-      <li class="cmd" id="cmd-help" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span></li>
-      <li class="cmd" id="cmd-tour" data-search="/tour take the quick intro tour and set your language."><code>/tour</code> <span>Take the quick intro tour and set your language.</span></li>
-      <li class="cmd" id="cmd-introduce" data-search="/introduce ask her to introduce herself to the server."><code>/introduce</code> <span>Ask her to introduce herself to the server.</span></li>
-      <li class="cmd" id="cmd-profile" data-search="/profile see your profile card, level, streak, and badges."><code>/profile</code> <span>See your profile card, level, streak, and badges.</span></li>
-      <li class="cmd" id="cmd-language" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span></li>
-      <li class="cmd" id="cmd-translate" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span></li>
-      <li class="cmd" id="cmd-timezone" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span></li>
+      <li class="cmd" id="cmd-help" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /help">Back to Chapter 1</a></li>
+      <li class="cmd" id="cmd-tour" data-search="/tour take the quick intro tour and set your language."><code>/tour</code> <span>Take the quick intro tour and set your language.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /tour">Back to Chapter 1</a></li>
+      <li class="cmd" id="cmd-introduce" data-search="/introduce ask her to introduce herself to the server."><code>/introduce</code> <span>Ask her to introduce herself to the server.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /introduce">Back to Chapter 1</a></li>
+      <li class="cmd" id="cmd-profile" data-search="/profile see your profile card, level, streak, and badges."><code>/profile</code> <span>See your profile card, level, streak, and badges.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /profile">Back to Chapter 1</a></li>
+      <li class="cmd" id="cmd-language" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /language">Back to Chapter 1</a></li>
+      <li class="cmd" id="cmd-translate" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /translate">Back to Chapter 1</a></li>
+      <li class="cmd" id="cmd-timezone" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /timezone">Back to Chapter 1</a></li>
       <li class="cmd" id="cmd-memory" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /memory">Back to Chapter 2</a></li>
       <li class="cmd" id="cmd-note" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /note">Back to Chapter 2</a></li>
       <li class="cmd" id="cmd-fix" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /fix">Back to Chapter 2</a></li>
@@ -136,10 +137,10 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-reset" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /reset">Back to Chapter 2</a></li>
       <li class="cmd" id="cmd-setnotes" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /setnotes">Back to Chapter 2</a></li>
       <li class="cmd" id="cmd-privacy" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /privacy">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-image" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span></li>
-      <li class="cmd" id="cmd-3dmodel" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span></li>
-      <li class="cmd" id="cmd-sfx" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span></li>
-      <li class="cmd" id="cmd-voice" data-search="/voice hear her answer in a voice note."><code>/voice</code> <span>Hear her answer in a voice note.</span></li>
+      <li class="cmd" id="cmd-image" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /image">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-3dmodel" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /3dmodel">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-sfx" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /sfx">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-voice" data-search="/voice hear her answer in a voice note."><code>/voice</code> <span>Hear her answer in a voice note.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /voice">Back to Chapter 3</a></li>
       <li class="cmd" id="cmd-codeart" data-search="/codeart ask her to draw by writing a tiny program."><code>/codeart</code> <span>Ask her to draw by writing a tiny program.</span></li>
       <li class="cmd" id="cmd-library" data-search="/library open your library of saved creations."><code>/library</code> <span>Open your library of saved creations.</span></li>
       <li class="cmd" id="cmd-search-entry" data-search="/search search the live web, answered in short."><code>/search</code> <span>Search the live web, answered in short.</span></li>
@@ -147,9 +148,9 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-watch" data-search="/watch watch a topic, she dms you when news appears."><code>/watch</code> <span>Watch a topic, she DMs you when news appears.</span></li>
       <li class="cmd" id="cmd-remind" data-search="/remind set a timer, or list and cancel yours."><code>/remind</code> <span>Set a timer, or list and cancel yours.</span></li>
       <li class="cmd" id="cmd-schedule" data-search="/schedule set a daily or weekly recurring reminder."><code>/schedule</code> <span>Set a daily or weekly recurring reminder.</span></li>
-      <li class="cmd" id="cmd-hangman" data-search="/hangman guess her word letter by letter before the hearts run out."><code>/hangman</code> <span>Guess her word letter by letter before the hearts run out.</span></li>
-      <li class="cmd" id="cmd-trivia" data-search="/trivia a quick quiz in your language, answer with the buttons."><code>/trivia</code> <span>A quick quiz in your language, answer with the buttons.</span></li>
-      <li class="cmd" id="cmd-wordchain" data-search="/wordchain play a word chain game, right in chat."><code>/wordchain</code> <span>Play a word chain game, right in chat.</span></li>
+      <li class="cmd" id="cmd-hangman" data-search="/hangman guess her word letter by letter before the hearts run out."><code>/hangman</code> <span>Guess her word letter by letter before the hearts run out.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /hangman">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-trivia" data-search="/trivia a quick quiz in your language, answer with the buttons."><code>/trivia</code> <span>A quick quiz in your language, answer with the buttons.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /trivia">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-wordchain" data-search="/wordchain play a word chain game, right in chat."><code>/wordchain</code> <span>Play a word chain game, right in chat.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /wordchain">Back to Chapter 3</a></li>
       <li class="cmd" id="cmd-emojiguess" data-search="/emojiguess decode a thing she turned into emoji."><code>/emojiguess</code> <span>Decode a thing she turned into emoji.</span></li>
       <li class="cmd" id="cmd-picguess" data-search="/picguess guess the picture she drew, with the buttons."><code>/picguess</code> <span>Guess the picture she drew, with the buttons.</span></li>
       <li class="cmd" id="cmd-oddone" data-search="/oddone spot the one thing that does not belong."><code>/oddone</code> <span>Spot the one thing that does not belong.</span></li>
@@ -159,7 +160,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-mystery" data-search="/mystery solve a detective case with 3 suspects and gather clues."><code>/mystery</code> <span>Solve a detective case with 3 suspects and gather clues.</span></li>
       <li class="cmd" id="cmd-lie" data-search="/lie guess the planted lie among three claims."><code>/lie</code> <span>Guess the planted lie among three claims.</span></li>
       <li class="cmd" id="cmd-adventure" data-search="/adventure pick your path through a story she writes, up to 20 scenes."><code>/adventure</code> <span>Pick your path through a story she writes, up to 20 scenes.</span></li>
-      <li class="cmd" id="cmd-story" data-search="/story write a story together, up to 24 turns, export it anytime."><code>/story</code> <span>Write a story together, up to 24 turns, export it anytime.</span></li>
+      <li class="cmd" id="cmd-story" data-search="/story write a story together, up to 24 turns, export it anytime."><code>/story</code> <span>Write a story together, up to 24 turns, export it anytime.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /story">Back to Chapter 3</a></li>
       <li class="cmd" id="cmd-storyweave" data-search="/storyweave steer a story together with votes and twists, 5 rounds."><code>/storyweave</code> <span>Steer a story together with votes and twists, 5 rounds.</span></li>
       <li class="cmd" id="cmd-never" data-search="/never answer i have or never to her prompts."><code>/never</code> <span>Answer I Have or Never to her prompts.</span></li>
       <li class="cmd" id="cmd-tod" data-search="/tod truth or dare, she invents the question or the dare."><code>/tod</code> <span>Truth or dare, she invents the question or the dare.</span></li>
@@ -170,7 +171,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-blackjack" data-search="/blackjack play blackjack against her, beat the dealer."><code>/blackjack</code> <span>Play blackjack against her, beat the dealer.</span></li>
       <li class="cmd" id="cmd-bluff" data-search="/bluff play a 1v1 poker mini against her."><code>/bluff</code> <span>Play a 1v1 poker mini against her.</span></li>
       <li class="cmd" id="cmd-bet" data-search="/bet stake coins on an absurd bet, 10 to 500."><code>/bet</code> <span>Stake coins on an absurd bet, 10 to 500.</span></li>
-      <li class="cmd" id="cmd-mines" data-search="/mines play mines, right in chat."><code>/mines</code> <span>Play Mines, right in chat.</span></li>
+      <li class="cmd" id="cmd-mines" data-search="/mines play mines, right in chat."><code>/mines</code> <span>Play Mines, right in chat.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /mines">Back to Chapter 3</a></li>
       <li class="cmd" id="cmd-moonstone" data-search="/moonstone moonstones: the supporter balance that raises your daily limits."><code>/moonstone</code> <span>Moonstones: the supporter balance that raises your daily limits.</span></li>
       <li class="cmd" id="cmd-leaderboard" data-search="/leaderboard see the game and casino leaderboards."><code>/leaderboard</code> <span>See the game and casino leaderboards.</span></li>
       <li class="cmd" id="cmd-premium" data-search="/premium higher daily limits, priority brain, bigger memory."><code>/premium</code> <span>Higher daily limits, priority brain, bigger memory.</span></li>
