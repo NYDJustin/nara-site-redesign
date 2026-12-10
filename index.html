@@ -69,7 +69,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <h3>Chapter 2: Remember, under your rules</h3>
 <p>Here is exactly how memory works, in one worked example. This is an invented example, not a real note:</p>
 <p class="say">You say: Remember that my exam is on Friday. She saves one short note: Exam on Friday. On Thursday you ask: What is tomorrow? She answers with your exam, because the note is still there, until you delete it.</p>
-<p>Your controls, all in one place: <a href="#cmd-memory">/memory</a> to see what she holds, <a href="#cmd-note">/note</a> to add a note, <a href="#cmd-fix">/fix</a> to correct one, <a href="#cmd-forget">/forget</a> to delete one, <a href="#cmd-reset">/reset</a> to clear everything, and <a href="#cmd-privacy">/privacy</a> to turn on privacy mode, with the full rules in the <a href="privacy.html">Privacy Policy</a>. Each name jumps to its full entry in the reference list below. Things she learns in your DMs are never shown or used in any server or group chat. Ever.</p>
+<p>Your controls, all in one place: <a href="#cmd-memory">/memory</a> to see what she holds, <a href="#cmd-note">/note</a> to add a note, <a href="#cmd-fix">/fix</a> to correct one, <a href="#cmd-forget">/forget</a> to delete one, <a href="#cmd-reset">/reset</a> to clear everything, <a href="#cmd-setnotes">/setnotes</a> to replace all your notes in one go, and <a href="#cmd-privacy">/privacy</a> to turn on privacy mode, with the full rules in the <a href="privacy.html">Privacy Policy</a>. Each name jumps to its full entry in the reference list below. Things she learns in your DMs are never shown or used in any server or group chat. Ever.</p>
 </div>
 
 <div class="chapter" id="chapter-make">
@@ -116,8 +116,9 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <section id="commands">
 <h2>Reference: all 56 commands, in one list.</h2>
 <p class="refnote">You can stop here. This list is here for looking things up, not for reading top to bottom.</p>
-<p><label>Search commands <input id="cmd-search" type="search" placeholder="Search commands, try: voice"></label></p>
-<p id="cmd-count">Showing 56 of 56 commands</p>
+<search><p><label>Search commands <input id="cmd-search" type="search" placeholder="Search commands, try: voice"></label></p>
+<p id="cmd-count" role="status" aria-live="polite">Showing 56 of 56 commands</p>
+<p id="cmd-empty" hidden>No commands match that search. <button type="button" id="cmd-clear">Clear the search</button> to see all 56 commands again.</p></search>
 <ul id="cmd-list">
 
       <li class="cmd" id="cmd-help" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span></li>
@@ -127,13 +128,13 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-language" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span></li>
       <li class="cmd" id="cmd-translate" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span></li>
       <li class="cmd" id="cmd-timezone" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span></li>
-      <li class="cmd" id="cmd-memory" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-note" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-fix" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-forget" data-search="/forget pick a note and delete it."><code>/forget</code> <span>Pick a note and delete it.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-reset" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-setnotes" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span></li>
-      <li class="cmd" id="cmd-privacy" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-memory" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /memory">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-note" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /note">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-fix" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /fix">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-forget" data-search="/forget pick a note and delete it."><code>/forget</code> <span>Pick a note and delete it.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /forget">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-reset" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /reset">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-setnotes" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /setnotes">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-privacy" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /privacy">Back to Chapter 2</a></li>
       <li class="cmd" id="cmd-image" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span></li>
       <li class="cmd" id="cmd-3dmodel" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span></li>
       <li class="cmd" id="cmd-sfx" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span></li>
@@ -190,8 +191,9 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 </main>
 <footer><div class="wrap"><p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p><p>Nara, a free AI companion for Discord.</p></div></footer>
 <script>
-var input=document.getElementById('cmd-search'),list=document.getElementById('cmd-list'),count=document.getElementById('cmd-count');
-if(input){input.addEventListener('input',function(){var q=input.value.toLowerCase(),n=0;Array.prototype.forEach.call(list.children,function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)>-1;li.style.display=hit?'':'none';if(hit)n++;});count.textContent='Showing '+n+' of 56 commands';});}
+var input=document.getElementById('cmd-search'),list=document.getElementById('cmd-list'),count=document.getElementById('cmd-count'),empty=document.getElementById('cmd-empty'),clear=document.getElementById('cmd-clear');
+function filterCommands(){var q=input.value.toLowerCase(),n=0;Array.prototype.forEach.call(list.children,function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)>-1;li.style.display=hit?'':'none';if(hit)n++;});count.textContent='Showing '+n+' of 56 commands';if(empty){empty.hidden=n!==0;}}
+if(input){input.addEventListener('input',filterCommands);if(clear){clear.addEventListener('click',function(){input.value='';filterCommands();input.focus();});}}
 </script>
 </body>
 </html>
