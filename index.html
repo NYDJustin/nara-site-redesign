@@ -24,7 +24,8 @@ table{width:100%;border-collapse:collapse;background:var(--card)}th,td{border:1p
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px}
 .stop{border-top:4px solid var(--gold);margin-top:30px;padding-top:22px;text-align:center}
 .refnote{color:var(--mut);text-align:center}
-#cmd-list{columns:2;list-style:none;padding:0}#cmd-list li{break-inside:avoid;padding:4px 0}
+#cmd-list{columns:2;list-style:none;padding:0}#cmd-list li{break-inside:avoid;padding:4px 0;scroll-margin-top:12px}
+#cmd-list li:target{background:#fff3c4;box-shadow:inset 3px 0 0 var(--gold);padding-left:6px}
 footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 @media(max-width:640px){#cmd-list{columns:1}h1{font-size:27px}}
 </style>
@@ -68,7 +69,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <h3>Chapter 2: Remember, under your rules</h3>
 <p>Here is exactly how memory works, in one worked example. This is an invented example, not a real note:</p>
 <p class="say">You say: Remember that my exam is on Friday. She saves one short note: Exam on Friday. On Thursday you ask: What is tomorrow? She answers with your exam, because the note is still there, until you delete it.</p>
-<p>Your controls, all in one place: /memory to see what she holds, /note to add a note, /fix to correct one, /forget to delete one, /reset to clear everything, and /privacy to read the full rules. Things she learns in your DMs are never shown or used in any server or group chat. Ever.</p>
+<p>Your controls, all in one place: <a href="#cmd-memory">/memory</a> to see what she holds, <a href="#cmd-note">/note</a> to add a note, <a href="#cmd-fix">/fix</a> to correct one, <a href="#cmd-forget">/forget</a> to delete one, <a href="#cmd-reset">/reset</a> to clear everything, and <a href="#cmd-privacy">/privacy</a> to turn on privacy mode, with the full rules in the <a href="privacy.html">Privacy Policy</a>. Each name jumps to its full entry in the reference list below. Things she learns in your DMs are never shown or used in any server or group chat. Ever.</p>
 </div>
 
 <div class="chapter" id="chapter-make">
@@ -118,62 +119,62 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <p id="cmd-count">Showing 56 of 56 commands</p>
 <ul id="cmd-list">
 
-      <li class="cmd" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span></li>
-      <li class="cmd" data-search="/tour take the quick intro tour and set your language."><code>/tour</code> <span>Take the quick intro tour and set your language.</span></li>
-      <li class="cmd" data-search="/introduce ask her to introduce herself to the server."><code>/introduce</code> <span>Ask her to introduce herself to the server.</span></li>
-      <li class="cmd" data-search="/profile see your profile card, level, streak, and badges."><code>/profile</code> <span>See your profile card, level, streak, and badges.</span></li>
-      <li class="cmd" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span></li>
-      <li class="cmd" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span></li>
-      <li class="cmd" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span></li>
-      <li class="cmd" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span></li>
-      <li class="cmd" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span></li>
-      <li class="cmd" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span></li>
-      <li class="cmd" data-search="/forget pick a note and delete it."><code>/forget</code> <span>Pick a note and delete it.</span></li>
-      <li class="cmd" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span></li>
-      <li class="cmd" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span></li>
-      <li class="cmd" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span></li>
-      <li class="cmd" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span></li>
-      <li class="cmd" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span></li>
-      <li class="cmd" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span></li>
-      <li class="cmd" data-search="/voice hear her answer in a voice note."><code>/voice</code> <span>Hear her answer in a voice note.</span></li>
-      <li class="cmd" data-search="/codeart ask her to draw by writing a tiny program."><code>/codeart</code> <span>Ask her to draw by writing a tiny program.</span></li>
-      <li class="cmd" data-search="/library open your library of saved creations."><code>/library</code> <span>Open your library of saved creations.</span></li>
-      <li class="cmd" data-search="/search search the live web, answered in short."><code>/search</code> <span>Search the live web, answered in short.</span></li>
-      <li class="cmd" data-search="/task give her a background research task, or check its status."><code>/task</code> <span>Give her a background research task, or check its status.</span></li>
-      <li class="cmd" data-search="/watch watch a topic, she dms you when news appears."><code>/watch</code> <span>Watch a topic, she DMs you when news appears.</span></li>
-      <li class="cmd" data-search="/remind set a timer, or list and cancel yours."><code>/remind</code> <span>Set a timer, or list and cancel yours.</span></li>
-      <li class="cmd" data-search="/schedule set a daily or weekly recurring reminder."><code>/schedule</code> <span>Set a daily or weekly recurring reminder.</span></li>
-      <li class="cmd" data-search="/hangman guess her word letter by letter before the hearts run out."><code>/hangman</code> <span>Guess her word letter by letter before the hearts run out.</span></li>
-      <li class="cmd" data-search="/trivia a quick quiz in your language, answer with the buttons."><code>/trivia</code> <span>A quick quiz in your language, answer with the buttons.</span></li>
-      <li class="cmd" data-search="/wordchain play a word chain game, right in chat."><code>/wordchain</code> <span>Play a word chain game, right in chat.</span></li>
-      <li class="cmd" data-search="/emojiguess decode a thing she turned into emoji."><code>/emojiguess</code> <span>Decode a thing she turned into emoji.</span></li>
-      <li class="cmd" data-search="/picguess guess the picture she drew, with the buttons."><code>/picguess</code> <span>Guess the picture she drew, with the buttons.</span></li>
-      <li class="cmd" data-search="/oddone spot the one thing that does not belong."><code>/oddone</code> <span>Spot the one thing that does not belong.</span></li>
-      <li class="cmd" data-search="/guessme ask yes or no questions and guess what she is thinking of."><code>/guessme</code> <span>Ask yes or no questions and guess what she is thinking of.</span></li>
-      <li class="cmd" data-search="/twentyq think of something, she guesses it in 20 questions."><code>/twentyq</code> <span>Think of something, she guesses it in 20 questions.</span></li>
-      <li class="cmd" data-search="/riddle solve an original riddle she made up in your language."><code>/riddle</code> <span>Solve an original riddle she made up in your language.</span></li>
-      <li class="cmd" data-search="/mystery solve a detective case with 3 suspects and gather clues."><code>/mystery</code> <span>Solve a detective case with 3 suspects and gather clues.</span></li>
-      <li class="cmd" data-search="/lie guess the planted lie among three claims."><code>/lie</code> <span>Guess the planted lie among three claims.</span></li>
-      <li class="cmd" data-search="/adventure pick your path through a story she writes, up to 20 scenes."><code>/adventure</code> <span>Pick your path through a story she writes, up to 20 scenes.</span></li>
-      <li class="cmd" data-search="/story write a story together, up to 24 turns, export it anytime."><code>/story</code> <span>Write a story together, up to 24 turns, export it anytime.</span></li>
-      <li class="cmd" data-search="/storyweave steer a story together with votes and twists, 5 rounds."><code>/storyweave</code> <span>Steer a story together with votes and twists, 5 rounds.</span></li>
-      <li class="cmd" data-search="/never answer i have or never to her prompts."><code>/never</code> <span>Answer I Have or Never to her prompts.</span></li>
-      <li class="cmd" data-search="/tod truth or dare, she invents the question or the dare."><code>/tod</code> <span>Truth or dare, she invents the question or the dare.</span></li>
-      <li class="cmd" data-search="/wyr vote a or b on a dilemma she invented."><code>/wyr</code> <span>Vote A or B on a dilemma she invented.</span></li>
-      <li class="cmd" data-search="/play build a tiny playable game from your idea, then play it."><code>/play</code> <span>Build a tiny playable game from your idea, then play it.</span></li>
-      <li class="cmd" data-search="/casino open the casino hub: wallet, daily coins, and games."><code>/casino</code> <span>Open the casino hub: wallet, daily coins, and games.</span></li>
-      <li class="cmd" data-search="/slots spin three reels, three diamonds hit the jackpot."><code>/slots</code> <span>Spin three reels, three diamonds hit the jackpot.</span></li>
-      <li class="cmd" data-search="/blackjack play blackjack against her, beat the dealer."><code>/blackjack</code> <span>Play blackjack against her, beat the dealer.</span></li>
-      <li class="cmd" data-search="/bluff play a 1v1 poker mini against her."><code>/bluff</code> <span>Play a 1v1 poker mini against her.</span></li>
-      <li class="cmd" data-search="/bet stake coins on an absurd bet, 10 to 500."><code>/bet</code> <span>Stake coins on an absurd bet, 10 to 500.</span></li>
-      <li class="cmd" data-search="/mines play mines, right in chat."><code>/mines</code> <span>Play Mines, right in chat.</span></li>
-      <li class="cmd" data-search="/moonstone moonstones: the supporter balance that raises your daily limits."><code>/moonstone</code> <span>Moonstones: the supporter balance that raises your daily limits.</span></li>
-      <li class="cmd" data-search="/leaderboard see the game and casino leaderboards."><code>/leaderboard</code> <span>See the game and casino leaderboards.</span></li>
-      <li class="cmd" data-search="/premium higher daily limits, priority brain, bigger memory."><code>/premium</code> <span>Higher daily limits, priority brain, bigger memory.</span></li>
-      <li class="cmd" data-search="/debate debate her, she invents the topic and judges."><code>/debate</code> <span>Debate her, she invents the topic and judges.</span></li>
-      <li class="cmd" data-search="/poll start a quick poll, vote with emoji."><code>/poll</code> <span>Start a quick poll, vote with emoji.</span></li>
-      <li class="cmd" data-search="/pollclose close the active poll and show results."><code>/pollclose</code> <span>Close the active poll and show results.</span></li>
-      <li class="cmd" data-search="/feedback send feedback to her developer."><code>/feedback</code> <span>Send feedback to her developer.</span></li>
+      <li class="cmd" id="cmd-help" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span></li>
+      <li class="cmd" id="cmd-tour" data-search="/tour take the quick intro tour and set your language."><code>/tour</code> <span>Take the quick intro tour and set your language.</span></li>
+      <li class="cmd" id="cmd-introduce" data-search="/introduce ask her to introduce herself to the server."><code>/introduce</code> <span>Ask her to introduce herself to the server.</span></li>
+      <li class="cmd" id="cmd-profile" data-search="/profile see your profile card, level, streak, and badges."><code>/profile</code> <span>See your profile card, level, streak, and badges.</span></li>
+      <li class="cmd" id="cmd-language" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span></li>
+      <li class="cmd" id="cmd-translate" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span></li>
+      <li class="cmd" id="cmd-timezone" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span></li>
+      <li class="cmd" id="cmd-memory" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-note" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-fix" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-forget" data-search="/forget pick a note and delete it."><code>/forget</code> <span>Pick a note and delete it.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-reset" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-setnotes" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span></li>
+      <li class="cmd" id="cmd-privacy" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span> <a href="#chapter-remember">Back to Chapter 2</a></li>
+      <li class="cmd" id="cmd-image" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span></li>
+      <li class="cmd" id="cmd-3dmodel" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span></li>
+      <li class="cmd" id="cmd-sfx" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span></li>
+      <li class="cmd" id="cmd-voice" data-search="/voice hear her answer in a voice note."><code>/voice</code> <span>Hear her answer in a voice note.</span></li>
+      <li class="cmd" id="cmd-codeart" data-search="/codeart ask her to draw by writing a tiny program."><code>/codeart</code> <span>Ask her to draw by writing a tiny program.</span></li>
+      <li class="cmd" id="cmd-library" data-search="/library open your library of saved creations."><code>/library</code> <span>Open your library of saved creations.</span></li>
+      <li class="cmd" id="cmd-search-entry" data-search="/search search the live web, answered in short."><code>/search</code> <span>Search the live web, answered in short.</span></li>
+      <li class="cmd" id="cmd-task" data-search="/task give her a background research task, or check its status."><code>/task</code> <span>Give her a background research task, or check its status.</span></li>
+      <li class="cmd" id="cmd-watch" data-search="/watch watch a topic, she dms you when news appears."><code>/watch</code> <span>Watch a topic, she DMs you when news appears.</span></li>
+      <li class="cmd" id="cmd-remind" data-search="/remind set a timer, or list and cancel yours."><code>/remind</code> <span>Set a timer, or list and cancel yours.</span></li>
+      <li class="cmd" id="cmd-schedule" data-search="/schedule set a daily or weekly recurring reminder."><code>/schedule</code> <span>Set a daily or weekly recurring reminder.</span></li>
+      <li class="cmd" id="cmd-hangman" data-search="/hangman guess her word letter by letter before the hearts run out."><code>/hangman</code> <span>Guess her word letter by letter before the hearts run out.</span></li>
+      <li class="cmd" id="cmd-trivia" data-search="/trivia a quick quiz in your language, answer with the buttons."><code>/trivia</code> <span>A quick quiz in your language, answer with the buttons.</span></li>
+      <li class="cmd" id="cmd-wordchain" data-search="/wordchain play a word chain game, right in chat."><code>/wordchain</code> <span>Play a word chain game, right in chat.</span></li>
+      <li class="cmd" id="cmd-emojiguess" data-search="/emojiguess decode a thing she turned into emoji."><code>/emojiguess</code> <span>Decode a thing she turned into emoji.</span></li>
+      <li class="cmd" id="cmd-picguess" data-search="/picguess guess the picture she drew, with the buttons."><code>/picguess</code> <span>Guess the picture she drew, with the buttons.</span></li>
+      <li class="cmd" id="cmd-oddone" data-search="/oddone spot the one thing that does not belong."><code>/oddone</code> <span>Spot the one thing that does not belong.</span></li>
+      <li class="cmd" id="cmd-guessme" data-search="/guessme ask yes or no questions and guess what she is thinking of."><code>/guessme</code> <span>Ask yes or no questions and guess what she is thinking of.</span></li>
+      <li class="cmd" id="cmd-twentyq" data-search="/twentyq think of something, she guesses it in 20 questions."><code>/twentyq</code> <span>Think of something, she guesses it in 20 questions.</span></li>
+      <li class="cmd" id="cmd-riddle" data-search="/riddle solve an original riddle she made up in your language."><code>/riddle</code> <span>Solve an original riddle she made up in your language.</span></li>
+      <li class="cmd" id="cmd-mystery" data-search="/mystery solve a detective case with 3 suspects and gather clues."><code>/mystery</code> <span>Solve a detective case with 3 suspects and gather clues.</span></li>
+      <li class="cmd" id="cmd-lie" data-search="/lie guess the planted lie among three claims."><code>/lie</code> <span>Guess the planted lie among three claims.</span></li>
+      <li class="cmd" id="cmd-adventure" data-search="/adventure pick your path through a story she writes, up to 20 scenes."><code>/adventure</code> <span>Pick your path through a story she writes, up to 20 scenes.</span></li>
+      <li class="cmd" id="cmd-story" data-search="/story write a story together, up to 24 turns, export it anytime."><code>/story</code> <span>Write a story together, up to 24 turns, export it anytime.</span></li>
+      <li class="cmd" id="cmd-storyweave" data-search="/storyweave steer a story together with votes and twists, 5 rounds."><code>/storyweave</code> <span>Steer a story together with votes and twists, 5 rounds.</span></li>
+      <li class="cmd" id="cmd-never" data-search="/never answer i have or never to her prompts."><code>/never</code> <span>Answer I Have or Never to her prompts.</span></li>
+      <li class="cmd" id="cmd-tod" data-search="/tod truth or dare, she invents the question or the dare."><code>/tod</code> <span>Truth or dare, she invents the question or the dare.</span></li>
+      <li class="cmd" id="cmd-wyr" data-search="/wyr vote a or b on a dilemma she invented."><code>/wyr</code> <span>Vote A or B on a dilemma she invented.</span></li>
+      <li class="cmd" id="cmd-play" data-search="/play build a tiny playable game from your idea, then play it."><code>/play</code> <span>Build a tiny playable game from your idea, then play it.</span></li>
+      <li class="cmd" id="cmd-casino" data-search="/casino open the casino hub: wallet, daily coins, and games."><code>/casino</code> <span>Open the casino hub: wallet, daily coins, and games.</span></li>
+      <li class="cmd" id="cmd-slots" data-search="/slots spin three reels, three diamonds hit the jackpot."><code>/slots</code> <span>Spin three reels, three diamonds hit the jackpot.</span></li>
+      <li class="cmd" id="cmd-blackjack" data-search="/blackjack play blackjack against her, beat the dealer."><code>/blackjack</code> <span>Play blackjack against her, beat the dealer.</span></li>
+      <li class="cmd" id="cmd-bluff" data-search="/bluff play a 1v1 poker mini against her."><code>/bluff</code> <span>Play a 1v1 poker mini against her.</span></li>
+      <li class="cmd" id="cmd-bet" data-search="/bet stake coins on an absurd bet, 10 to 500."><code>/bet</code> <span>Stake coins on an absurd bet, 10 to 500.</span></li>
+      <li class="cmd" id="cmd-mines" data-search="/mines play mines, right in chat."><code>/mines</code> <span>Play Mines, right in chat.</span></li>
+      <li class="cmd" id="cmd-moonstone" data-search="/moonstone moonstones: the supporter balance that raises your daily limits."><code>/moonstone</code> <span>Moonstones: the supporter balance that raises your daily limits.</span></li>
+      <li class="cmd" id="cmd-leaderboard" data-search="/leaderboard see the game and casino leaderboards."><code>/leaderboard</code> <span>See the game and casino leaderboards.</span></li>
+      <li class="cmd" id="cmd-premium" data-search="/premium higher daily limits, priority brain, bigger memory."><code>/premium</code> <span>Higher daily limits, priority brain, bigger memory.</span></li>
+      <li class="cmd" id="cmd-debate" data-search="/debate debate her, she invents the topic and judges."><code>/debate</code> <span>Debate her, she invents the topic and judges.</span></li>
+      <li class="cmd" id="cmd-poll" data-search="/poll start a quick poll, vote with emoji."><code>/poll</code> <span>Start a quick poll, vote with emoji.</span></li>
+      <li class="cmd" id="cmd-pollclose" data-search="/pollclose close the active poll and show results."><code>/pollclose</code> <span>Close the active poll and show results.</span></li>
+      <li class="cmd" id="cmd-feedback" data-search="/feedback send feedback to her developer."><code>/feedback</code> <span>Send feedback to her developer.</span></li>
 
 </ul>
 </section>
