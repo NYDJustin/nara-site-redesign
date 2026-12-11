@@ -12,22 +12,34 @@
 header.top{padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:800}.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
 .btn.alt{background:#fff;color:var(--acc);border:2px solid var(--acc)}
-.hero{text-align:center;padding:28px 0 10px}.hero img{width:120px;height:120px;border-radius:50%}
+.hero{text-align:center;padding:28px 0 6px}.hero img{width:120px;height:120px;border-radius:50%}
 h1{font-size:34px;line-height:1.15;margin:14px 0 10px}.sub{font-size:17px;color:var(--mut);max-width:620px;margin:0 auto 16px}
 .trust{font-size:14px;color:var(--mut);margin-top:12px}.stats{font-size:15px;margin:14px 0}
-section{padding:26px 0}h2{font-size:26px;margin:0 0 8px}.lede{color:var(--mut);margin:0 0 16px}
+.linemap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 6px}
+.linemap p{margin:0 0 10px;font-weight:700}
+.linemap ol{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0}
+.linemap li{font-size:14px}.linemap a{color:var(--acc);font-weight:600;text-decoration:none}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--acc);margin-right:6px;vertical-align:-1px}
+.dot.term{background:var(--gold);border-color:var(--gold)}
+.line{position:relative;margin-left:11px;border-left:4px solid var(--acc);padding-left:26px}
+.stop{padding:24px 0 8px;position:relative}
+.stop .node{position:absolute;left:-38px;top:30px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--acc)}
+.stop.term .node{background:var(--gold);border-color:var(--gold)}
+.stop h2{font-size:25px;margin:0 0 4px}.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 4px}
+.lede{color:var(--mut);margin:0 0 16px}
 figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
 figure img{max-width:100%;border-radius:8px}figcaption{font-size:13px;color:var(--mut);margin-top:8px}
-.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
-.chapter h3{margin:0 0 6px;font-size:20px}.say{background:#efeafd;border-radius:8px;padding:10px 12px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 14px}
+.card h3{margin:0 0 6px;font-size:20px}.say{background:#efeafd;border-radius:8px;padding:10px 12px;font-weight:600}
+.chat{background:#efeafd;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.chat p{margin:0 0 8px}.chat p:last-child{margin:0}
 table{width:100%;border-collapse:collapse;background:var(--card)}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;font-size:14px}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px}
-.stop{border-top:4px solid var(--gold);margin-top:30px;padding-top:22px;text-align:center}
 .refnote{color:var(--mut);text-align:center}
 #cmd-list{columns:2;list-style:none;padding:0}#cmd-list li{break-inside:avoid;padding:4px 0;scroll-margin-top:12px}
 #cmd-list li:target{background:#fff3c4;box-shadow:inset 3px 0 0 var(--gold);outline:2px solid var(--gold);outline-offset:-2px}#cmd-list li:target code{font-weight:800}
 footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
-@media(max-width:640px){#cmd-list{columns:1}h1{font-size:27px}}
+@media(max-width:640px){#cmd-list{columns:1}h1{font-size:27px}.line{margin-left:6px;padding-left:20px}.stop .node{left:-32px}}
 </style>
 </head>
 <body>
@@ -44,9 +56,25 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <p class="stats">69 servers, 10,791 members, 19 languages, 56 commands. Numbers from the <a href="stats.json" target="_blank" rel="noopener">live hourly stats file</a> (opens in a new tab), as of <time datetime="2026-12-10T23:54:20Z">Dec 10, 2026, 11:54 PM UTC</time>. Member counts can double count people who are in more than one server with Nara.</p>
 </div>
 
-<section id="proof">
-<h2>Proof first: real answers, real DMs.</h2>
-<p class="lede">Five screenshots, visible right here, no tapping needed. Full size opens in a new tab.</p>
+<nav class="linemap" aria-label="The stops on this page">
+<p>One line, five stops, then the terminus. Ride it in order, or jump to any stop.</p>
+<ol>
+<li><span class="dot"></span><a href="#stop-proof">Stop 1: Proof</a></li>
+<li><span class="dot"></span><a href="#stop-talk">Stop 2: Talk</a></li>
+<li><span class="dot"></span><a href="#stop-memory">Stop 3: Memory</a></li>
+<li><span class="dot"></span><a href="#stop-make">Stop 4: Make and Hands</a></li>
+<li><span class="dot"></span><a href="#stop-price">Stop 5: Price and questions</a></li>
+<li><span class="dot term"></span><a href="#start">Terminus: Add Nara</a></li>
+</ol>
+</nav>
+
+<div class="line">
+
+<section class="stop" id="stop-proof">
+<span class="node" aria-hidden="true"></span>
+<p class="kicker">Stop 1 of 5</p>
+<h2>Proof: real answers, real DMs, all in one place.</h2>
+<p class="lede">Five screenshots, visible right here, no tapping needed. Full size opens in a new tab. Check this stop first, before any claim below it.</p>
 <figure><a href="feed-miami.jpg" target="_blank" rel="noopener" aria-label="Open full size in a new tab: screenshot of Nara answering a live weather question in a DM"><img src="feed-miami.jpg" width="540" height="339" alt="Screenshot of a Discord DM where Nara answers a live weather question"></a><figcaption>Live web answers in a DM. Weather for Miami, Dec 7, 2026, 3:42 PM.</figcaption></figure>
 <figure><a href="feed-voice.jpg" target="_blank" rel="noopener" aria-label="Open full size in a new tab: screenshot of a voice note Nara made in chat"><img loading="lazy" decoding="async" src="feed-voice.jpg" width="1131" height="1256" alt="Screenshot of a Discord DM showing a voice note Nara made in chat"></a><figcaption>Voice notes made in chat. A voice note from Dec 7, 2026, 6:09 PM, 8.7 seconds long.</figcaption></figure>
 <figure><a href="feed-image.jpg" target="_blank" rel="noopener" aria-label="Open full size in a new tab: screenshot of an image Nara made from one sentence"><img loading="lazy" decoding="async" src="feed-image.jpg" width="540" height="715" alt="Screenshot of a Discord DM showing an image Nara made from a sentence"></a><figcaption>Images made from one sentence. An image made Dec 7, 2026, 3:07 PM.</figcaption></figure>
@@ -54,38 +82,46 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <figure><a href="feed-3dmodel.jpg" target="_blank" rel="noopener" aria-label="Open full size in a new tab: screenshot of a 3D owl model Nara delivered in a DM"><img loading="lazy" decoding="async" src="feed-3dmodel.jpg" width="1133" height="1248" alt="Screenshot of a Discord DM showing a 3D owl model Nara delivered"></a><figcaption>3D models from a sentence. A 3D owl model requested and delivered in a DM.</figcaption></figure>
 </section>
 
-<section id="chapters">
-<h2>Three chapters. That is the whole tour.</h2>
-<p class="lede">Like a good first lesson, each chapter is one idea, one first sentence to copy, and nothing else to learn before you start.</p>
-
-<div class="chapter" id="chapter-talk">
-<h3>Chapter 1: Talk, in your language</h3>
-<p>Write in any of 19 languages and Nara answers in that language. No commands to memorise: plain chat is the interface, and slash commands are there when you want them.</p>
-<p class="say">Say this first: What is the weather in Miami?</p>
-<p>She searches the live web for answers, holds a conversation, and keeps the thread of what you were talking about.</p>
-<p>Your starting controls, all in one place: <a href="#cmd-tour">/tour</a> to take the quick intro tour and set your language, <a href="#cmd-help">/help</a> to see everything she can do, <a href="#cmd-introduce">/introduce</a> to ask her to introduce herself to the server, <a href="#cmd-profile">/profile</a> to see your profile card, <a href="#cmd-language">/language</a> to switch the language she answers in, <a href="#cmd-translate">/translate</a> to translate text, and <a href="#cmd-timezone">/timezone</a> to set your timezone so her times match yours. Each name jumps to its full entry in the reference list below.</p>
+<section class="stop" id="stop-talk">
+<span class="node" aria-hidden="true"></span>
+<p class="kicker">Stop 2 of 5</p>
+<h2>Talk: plain chat, in your language.</h2>
+<p class="lede">Write in any of 19 languages and Nara answers in that language. No commands to memorise: plain chat is the interface, and slash commands are there when you want them.</p>
+<div class="chat" aria-label="An invented example conversation">
+<p><strong>You:</strong> What is the weather in Miami?</p>
+<p><strong>Nara:</strong> answers from the live web, in your language, and keeps the thread of what you were talking about.</p>
+<p>An invented example conversation, written for this page. The screenshots at Stop 1 are real.</p>
 </div>
+<p class="say">Say this first: What is the weather in Miami?</p>
+<p>Your starting controls, all in one place: <a href="#cmd-tour">/tour</a> to take the quick intro tour and set your language, <a href="#cmd-help">/help</a> to see everything she can do, <a href="#cmd-introduce">/introduce</a> to ask her to introduce herself to the server, <a href="#cmd-profile">/profile</a> to see your profile card, <a href="#cmd-language">/language</a> to switch the language she answers in, <a href="#cmd-translate">/translate</a> to translate text, and <a href="#cmd-timezone">/timezone</a> to set your timezone so her times match yours. Each name jumps to its full entry in the reference list below.</p>
+</section>
 
-<div class="chapter" id="chapter-remember">
-<h3>Chapter 2: Remember, under your rules</h3>
-<p>Here is exactly how memory works, in one worked example. This is an invented example, not a real note:</p>
+<section class="stop" id="stop-memory">
+<span class="node" aria-hidden="true"></span>
+<p class="kicker">Stop 3 of 5</p>
+<h2>Memory: what she keeps, under your rules.</h2>
+<p class="lede">Here is exactly how memory works, in one worked example. This is an invented example, not a real note:</p>
 <p class="say">Say this first: Remember that my exam is on Friday. She saves one short note: Exam on Friday. On Thursday you ask: What is tomorrow? She answers with your exam, because the note is still there, until you delete it.</p>
 <p>Your controls, all in one place: <a href="#cmd-memory">/memory</a> to see what she holds, <a href="#cmd-note">/note</a> to add a note, <a href="#cmd-fix">/fix</a> to correct one, <a href="#cmd-forget">/forget</a> to delete one, <a href="#cmd-reset">/reset</a> to clear everything, <a href="#cmd-setnotes">/setnotes</a> to replace all your notes in one go, and <a href="#cmd-privacy">/privacy</a> to turn on privacy mode, with the full rules in the <a href="privacy.html">Privacy Policy</a>. Each name jumps to its full entry in the reference list below.</p>
 <p>Public memory: things she learns in servers and public chats. These notes follow you across servers and DMs, so she recognizes you wherever you meet. Private memory: things she learns in your DMs. These never leave your DM: they are never shown or used in any server or group chat. Ever.</p>
-</div>
+</section>
 
-<div class="chapter" id="chapter-make">
-<h3>Chapter 3: Make things, and send her to do things</h3>
-<p>Ask for an <a href="#cmd-image">image</a>, a <a href="#cmd-voice">voice note</a>, a <a href="#cmd-sfx">sound</a>, a <a href="#cmd-story">story</a>, or a <a href="#cmd-3dmodel">3D model</a>, and play games in chat, including <a href="#cmd-mines">Mines</a>, <a href="#cmd-trivia">trivia</a>, <a href="#cmd-hangman">hangman</a> and <a href="#cmd-wordchain">wordchain</a>. She also runs game nights and casino games with play money only. Each name jumps to its full entry in the reference list below.</p>
+<section class="stop" id="stop-make">
+<span class="node" aria-hidden="true"></span>
+<p class="kicker">Stop 4 of 5</p>
+<h2>Make and Hands: things she creates, and pages she runs.</h2>
+<p class="lede">Ask for an <a href="#cmd-image">image</a>, a <a href="#cmd-voice">voice note</a>, a <a href="#cmd-sfx">sound</a>, a <a href="#cmd-story">story</a>, or a <a href="#cmd-3dmodel">3D model</a>, and play games in chat, including <a href="#cmd-mines">Mines</a>, <a href="#cmd-trivia">trivia</a>, <a href="#cmd-hangman">hangman</a> and <a href="#cmd-wordchain">wordchain</a>. She also runs game nights and casino games with play money only. Each name jumps to its full entry in the reference list below.</p>
 <p class="say">Say this first: Make an image of a cat astronaut.</p>
 <p>Beyond making things, she debates topics she invents and judges the result, runs quick polls you vote on with emoji, and brings in a second opinion panel for questions that deserve extra care.</p>
 <p>Hands: ask her to open a web page and she drives it step by step while you watch a live screen, steer her from chat, or stop her at any time. One session at a time, up to 40 steps or 10 minutes.</p>
 <p>Your errand controls, all in one place: <a href="#cmd-search-entry">/search</a> to search the live web, <a href="#cmd-task">/task</a> to give her a background research task, <a href="#cmd-watch">/watch</a> to watch a topic and DM you when news appears, <a href="#cmd-remind">/remind</a> to set a timer, and <a href="#cmd-schedule">/schedule</a> to set a daily or weekly recurring reminder. Each name jumps to its full entry in the reference list below.</p>
-</div>
 </section>
 
-<section id="price">
-<h2>One price table. That is the whole price list.</h2>
+<section class="stop" id="stop-price">
+<span class="node" aria-hidden="true"></span>
+<p class="kicker">Stop 5 of 5</p>
+<h2>Price and questions: one table, then answers.</h2>
+<p class="lede">One price table. That is the whole price list.</p>
 <table>
 <tr><th></th><th>Free, $0 forever</th><th>Premium, $4.99 a month</th></tr>
 <tr><td>Commands and languages</td><td>Every command, all 19 languages</td><td>Every command, all 19 languages</td></tr>
@@ -95,28 +131,26 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <tr><td>Moonstone packs, one-time top-ups on either plan</td><td colspan="2">5 for $4.99, 10 for $9.99, 25 for $24.99, 50 for $49.99, bought with /moonstone in Discord. +1x daily limits from your first Moonstone, +1x more per full 10 in your balance. Stacks with Premium and Server Booster, up to x16 total. Your balance drops by 1 per day, so your balance is your days left. One-time packs, not a subscription, and they cannot be transferred or exchanged.</td></tr>
 </table>
 <p>Free is the full companion. Premium and Moonstone only raise daily limits and shelf sizes. No Administrator permission is requested, billing is handled by Discord, and you can cancel anytime. Prices and limits on this page checked Dec 9, 2026.</p>
-</section>
-
-<section id="questions">
-<h2>Questions, answered.</h2>
-
 <details open><summary>Is Nara free?</summary><p>Yes. Chatting, memory, search, games, and a daily creation allowance are free forever. Premium raises the caps for heavy creators, adds priority on her strongest brain, and gives more memory room.</p></details>
 <details><summary>How do I set her up?</summary><p>There is no setup. Add her to a server, or install her to your own account, then just talk to her in plain chat. /tour gives you the two minute tour, and /help the full map.</p></details>
 <details><summary>Which languages does she speak?</summary><p>19 languages: English, Indonesian, Vietnamese, Spanish, Portuguese, French, German, Japanese, Thai, Arabic, Turkish, Hindi, Dutch, Korean, Russian, Ukrainian, Italian, Chinese, and Polish. Write in yours and she answers in it automatically, or lock one with /language.</p></details>
-<details><summary>What does she remember about me?</summary><p>Only short notes from your chats. Chapter 2 lists the controls to see, correct, or delete them, and notes she learns in your DMs never leave your DM. The Privacy Policy has the full rules.</p></details>
+<details><summary>What does she remember about me?</summary><p>Only short notes from your chats. Stop 3 lists the controls to see, correct, or delete them, and notes she learns in your DMs never leave your DM. The Privacy Policy has the full rules.</p></details>
 <details><summary>What is Moon Casino?</summary><p>Her play-money casino inside Discord: slots, blackjack, bluff, and mines, played with virtual coins. Nothing real is ever wagered.</p></details>
 <details><summary>Which AI does she use?</summary><p>Not one fixed model. Nara runs a pool of leading AI models that race on every reply, so answers stay fast and strong, with a second opinion panel for questions that deserve extra care.</p></details>
 <details><summary>Can I remove her?</summary><p>Any time, with no form and no waiting: right click Nara in your member list, choose Kick, and she is gone. She asks only for the permissions she needs to chat, react, share images and voice notes, and use slash commands. No Administrator, no Manage Server, no kick or ban powers.</p></details>
-
 </section>
 
-<div class="stop" id="start">
+<section class="stop term" id="start">
+<span class="node" aria-hidden="true"></span>
+<p class="kicker">Terminus</p>
 <h2>Start with one sentence.</h2>
-<p>That is the whole decision path: proof, three chapters, one price table, your questions. Everything after this point is reference.</p>
+<p>That is the whole line: proof, talk, memory, making and Hands, one price table, your questions. Everything after this point is reference.</p>
 <p>Already in 69 servers, reaching 10,791 members, as of <time datetime="2026-12-10T23:54:20Z">Dec 10, 2026, 11:54 PM UTC</time>. <a href="stats.json" target="_blank" rel="noopener">Check the numbers in the live hourly stats file</a> (opens in a new tab). Or check her on independent bot directories first (each opens in a new tab): <a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg, her profile where server owners vote</a>; <a href="https://discord.bots.gg/bots/1561503616794099822" target="_blank" rel="noopener">bots.gg, her profile and feature list</a>; <a href="https://discordbotlist.com/bots/1561503616794099822" target="_blank" rel="noopener">Discord Bot List, her profile there</a>; and <a href="https://discord.com/discovery/applications/1561503616794099822" target="_blank" rel="noopener">Discord's own App Directory, her listing inside Discord</a>.</p>
 <p>What happens when you click Add: Discord opens, you pick your server and approve the permissions shown there, then you say hi in chat. Nothing to pay, no payment details, and no setup form to fill in.</p>
 <p><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a> <a class="btn alt" href="https://discord.gg/zAnc7FJmxW">Try her first in Nara's Nest, no install needed</a></p>
 <p class="trust">Free forever. No setup. Remove anytime with one Kick.</p>
+</section>
+
 </div>
 
 <section id="commands">
@@ -127,34 +161,35 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
 <p id="cmd-empty" hidden>No commands match that filter. <button type="button" id="cmd-clear">Clear the filter</button> to see all 56 commands again.</p></search>
 <ul id="cmd-list">
 
-      <li class="cmd" id="cmd-help" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /help">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-tour" data-search="/tour take the quick intro tour and set your language."><code>/tour</code> <span>Take the quick intro tour and set your language.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /tour">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-introduce" data-search="/introduce ask her to introduce herself to the server."><code>/introduce</code> <span>Ask her to introduce herself to the server.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /introduce">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-profile" data-search="/profile see your profile card, level, streak, and badges."><code>/profile</code> <span>See your profile card, level, streak, and badges.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /profile">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-language" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /language">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-translate" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /translate">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-timezone" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span> <a href="#chapter-talk" aria-label="Back to Chapter 1 from /timezone">Back to Chapter 1</a></li>
-      <li class="cmd" id="cmd-memory" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /memory">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-note" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /note">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-fix" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /fix">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-forget" data-search="/forget pick a note and delete it."><code>/forget</code> <span>Pick a note and delete it.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /forget">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-reset" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /reset">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-setnotes" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /setnotes">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-privacy" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span> <a href="#chapter-remember" aria-label="Back to Chapter 2 from /privacy">Back to Chapter 2</a></li>
-      <li class="cmd" id="cmd-image" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /image">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-3dmodel" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /3dmodel">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-sfx" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /sfx">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-voice" data-search="/voice hear her answer in a voice note."><code>/voice</code> <span>Hear her answer in a voice note.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /voice">Back to Chapter 3</a></li>
+
+      <li class="cmd" id="cmd-help" data-search="/help see everything she can do."><code>/help</code> <span>See everything she can do.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /help">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-tour" data-search="/tour take the quick intro tour and set your language."><code>/tour</code> <span>Take the quick intro tour and set your language.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /tour">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-introduce" data-search="/introduce ask her to introduce herself to the server."><code>/introduce</code> <span>Ask her to introduce herself to the server.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /introduce">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-profile" data-search="/profile see your profile card, level, streak, and badges."><code>/profile</code> <span>See your profile card, level, streak, and badges.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /profile">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-language" data-search="/language switch the language she answers in."><code>/language</code> <span>Switch the language she answers in.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /language">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-translate" data-search="/translate translate text into any of her languages."><code>/translate</code> <span>Translate text into any of her languages.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /translate">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-timezone" data-search="/timezone set your timezone so her times match yours."><code>/timezone</code> <span>Set your timezone so her times match yours.</span> <a href="#stop-talk" aria-label="Back to Stop 2: Talk from /timezone">Back to Stop 2: Talk</a></li>
+      <li class="cmd" id="cmd-memory" data-search="/memory see the notes she keeps about you."><code>/memory</code> <span>See the notes she keeps about you.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /memory">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-note" data-search="/note add one note to what she remembers about you."><code>/note</code> <span>Add one note to what she remembers about you.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /note">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-fix" data-search="/fix pick a note and edit it."><code>/fix</code> <span>Pick a note and edit it.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /fix">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-forget" data-search="/forget pick a note and delete it."><code>/forget</code> <span>Pick a note and delete it.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /forget">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-reset" data-search="/reset erase the notes she keeps about you."><code>/reset</code> <span>Erase the notes she keeps about you.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /reset">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-setnotes" data-search="/setnotes replace all your notes in one go."><code>/setnotes</code> <span>Replace all your notes in one go.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /setnotes">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-privacy" data-search="/privacy turn on privacy mode: only ai providers that promise not to train on your messages handle your chats."><code>/privacy</code> <span>Turn on privacy mode: only AI providers that promise not to train on your messages handle your chats.</span> <a href="#stop-memory" aria-label="Back to Stop 3: Memory from /privacy">Back to Stop 3: Memory</a></li>
+      <li class="cmd" id="cmd-image" data-search="/image make an image from a sentence."><code>/image</code> <span>Make an image from a sentence.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /image">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-3dmodel" data-search="/3dmodel build a 3d model from a sentence."><code>/3dmodel</code> <span>Build a 3D model from a sentence.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /3dmodel">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-sfx" data-search="/sfx make a sound effect from a sentence."><code>/sfx</code> <span>Make a sound effect from a sentence.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /sfx">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-voice" data-search="/voice hear her answer in a voice note."><code>/voice</code> <span>Hear her answer in a voice note.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /voice">Back to Stop 4: Make and Hands</a></li>
       <li class="cmd" id="cmd-codeart" data-search="/codeart ask her to draw by writing a tiny program."><code>/codeart</code> <span>Ask her to draw by writing a tiny program.</span></li>
       <li class="cmd" id="cmd-library" data-search="/library open your library of saved creations."><code>/library</code> <span>Open your library of saved creations.</span></li>
-      <li class="cmd" id="cmd-search-entry" data-search="/search search the live web, answered in short."><code>/search</code> <span>Search the live web, answered in short.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /search">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-task" data-search="/task give her a background research task, or check its status."><code>/task</code> <span>Give her a background research task, or check its status.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /task">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-watch" data-search="/watch watch a topic, she dms you when news appears."><code>/watch</code> <span>Watch a topic, she DMs you when news appears.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /watch">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-remind" data-search="/remind set a timer, or list and cancel yours."><code>/remind</code> <span>Set a timer, or list and cancel yours.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /remind">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-schedule" data-search="/schedule set a daily or weekly recurring reminder."><code>/schedule</code> <span>Set a daily or weekly recurring reminder.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /schedule">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-hangman" data-search="/hangman guess her word letter by letter before the hearts run out."><code>/hangman</code> <span>Guess her word letter by letter before the hearts run out.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /hangman">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-trivia" data-search="/trivia a quick quiz in your language, answer with the buttons."><code>/trivia</code> <span>A quick quiz in your language, answer with the buttons.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /trivia">Back to Chapter 3</a></li>
-      <li class="cmd" id="cmd-wordchain" data-search="/wordchain play a word chain game, right in chat."><code>/wordchain</code> <span>Play a word chain game, right in chat.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /wordchain">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-search-entry" data-search="/search search the live web, answered in short."><code>/search</code> <span>Search the live web, answered in short.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /search">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-task" data-search="/task give her a background research task, or check its status."><code>/task</code> <span>Give her a background research task, or check its status.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /task">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-watch" data-search="/watch watch a topic, she dms you when news appears."><code>/watch</code> <span>Watch a topic, she DMs you when news appears.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /watch">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-remind" data-search="/remind set a timer, or list and cancel yours."><code>/remind</code> <span>Set a timer, or list and cancel yours.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /remind">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-schedule" data-search="/schedule set a daily or weekly recurring reminder."><code>/schedule</code> <span>Set a daily or weekly recurring reminder.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /schedule">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-hangman" data-search="/hangman guess her word letter by letter before the hearts run out."><code>/hangman</code> <span>Guess her word letter by letter before the hearts run out.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /hangman">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-trivia" data-search="/trivia a quick quiz in your language, answer with the buttons."><code>/trivia</code> <span>A quick quiz in your language, answer with the buttons.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /trivia">Back to Stop 4: Make and Hands</a></li>
+      <li class="cmd" id="cmd-wordchain" data-search="/wordchain play a word chain game, right in chat."><code>/wordchain</code> <span>Play a word chain game, right in chat.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /wordchain">Back to Stop 4: Make and Hands</a></li>
       <li class="cmd" id="cmd-emojiguess" data-search="/emojiguess decode a thing she turned into emoji."><code>/emojiguess</code> <span>Decode a thing she turned into emoji.</span></li>
       <li class="cmd" id="cmd-picguess" data-search="/picguess guess the picture she drew, with the buttons."><code>/picguess</code> <span>Guess the picture she drew, with the buttons.</span></li>
       <li class="cmd" id="cmd-oddone" data-search="/oddone spot the one thing that does not belong."><code>/oddone</code> <span>Spot the one thing that does not belong.</span></li>
@@ -164,7 +199,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-mystery" data-search="/mystery solve a detective case with 3 suspects and gather clues."><code>/mystery</code> <span>Solve a detective case with 3 suspects and gather clues.</span></li>
       <li class="cmd" id="cmd-lie" data-search="/lie guess the planted lie among three claims."><code>/lie</code> <span>Guess the planted lie among three claims.</span></li>
       <li class="cmd" id="cmd-adventure" data-search="/adventure pick your path through a story she writes, up to 20 scenes."><code>/adventure</code> <span>Pick your path through a story she writes, up to 20 scenes.</span></li>
-      <li class="cmd" id="cmd-story" data-search="/story write a story together, up to 24 turns, export it anytime."><code>/story</code> <span>Write a story together, up to 24 turns, export it anytime.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /story">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-story" data-search="/story write a story together, up to 24 turns, export it anytime."><code>/story</code> <span>Write a story together, up to 24 turns, export it anytime.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /story">Back to Stop 4: Make and Hands</a></li>
       <li class="cmd" id="cmd-storyweave" data-search="/storyweave steer a story together with votes and twists, 5 rounds."><code>/storyweave</code> <span>Steer a story together with votes and twists, 5 rounds.</span></li>
       <li class="cmd" id="cmd-never" data-search="/never answer i have or never to her prompts."><code>/never</code> <span>Answer I Have or Never to her prompts.</span></li>
       <li class="cmd" id="cmd-tod" data-search="/tod truth or dare, she invents the question or the dare."><code>/tod</code> <span>Truth or dare, she invents the question or the dare.</span></li>
@@ -175,7 +210,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-blackjack" data-search="/blackjack play blackjack against her, beat the dealer."><code>/blackjack</code> <span>Play blackjack against her, beat the dealer.</span></li>
       <li class="cmd" id="cmd-bluff" data-search="/bluff play a 1v1 poker mini against her."><code>/bluff</code> <span>Play a 1v1 poker mini against her.</span></li>
       <li class="cmd" id="cmd-bet" data-search="/bet stake coins on an absurd bet, 10 to 500."><code>/bet</code> <span>Stake coins on an absurd bet, 10 to 500.</span></li>
-      <li class="cmd" id="cmd-mines" data-search="/mines play mines, right in chat."><code>/mines</code> <span>Play Mines, right in chat.</span> <a href="#chapter-make" aria-label="Back to Chapter 3 from /mines">Back to Chapter 3</a></li>
+      <li class="cmd" id="cmd-mines" data-search="/mines play mines, right in chat."><code>/mines</code> <span>Play Mines, right in chat.</span> <a href="#stop-make" aria-label="Back to Stop 4: Make and Hands from /mines">Back to Stop 4: Make and Hands</a></li>
       <li class="cmd" id="cmd-moonstone" data-search="/moonstone moonstones: the supporter balance that raises your daily limits."><code>/moonstone</code> <span>Moonstones: the supporter balance that raises your daily limits.</span></li>
       <li class="cmd" id="cmd-leaderboard" data-search="/leaderboard see the game and casino leaderboards."><code>/leaderboard</code> <span>See the game and casino leaderboards.</span></li>
       <li class="cmd" id="cmd-premium" data-search="/premium higher daily limits, priority brain, bigger memory."><code>/premium</code> <span>Higher daily limits, priority brain, bigger memory.</span></li>
@@ -184,16 +219,8 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <li class="cmd" id="cmd-pollclose" data-search="/pollclose close the active poll and show results."><code>/pollclose</code> <span>Close the active poll and show results.</span></li>
       <li class="cmd" id="cmd-feedback" data-search="/feedback send feedback to her developer."><code>/feedback</code> <span>Send feedback to her developer.</span></li>
 
-</ul>
-</section>
 
-<section>
-<h2>Try her first, add her when you are ready.</h2>
-<p class="lede">Open Nara's Nest, say hi in chat, and try a weather question, an image, or a game. No install, no setup. If you like her, add her to your server with the button below.</p>
-<p>Already in 69 servers, reaching 10,791 members, as of <time datetime="2026-12-10T23:54:20Z">Dec 10, 2026, 11:54 PM UTC</time>. <a href="stats.json" target="_blank" rel="noopener">Check the numbers in the live hourly stats file</a> (opens in a new tab), or check her on <a href="https://top.gg/bot/1561503616794099822" target="_blank" rel="noopener">top.gg, her profile where server owners vote</a> (opens in a new tab).</p>
-<p>What happens when you click Add: Discord opens, you pick your server and approve the permissions shown there, then you say hi in chat. Nothing to pay, no payment details, and no setup form to fill in.</p>
-<p><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1561503616794099822&scope=bot+applications.commands&permissions=2184301632">Add Nara to your server</a> <a class="btn alt" href="https://discord.gg/zAnc7FJmxW">Try her first in Nara's Nest, no install needed</a></p>
-<p class="trust">Free forever. No setup. Remove anytime with one Kick.</p>
+</ul>
 </section>
 
 </div>
