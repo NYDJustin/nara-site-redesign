@@ -2305,7 +2305,7 @@
               </div>
               <h3>A second opinion, on demand</h3>
               <p>
-                Nara runs a pool of leading AI models that race on every reply. When a question deserves extra care, run <code>/search</code> and tap Ask.
+                Nara runs a pool of leading AI models that race on every reply. When a question deserves extra care, run <code>/search</code> and tap Ask Nara.
               </p>
             </div>
 
@@ -2855,7 +2855,7 @@
           scope: 'public',
           items: [
             { who: 'user', name: 'Alex', initials: 'A', time: 'Today at 9:10 PM', text: '<span class="dc-slash">/search</span> latest updates for this week' },
-            { who: 'nara', time: 'Today at 9:10 PM', text: 'Here is what came back across live search providers, complete with sources.', embed: { title: 'Second Opinion Ready', text: 'Tap Ask on this /search result to have a second model review the draft answer before Nara writes the final reply.' } }
+            { who: 'nara', time: 'Today at 9:10 PM', text: 'Here is what came back across live search providers, complete with sources.', embed: { title: 'Second Opinion Ready', text: 'Tap Ask Nara on this /search result to have a second model review the draft answer before Nara writes the final reply.' } }
           ]
         },
         private: {
@@ -3020,7 +3020,7 @@
           document.querySelectorAll('.brain-btn').forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
           brainReadout.textContent = btn.getAttribute('data-brain') === 'panel'
-            ? 'Second-opinion panel: available per question when someone uses /search and taps Ask, where a second model reviews the draft answer. Nara is one companion, not two brains.'
+            ? 'Second-opinion panel: available per question when someone uses /search and taps Ask Nara, where a second model reviews the draft answer. Nara is one companion, not two brains.'
             : 'Multiple leading AI models race on every reply so answers stay quick and strong without locking you to one fixed model.';
         });
       });
